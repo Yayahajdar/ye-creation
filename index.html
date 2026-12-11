@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YE Creation — Agence IA, Data Engineering &amp; Développement Web | Blois</title>
+  <meta name="description" content="YE Creation (Blois, France) — Création de sites web sur-mesure, Intelligence Artificielle, OCR Azure, pipelines Data/ETL RGPD &amp; IoT par Ahmed Yahya HAJ DARWISH." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-ye.svg" />
+
+  <!-- Google Fonts: Latin Display/Body + Arabic Cairo + Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       Header / Sticky Navbar
+       ====================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="YE Creation Home">
+        <img src="assets/logo-ye.svg" alt="YE Creation Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name"><span>YE</span> CREATION</span>
+          <span class="brand-sub">IA • Data • Web Studio</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#loyol-spotlight" id="nav-loyol">Cas Client Loyol</a></li>
+        <li><a href="#services" id="nav-services">Expertises</a></li>
+        <li><a href="#lab" id="nav-lab">Démo Live IA</a></li>
+        <li><a href="#projects" id="nav-projects">Réalisations</a></li>
+        <li><a href="#founder" id="nav-founder">Fondateur &amp; Parcours</a></li>
+        <li><a href="#contact" id="nav-contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop" id="nav-cta">Demander un devis</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         Hero Section with 3D Kinetic Sculpture Visual
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow" id="hero-badge">Blois (41000), France • Intervention Nationale &amp; Internationale</span>
+          <h1 class="hero-title">
+            <span id="hero-title-prefix">L'alliance de l'art visuel, de la Data et de</span>
+            <span class="highlight" id="hero-title-highlight">l'Intelligence Artificielle sur-mesure</span>
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            YE Creation accompagne les entreprises, PME et porteurs de projets dans la conception d'expériences web haut de gamme, de pipelines Data/ETL conformes RGPD et d'applications d'IA déployées en production.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary" id="hero-cta-primary">Lancer votre projet</a>
+            <a href="#loyol-spotlight" class="btn btn-silver" id="hero-cta-secondary">▶ Voir la démo vidéo Loyol</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-val" id="stat-1-val">10+</div>
+              <div class="stat-lbl" id="stat-1-lbl">Années d'expertise Data &amp; IT</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-2-val">10+</div>
+              <div class="stat-lbl" id="stat-2-lbl">Projets IA, ETL &amp; Web livrés</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-3-val">Bac+5 / IA</div>
+              <div class="stat-lbl" id="stat-3-lbl">Double Master SI + École IA Microsoft</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-4-val">FR • EN • AR</div>
+              <div class="stat-lbl" id="stat-4-lbl">Accompagnement trilingue fluide</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Artistic 3D Kinetic Sculpture + Live Production Stack -->
+        <aside class="hero-console reveal" aria-label="YE Creation Production Stack">
+          <div class="console-top">
+            <div class="console-dots"><span></span><span></span><span></span></div>
+            <span class="console-title" id="console-header-title">YE Creation Studio • Design &amp; Ingénierie IA</span>
+            <span class="status-pill"><i></i> <span id="console-status-text">Systèmes Opérationnels</span></span>
+          </div>
+
+          <div class="hero-art-banner">
+            <video src="assets/loyol-stage.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="hero-art-caption">
+              <span id="hero-art-caption">Capture réelle : Comparateur FinTech Loyol (Blois)</span>
+              <span class="spark">● LIVE UI</span>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <a href="#loyol-spotlight" class="arch-node">
+              <div class="arch-node-info">
+                <h4>Comparateur FinTech Loyol (Blois)</h4>
+                <p>Motion UI/UX • JavaScript • REST API JSON • 8 Critères</p>
+              </div>
+              <span class="arch-badge">▶ VIDÉO LIVE</span>
+            </a>
+
+            <a href="https://github.com/Yayahajdar/automl" target="_blank" rel="noopener" class="arch-node">
+              <div class="arch-node-info">
+                <h4>AutoML &amp; Data Cleaning Platform</h4>
+                <p>Django • DRF • Scikit-learn • MLflow • Docker</p>
+              </div>
+              <span class="arch-badge">Yayahajdar/automl</span>
+            </a>
+
+            <a href="https://github.com/Yayahajdar/nba" target="_blank" rel="noopener" class="arch-node">
+              <div class="arch-node-info">
+                <h4>5-Source ETL Pipeline &amp; Audit RGPD</h4>
+                <p>FastAPI • PostgreSQL • MongoDB • BeautifulSoup4</p>
+              </div>
+              <span class="arch-badge">Yayahajdar/nba</span>
+            </a>
+
+            <a href="https://github.com/Yayahajdar/smartlast" target="_blank" rel="noopener" class="arch-node">
+              <div class="arch-node-info">
+                <h4>SmartHome IoT &amp; Thermal Prediction</h4>
+                <p>Flask • Apache Kafka • Jeedom API • Dash/Plotly</p>
+              </div>
+              <span class="arch-badge">Yayahajdar/smartlast</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Artistic Kinetic Marquee Strip
+         ==================================================================== -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i>✦</i> YE CREATION STUDIO</span>
+        <span class="marquee-item"><i>✦</i> INTELLIGENCE ARTIFICIELLE &amp; AUTOML</span>
+        <span class="marquee-item"><i>✦</i> DESIGN UI/UX FINTECH (LOYOL BLOIS)</span>
+        <span class="marquee-item"><i>✦</i> PIPELINES DATA ETL &amp; CONFORMITÉ RGPD</span>
+        <span class="marquee-item"><i>✦</i> MICROSOFT AZURE OCR &amp; SPEECH NLP</span>
+        <span class="marquee-item"><i>✦</i> SMARTHOME IOT &amp; APACHE KAFKA</span>
+        <span class="marquee-item"><i>✦</i> YE CREATION STUDIO</span>
+        <span class="marquee-item"><i>✦</i> INTELLIGENCE ARTIFICIELLE &amp; AUTOML</span>
+        <span class="marquee-item"><i>✦</i> DESIGN UI/UX FINTECH (LOYOL BLOIS)</span>
+        <span class="marquee-item"><i>✦</i> PIPELINES DATA ETL &amp; CONFORMITÉ RGPD</span>
+        <span class="marquee-item"><i>✦</i> MICROSOFT AZURE OCR &amp; SPEECH NLP</span>
+        <span class="marquee-item"><i>✦</i> SMARTHOME IOT &amp; APACHE KAFKA</span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         NEW: Loyol Cinematic Video Case Study Spotlight (Blois)
+         ==================================================================== -->
+    <section id="loyol-spotlight" class="loyol-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="loyol-eyebrow">SPOTLIGHT CINÉMATIQUE — RÉALISATION RÉELLE CHEZ LOYOL (BLOIS)</span>
+          <h2 class="section-title" id="loyol-title">Comparateur FinTech Interactif : Design UI/UX &amp; Données Temps Réel</h2>
+          <p class="section-subtitle" id="loyol-subtitle">
+            Découvrez en vidéo l'interface développée lors de la mission chez Loyol à Blois : une application JavaScript / API JSON permettant de comparer instantanément les portefeuilles numériques selon 8 dimensions financières animées.
+          </p>
+        </div>
+
+        <div class="loyol-showcase reveal">
+          <!-- Left: Studio Cinema Frame with Real Loyol Internship Video -->
+          <div class="cinema-stage">
+            <div class="cinema-inner" id="cinema-fullscreen-box">
+              <div class="cinema-bar">
+                <div class="console-dots"><span></span><span></span><span></span></div>
+                <span class="cinema-url">loyol.app • comparateur-portefeuilles-temps-reel</span>
+                <span class="live-rec-badge" id="loyol-live-tag">CAPTURE VIDÉO RÉELLE • STAGE LOYOL (BLOIS)</span>
+              </div>
+
+              <div class="cinema-viewport">
+                <video
+                  id="loyol-video"
+                  src="assets/loyol-stage.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+
+              <div class="cinema-progress-track" id="loyol-progress-track" title="Seek video">
+                <div class="cinema-progress-fill" id="loyol-progress-fill"></div>
+              </div>
+
+              <div class="cinema-controls">
+                <div class="cinema-btn-group">
+                  <button type="button" class="cinema-ctrl-btn" id="loyol-play-btn">⏸ Lecture / Pause</button>
+                  <button type="button" class="cinema-ctrl-btn" id="loyol-speed-btn">Ralenti UI (0.75×)</button>
+                  <button type="button" class="cinema-ctrl-btn" id="loyol-fs-btn">⛶ Plein écran</button>
+                </div>
+                <span class="cinema-time" id="loyol-timecode">00:00 / 00:14</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Chapter Jumpers Synced to Video Timestamps -->
+          <div class="chapters-panel">
+            <div class="chapters-heading" id="loyol-chapters-title">
+              Cliquez sur une séquence pour explorer l'interface dans la vidéo :
+            </div>
+            <div class="chapters-list" id="loyol-chapters-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Services / Core Capabilities (with Artistic Visual Banners)
+         ==================================================================== -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="services-eyebrow">NOS DOMAINES D'INTERVENTION</span>
+          <h2 class="section-title" id="services-title">Quatre piliers technologiques pour accélérer votre activité</h2>
+          <p class="section-subtitle" id="services-subtitle">
+            Chaque service proposé par YE Creation s'appuie sur des briques logicielles éprouvées et déjà développées dans nos projets réels.
+          </p>
+        </div>
+
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Interactive Live AI & Data Lab (Real GitHub Repo Simulators)
+         ==================================================================== -->
+    <section id="lab" class="lab-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="lab-eyebrow">LABORATOIRE INTERACTIF — CODE &amp; BRIQUES RÉELLES</span>
+          <h2 class="section-title" id="lab-title">Testez en direct les moteurs issus de nos dépôts GitHub</h2>
+          <p class="section-subtitle" id="lab-subtitle">
+            Ces démonstrateurs interactifs simulent fidèlement le fonctionnement réel des architectures open-source créées par notre fondateur sur github.com/Yayahajdar.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-tabs" role="tablist">
+            <button type="button" class="lab-tab active" data-tab="automl" id="tab-btn-automl">1. AutoML CSV Studio</button>
+            <button type="button" class="lab-tab" data-tab="etl" id="tab-btn-etl">2. Pipeline ETL &amp; RGPD</button>
+            <button type="button" class="lab-tab" data-tab="smarthome" id="tab-btn-smarthome">3. SmartHome IoT &amp; ML</button>
+            <button type="button" class="lab-tab" data-tab="ocr" id="tab-btn-ocr">4. OCR Factures &amp; Vocal NLP</button>
+          </div>
+
+          <!-- Panel 1: AutoML (Yayahajdar/automl) -->
+          <div class="lab-panel active" id="panel-automl">
+            <div class="lab-controls">
+              <h3 id="lab-automl-title">Simulateur AutoML (issu de Yayahajdar/automl)</h3>
+              <p id="lab-automl-desc">Sélectionnez un jeu de données CSV métier pour exécuter le pipeline de nettoyage automatique et comparer les modèles suivis sous MLflow :</p>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-automl-ds="energy" id="ds-btn-energy">Énergie Bâtiments (16.5 Mo CSV)</button>
+                <button type="button" class="chip-btn" data-automl-ds="mooc" id="ds-btn-mooc">Parcours Apprenants MOOC</button>
+                <button type="button" class="chip-btn" data-automl-ds="fintech" id="ds-btn-fintech">Portefeuilles FinTech API</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="automl-run-btn">Lancer Auto-Clean &amp; MLflow Run</button>
+            </div>
+            <div class="lab-output" id="automl-output"></div>
+          </div>
+
+          <!-- Panel 2: FastAPI ETL & RGPD (Yayahajdar/nba) -->
+          <div class="lab-panel" id="panel-etl">
+            <div class="lab-controls">
+              <h3 id="lab-etl-title">Orchestrateur FastAPI ETL 5-Sources (issu de Yayahajdar/nba)</h3>
+              <p id="lab-etl-desc">Testez les endpoints REST réels sécurisés par X-API-Key : extraction multi-sources, double chargement PostgreSQL + MongoDB et vérification RGPD :</p>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-etl-ep="run-etl">POST /run-etl</button>
+                <button type="button" class="chip-btn" data-etl-ep="rgpd">GET /rgpd/info</button>
+                <button type="button" class="chip-btn" data-etl-ep="players">GET /players?page=1</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="etl-run-btn">Exécuter l'endpoint FastAPI</button>
+            </div>
+            <div class="lab-output" id="etl-output"></div>
+          </div>
+
+          <!-- Panel 3: SmartHome IoT & ML (Yayahajdar/smartlast) -->
+          <div class="lab-panel" id="panel-smarthome">
+            <div class="lab-controls">
+              <h3 id="lab-sh-title">Prédiction Thermique SmartHome (issu de Yayahajdar/smartlast)</h3>
+              <p id="lab-sh-desc">Ajustez les paramètres capteurs (flux Jeedom / Apache Kafka) pour calculer la prédiction Random Forest de température intérieure optimale :</p>
+              <div class="slider-group">
+                <div class="slider-row">
+                  <label><span id="sh-rooms-lbl">Nombre de pièces du bâtiment</span> <strong id="sh-rooms-val">5 pcs</strong></label>
+                  <input type="range" id="sh-rooms" min="1" max="12" value="5" />
+                </div>
+                <div class="slider-row">
+                  <label><span id="sh-ext-lbl">Température extérieure (°C)</span> <strong id="sh-ext-val">9 °C</strong></label>
+                  <input type="range" id="sh-ext" min="-5" max="35" value="9" />
+                </div>
+                <div class="slider-row">
+                  <label><span id="sh-occ-lbl">Activité / Capteurs actifs</span> <strong id="sh-occ-val">6 capteurs</strong></label>
+                  <input type="range" id="sh-occ" min="1" max="15" value="6" />
+                </div>
+              </div>
+            </div>
+            <div class="lab-output" id="smarthome-output"></div>
+          </div>
+
+          <!-- Panel 4: Azure Vision OCR & Vocal NER (Yayahajdar/IA_projet) -->
+          <div class="lab-panel" id="panel-ocr">
+            <div class="lab-controls">
+              <h3 id="lab-ocr-title">Extraction OCR Azure Vision &amp; Analyse Vocale NER (IA_projet)</h3>
+              <p id="lab-ocr-desc">Cliquez sur un exemple de requête vocale ou de facture pour visualiser l'extraction d'entités XLM-RoBERTa et la lecture structurée Azure Vision :</p>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-ocr-sample="invoice" id="ocr-btn-invoice">Facture Azure : FAC_2024_0002</button>
+                <button type="button" class="chip-btn" data-ocr-sample="blois" id="ocr-btn-blois">Vocal : Blois week-end</button>
+                <button type="button" class="chip-btn" data-ocr-sample="tours" id="ocr-btn-tours">Vocal : Tours demain</button>
+              </div>
+            </div>
+            <div class="lab-output" id="ocr-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Portfolio / Real Verified Projects (with Video & Artistic Banners)
+         ==================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="projects-eyebrow">PORTFOLIO TECHNIQUE VÉRIFIABLE</span>
+          <h2 class="section-title" id="projects-title">Nos réalisations réelles &amp; projets open-source</h2>
+          <p class="section-subtitle" id="projects-subtitle">
+            Explorez une sélection authentique combinant nos projets déployés en entreprise à Blois et nos architectures logicielles disponibles sur GitHub.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal">
+          <button type="button" class="filter-btn active" data-filter="all" id="filter-all">Toutes les réalisations (8)</button>
+          <button type="button" class="filter-btn" data-filter="ai" id="filter-ai">Intelligence Artificielle (4)</button>
+          <button type="button" class="filter-btn" data-filter="data" id="filter-data">Data &amp; Pipelines ETL (2)</button>
+          <button type="button" class="filter-btn" data-filter="web" id="filter-web">Web, FinTech UI/UX &amp; IoT (2)</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Founder & CV Credentials Section (Ahmed Yahya HAJ DARWISH)
+         ==================================================================== -->
+    <section id="founder" class="founder-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="founder-eyebrow">DIRECTION &amp; EXPERTISE</span>
+          <h2 class="section-title" id="founder-title">Fondée par Ahmed Yahya HAJ DARWISH</h2>
+        </div>
+
+        <div class="founder-hero reveal">
+          <div>
+            <div class="founder-role" id="founder-role">
+              Fondateur de YE Creation — Ingénieur SI, Data Analyst &amp; Développeur IA / Web
+            </div>
+            <p class="founder-bio" id="founder-bio-1"></p>
+            <p class="founder-bio" id="founder-bio-2"></p>
+
+            <div class="social-pills" style="margin-top: 1.25rem;">
+              <a href="https://github.com/Yayahajdar" target="_blank" rel="noopener" class="social-pill">GitHub @Yayahajdar ↗</a>
+              <a href="https://www.linkedin.com/in/ayhd" target="_blank" rel="noopener" class="social-pill">LinkedIn /in/ayhd ↗</a>
+              <a href="mailto:ayhdoct@gmail.com" class="social-pill">ayhdoct@gmail.com</a>
+              <span class="social-pill">📍 Blois (41000), France</span>
+            </div>
+          </div>
+
+          <div class="skills-matrix">
+            <h4 id="founder-skills-title">Compétences Clés Certifiées</h4>
+            <div class="skill-group">
+              <div class="skill-group-label">Intelligence Artificielle &amp; Cloud</div>
+              <div class="stack-tags">
+                <span class="stack-tag">Scikit-learn</span>
+                <span class="stack-tag">TensorFlow / Keras</span>
+                <span class="stack-tag">HuggingFace NLP</span>
+                <span class="stack-tag">Computer Vision / OCR</span>
+                <span class="stack-tag">MLflow</span>
+                <span class="stack-tag">Microsoft Azure</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-label">Data Engineering &amp; Bases de Données</div>
+              <div class="stack-tags">
+                <span class="stack-tag">ETL &amp; Web Scraping</span>
+                <span class="stack-tag">PostgreSQL</span>
+                <span class="stack-tag">MySQL</span>
+                <span class="stack-tag">MongoDB</span>
+                <span class="stack-tag">Oracle</span>
+                <span class="stack-tag">SQL Server</span>
+                <span class="stack-tag">Apache Kafka</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-label">Développement Web &amp; DevOps</div>
+              <div class="stack-tags">
+                <span class="stack-tag">Python</span>
+                <span class="stack-tag">Django / DRF</span>
+                <span class="stack-tag">FastAPI</span>
+                <span class="stack-tag">Flask / Dash</span>
+                <span class="stack-tag">Streamlit</span>
+                <span class="stack-tag">JavaScript / PHP</span>
+                <span class="stack-tag">HTML5 / CSS3 / SCSS</span>
+                <span class="stack-tag">Docker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-grid reveal">
+          <div class="timeline-col">
+            <h3 id="timeline-exp-title">Expériences Professionnelles Clés</h3>
+            <div class="timeline-list" id="timeline-exp-list"></div>
+          </div>
+          <div class="timeline-col">
+            <h3 id="timeline-edu-title">Diplômes &amp; Certifications d'Excellence</h3>
+            <div class="timeline-list" id="timeline-edu-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Contact & Free Quote Form
+         ==================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="contact-eyebrow">DÉMARRONS VOTRE PROJET</span>
+          <h2 class="section-title" id="contact-title">Parlons de votre futur site web, outil Data ou solution IA</h2>
+          <p class="section-subtitle" id="contact-subtitle">
+            Réponse rapide sous 24h. Premier échange et diagnostic technique offerts à Blois, en région Centre-Val de Loire ou à distance.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-cards">
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="c-info">
+                <span id="c-loc-lbl">Siège</span>
+                <strong id="c-loc-val">Blois (41000), France — Présentiel &amp; Télétravail</strong>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="c-info">
+                <span id="c-email-lbl">Email direct</span>
+                <a href="mailto:ayhdoct@gmail.com">ayhdoct@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="c-info">
+                <span id="c-phone-lbl">Téléphone / WhatsApp</span>
+                <a href="tel:+33766808671">+33 (0)7 66 80 86 71</a>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div class="c-info">
+                <span id="c-social-lbl">Profils vérifiés</span>
+                <div class="social-pills">
+                  <a href="https://www.linkedin.com/in/ayhd" target="_blank" rel="noopener" class="social-pill">linkedin.com/in/ayhd</a>
+                  <a href="https://github.com/Yayahajdar" target="_blank" rel="noopener" class="social-pill">github.com/Yayahajdar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3 id="form-title">Demande de devis ou de conseil gratuit</h3>
+            <form id="ye-contact-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="f-name" id="f-name-lbl">Votre nom / entreprise</label>
+                  <input type="text" id="f-name" required />
+                </div>
+                <div class="form-field">
+                  <label for="f-email" id="f-email-lbl">Votre email professionnel</label>
+                  <input type="email" id="f-email" required />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="f-service" id="f-service-lbl">Type de besoin</label>
+                  <select id="f-service"></select>
+                </div>
+                <div class="form-field">
+                  <label for="f-timeline" id="f-timeline-lbl">Délai souhaité</label>
+                  <select id="f-timeline"></select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="f-msg" id="f-msg-lbl">Décrivez brièvement votre projet</label>
+                <textarea id="f-msg" rows="4" required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="f-submit-btn">Envoyer ma demande à YE Creation</button>
+                <button type="button" class="btn btn-silver" id="f-copy-btn">Copier le brief</button>
+              </div>
+              <div class="form-feedback" id="form-feedback" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Technical Architecture & Source Code Modal
+       ====================================================================== -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="project-badge" id="modal-badge"></span>
+          <h3 id="modal-title" style="font-size:1.35rem;color:#f4f6fa;margin-top:0.55rem;"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn">Fermer</button>
+      </div>
+
+      <div class="modal-media-preview" id="modal-media-box"></div>
+
+      <p id="modal-summary" style="color:#bfc6d6;font-size:0.95rem;"></p>
+
+      <h4 class="modal-section-title" id="modal-arch-heading">Architecture &amp; Points Techniques Réels</h4>
+      <ul class="modal-list" id="modal-arch-list"></ul>
+
+      <h4 class="modal-section-title" id="modal-code-heading">Extrait du Dépôt Source</h4>
+      <pre class="modal-code" id="modal-code"></pre>
+
+      <h4 class="modal-section-title" id="modal-stack-heading">Technologies utilisées</h4>
+      <div class="stack-tags" id="modal-stack" style="margin-bottom:1.4rem;"></div>
+
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="modal-github-link">Voir sur GitHub ↗</a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo-ye.svg" alt="YE Creation" class="brand-logo" style="width:36px;height:36px;" />
+        <div>
+          <div class="brand-name" style="font-size:1.05rem;"><span>YE</span> CREATION</div>
+          <div class="footer-meta" id="footer-tagline">Ingénierie Web, Data Analysis &amp; Intelligence Artificielle à Blois (41000), France.</div>
+        </div>
+      </div>
+      <div class="footer-meta" id="footer-rights">
+        Tous droits réservés — YE Creation • Ahmed Yahya HAJ DARWISH.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Floating Trilingual AI Chatbot Assistant (FR / AR / EN)
+       ====================================================================== -->
+  <div class="ye-chatbot" id="ye-chatbot">
+    <div class="ye-chat-panel" id="ye-chat-panel" role="dialog" aria-label="YE Creation AI Assistant">
+      <div class="ye-chat-header">
+        <div class="ye-chat-header-info">
+          <img src="assets/logo-ye.svg" alt="YE Creation AI" class="ye-chat-avatar" />
+          <div>
+            <div class="ye-chat-title" id="ye-chat-title">Assistant YE Creation</div>
+            <div class="ye-chat-status" id="ye-chat-status">En ligne • FR / AR / EN</div>
+          </div>
+        </div>
+        <button type="button" class="ye-chat-close" id="ye-chat-close" aria-label="Close chat">✕</button>
+      </div>
+
+      <div class="ye-chat-messages" id="ye-chat-messages"></div>
+      <div class="ye-chat-suggestions" id="ye-chat-suggestions"></div>
+
+      <form class="ye-chat-form" id="ye-chat-form">
+        <input type="text" class="ye-chat-input" id="ye-chat-input" placeholder="Posez votre question ici..." autocomplete="off" />
+        <button type="submit" class="ye-chat-send" id="ye-chat-send">Envoyer</button>
+      </form>
+    </div>
+
+    <button type="button" class="ye-chat-toggle" id="ye-chat-toggle" aria-label="Open AI Chatbot">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span id="ye-chat-launcher-lbl">Assistant IA</span>
+      <span class="ye-chat-unread" id="ye-chat-unread">1</span>
+    </button>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
