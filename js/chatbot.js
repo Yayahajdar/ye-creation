@@ -4,11 +4,12 @@
   function normalizeText(str) {
     return (str || "")
       .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[أإآ]/g, "ا")
+      .replace(/[أإآٱ]/g, "ا")
       .replace(/ة/g, "ه")
       .replace(/ى/g, "ي")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^\p{L}\p{N}\s+#/-]/gu, " ")
       .replace(/\s+/g, " ")
       .trim();
@@ -163,12 +164,13 @@
       weight: 3,
       keywords: ["prix", "tarif", "tarifs", "cout", "coute", "devis", "budget", "combien", "gratuit", "سعر", "اسعار", "تكلفه", "بكم", "عرض سعر", "ميزانيه", "مجاني", "price", "pricing", "cost", "quote", "budget", "rate"],
       reply: {
-        fr: "Chaque projet est chiffré de manière **transparente et sur-mesure** selon l'ampleur (site vitrine moderne, plateforme web avec API, pipeline Data/ETL ou brique d'IA/OCR). **Le premier échange et le diagnostic technique sont 100% gratuits** avec réponse sous **24h** !",
-        ar: "يتم تحديد التكلفة **بشفافية وبحسب نطاق المشروع** (موقع تعريفي عصري لشركتك، منصة ويب تفاعلية بـ API، لوحة بيانات وETL، أو أتمتة بالذكاء الاصطناعي وOCR). **الاستشارة الأولية والتشخيص التقني مجانيان 100%** ونرد على طلبك خلال **24 ساعة**!",
-        en: "Every engagement is **transparently scoped to your exact needs** (corporate website, API web app, GDPR ETL pipeline, or custom AI/OCR module). **Your initial consultation and technical diagnostic are 100% free**, with a response within **24 hours**!"
+        fr: "Voici mes repères tarifaires indicatifs (studio indépendant, sans surcoût d'agence) :\n• **Site Vitrine Pro** : à partir de **790 €** (~2 semaines)\n• **Application Web ou Automatisation AutoML / OCR** : à partir de **1 500 €** (3 à 5 semaines)\n• **Mission Data / Conseil** : à partir de **350 € / jour**\nLe premier échange de 30 minutes et le devis détaillé sont gratuits.",
+        ar: "إليك الأسعار التقديرية الواضحة (استوديو مستقل بدون تكاليف وسطاء):\n• **موقع تعريفي احترافي**: ابتداءً من **790 €** (حوالي أسبوعين)\n• **تطبيق ويب أو أتمتة AutoML / OCR**: ابتداءً من **1,500 €** (3 إلى 5 أسابيع)\n• **استشارة بيانات أو تطوير يومي**: ابتداءً من **350 € / يوم**\nالمكالمة الأولية (30 دقيقة) وعرض السعر الثابت مجانيان.",
+        en: "Here are my transparent starting rates (independent studio, no agency overhead):\n• **Business Website**: starting at **€790** (~2 weeks)\n• **Web App or AutoML / OCR Automation**: starting at **€1,500** (3–5 weeks)\n• **Data / Technical Consulting**: starting at **€350 / day**\nIncludes a free 30-minute discovery call and fixed quote."
       },
       actions: [
-        { href: "#contact", label: { fr: "✉️ Demander un devis gratuit", ar: "✉️ اطلب عرض سعر مجاني الآن", en: "✉️ Request a Free Quote" } }
+        { href: "#pricing", label: { fr: "💶 Voir les tarifs", ar: "💶 عرض الأسعار", en: "💶 View Pricing" } },
+        { href: "#contact", label: { fr: "✉️ Demander un devis", ar: "✉️ اطلب عرض سعر", en: "✉️ Request Quote" } }
       ]
     },
     {
@@ -187,11 +189,11 @@
     {
       id: "contact",
       weight: 3,
-      keywords: ["contact", "contacter", "email", "mail", "telephone", "numero", "whatsapp", "linkedin", "appeler", "joindre", "تواصل", "اتصال", "ايميل", "بريد", "هاتف", "رقم", "جوال", "واتساب", "لينكدان", "phone", "call", "reach"],
+      keywords: ["contact", "contacter", "email", "mail", "telephone", "numero", "whatsapp", "linkedin", "appeler", "joindre", "rendez", "تواصل", "اتصال", "ايميل", "بريد", "هاتف", "رقم", "جوال", "واتساب", "لينكدان", "مكالمه", "phone", "call", "reach", "book"],
       reply: {
-        fr: "Vous pouvez joindre directement **Ahmed Yahya HAJ DARWISH (YE Creation)** :\n• 📧 Email : **ayhdoct@gmail.com**\n• 📞 Téléphone / WhatsApp : **+33 (0)7 66 80 86 71**\n• 🔗 LinkedIn : **linkedin.com/in/ayhd**\n• 💻 GitHub : **github.com/Yayahajdar**\nOu via le formulaire de contact ci-dessous !",
-        ar: "يمكنك التواصل مباشرة مع المؤسس **أحمد يحيى حاج درويش (YE Creation)** عبر:\n• 📧 البريد الإلكتروني: **ayhdoct@gmail.com**\n• 📞 الهاتف / واتساب: **+33 7 66 80 86 71**\n• 🔗 لينكدإن: **linkedin.com/in/ayhd**\n• 💻 جيت هاب: **github.com/Yayahajdar**\nأو عبر تعبئة نموذج الطلب السريع أسفل الصفحة!",
-        en: "You can reach **Ahmed Yahya HAJ DARWISH (YE Creation)** directly:\n• 📧 Email: **ayhdoct@gmail.com**\n• 📞 Phone / WhatsApp: **+33 7 66 80 86 71**\n• 🔗 LinkedIn: **linkedin.com/in/ayhd**\n• 💻 GitHub: **github.com/Yayahajdar**\nOr use our instant quote form below!"
+        fr: "Pour échanger sur votre projet (premier appel de 30 min offert, réponse sous 24h ouvrées), utilisez simplement le **formulaire de contact** ci-dessous (conforme RGPD) ou retrouvez-moi sur **LinkedIn (`linkedin.com/in/ayhd`)** et **GitHub (`github.com/Yayahajdar`)**.",
+        ar: "لمناقشة مشروعك (مكالمة أولية مجانية 30 دقيقة ورد خلال 24 ساعة عمل)، استخدم **نموذج التواصل** أسفل الصفحة (متوافق مع RGPD)، أو تواصل عبر **LinkedIn (`linkedin.com/in/ayhd`)** و**GitHub (`github.com/Yayahajdar`)**.",
+        en: "To discuss your project (free 30-min intro call, reply within 24 business hours), use the GDPR-compliant **contact form** below or connect via **LinkedIn (`linkedin.com/in/ayhd`)** and **GitHub (`github.com/Yayahajdar`)**."
       },
       actions: [
         { href: "#contact", label: { fr: "📝 Ouvrir le formulaire", ar: "📝 فتح نموذج التواصل", en: "📝 Open Contact Form" } }
@@ -213,9 +215,9 @@
   ];
 
   const FALLBACK_REPLY = {
-    fr: "Excellente question ! Chez **YE Creation** (Blois, France), nous concevons des **sites web sur-mesure**, des **pipelines Data/ETL conformes RGPD** et des **solutions IA / OCR** basées sur des architectures éprouvées. Voulez-vous transférer votre question directement dans notre formulaire de contact pour une réponse personnalisée d'Ahmed sous 24h ?",
-    ar: "سؤال رائع! نحن في **YE Creation** (بلوا، فرنسا) متخصصون في **تصميم وتطوير المواقع الاحترافية**، **هندسة البيانات وخطوط ETL**، و**حلول الذكاء الاصطناعي وقراءة الوثائق OCR**. هل تود إرسال استفسارك هذا مباشرة عبر نموذج التواصل ليصلك رد مخصص من المهندس أحمد خلال 24 ساعة؟",
-    en: "Great question! At **YE Creation** (Blois, France), we build **bespoke websites**, **GDPR-compliant Data/ETL pipelines**, and **applied AI / OCR solutions**. Would you like to send your exact question directly to Ahmed via our contact form for a tailored reply within 24h?"
+    fr: "Bonne question ! **YE Creation** est un studio indépendant à Blois spécialisé dans la **création de sites web**, l'**AutoML** et l'**automatisation métier**. Voulez-vous transférer votre question directement dans le formulaire de contact pour une réponse personnalisée sous 24h ouvrées ?",
+    ar: "سؤال جيد! **YE Creation** هو استوديو مستقل في بلوا متخصص في **تصميم المواقع العملية** و**AutoML وأتمتة الأعمال**. هل تود إرسال سؤالك مباشرة عبر نموذج التواصل ليصلك رد شخصي خلال 24 ساعة عمل؟",
+    en: "Great question! **YE Creation** is an independent studio in Blois focused on **clear business websites**, **AutoML**, and **workflow automation**. Would you like to send your question directly via the contact form for a personal reply within 24 business hours?"
   };
 
   function generateBotAnswer(userQuestion) {

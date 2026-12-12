@@ -172,6 +172,44 @@
     attachCardSpotlight(grid);
   }
 
+  function renderPricing(dict) {
+    const grid = document.getElementById("pricing-grid");
+    if (!grid || !dict.pricing) return;
+    grid.innerHTML = dict.pricing.items
+      .map(
+        (item) => `
+      <article class="pricing-card ${item.featured ? "pricing-card-featured" : ""}">
+        <div>
+          <h3>${item.name}</h3>
+          <div class="pricing-price">${item.price}</div>
+          <div class="pricing-delay">${item.delay}</div>
+          <p>${item.desc}</p>
+          <ul class="service-bullets">
+            ${item.bullets.map((b) => `<li>${b}</li>`).join("")}
+          </ul>
+        </div>
+        <a href="#contact" class="btn ${item.featured ? "btn-primary" : "btn-silver"} btn-sm">${item.cta}</a>
+      </article>
+    `
+      )
+      .join("");
+  }
+
+  function renderFaq(dict) {
+    const list = document.getElementById("faq-list");
+    if (!list || !dict.faq) return;
+    list.innerHTML = dict.faq.items
+      .map(
+        (item, idx) => `
+      <details class="faq-item" ${idx === 0 ? "open" : ""}>
+        <summary>${item.q}</summary>
+        <p>${item.a}</p>
+      </details>
+    `
+      )
+      .join("");
+  }
+
   function renderFounderTimelines(dict) {
     const expList = document.getElementById("timeline-exp-list");
     const eduList = document.getElementById("timeline-edu-list");
@@ -513,6 +551,32 @@
     document.body.style.overflow = "";
   }
 
+  function openLegalModal(type) {
+    const modal = document.getElementById("legal-modal");
+    const titleEl = document.getElementById("legal-modal-title");
+    const bodyEl = document.getElementById("legal-modal-body");
+    const closeBtn = document.getElementById("legal-close-btn");
+    const d = window.YE_I18N[currentLang];
+    if (!modal || !d?.legal) return;
+
+    if (type === "privacy") {
+      if (titleEl) titleEl.textContent = d.legal.privacyTitle;
+      if (bodyEl) bodyEl.innerHTML = d.legal.privacyHtml;
+    } else {
+      if (titleEl) titleEl.textContent = d.legal.mentionsTitle;
+      if (bodyEl) bodyEl.innerHTML = d.legal.mentionsHtml;
+    }
+    if (closeBtn) closeBtn.textContent = d.modal.close;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLegalModal() {
+    const modal = document.getElementById("legal-modal");
+    if (modal) modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
   /* ==========================================================================
      Language Application
      ========================================================================== */
@@ -532,8 +596,9 @@
 
     // Navbar
     setText("nav-services", d.nav.services);
-    setText("nav-lab", d.nav.lab);
+    setText("nav-pricing", d.nav.pricing);
     setText("nav-projects", d.nav.projects);
+    setText("nav-faq", d.nav.faq);
     setText("nav-founder", d.nav.founder);
     setText("nav-contact", d.nav.contact);
     setText("nav-cta", d.nav.cta);
@@ -544,7 +609,7 @@
     setText("hero-title-highlight", d.hero.titleHighlight);
     setText("hero-subtitle", d.hero.subtitle);
     setText("hero-cta-primary", d.hero.ctaPrimary);
-    setText("hero-cta-secondary", "▶ " + d.hero.ctaSecondary);
+    setText("hero-cta-secondary", d.hero.ctaSecondary);
     setText("stat-1-val", d.hero.stat1Val);
     setText("stat-1-lbl", d.hero.stat1Lbl);
     setText("stat-2-val", d.hero.stat2Val);
@@ -555,6 +620,21 @@
     setText("stat-4-lbl", d.hero.stat4Lbl);
     setText("console-header-title", d.hero.cardHeader);
     setText("console-status-text", d.hero.cardStatus);
+
+    // Pricing
+    if (d.pricing) {
+      setText("pricing-eyebrow", d.pricing.eyebrow);
+      setText("pricing-title", d.pricing.title);
+      setText("pricing-subtitle", d.pricing.subtitle);
+      renderPricing(d);
+    }
+
+    // FAQ
+    if (d.faq) {
+      setText("faq-eyebrow", d.faq.eyebrow);
+      setText("faq-title", d.faq.title);
+      renderFaq(d);
+    }
 
     // Loyol Cinematic Spotlight
     setText("loyol-eyebrow", d.loyol.eyebrow);
@@ -646,7 +726,7 @@
     setText("c-loc-lbl", d.contact.locLabel);
     setText("c-loc-val", d.contact.locValue);
     setText("c-email-lbl", d.contact.emailLabel);
-    setText("c-phone-lbl", d.contact.phoneLabel);
+    setText("c-email-val", d.contact.emailValue);
     setText("c-social-lbl", d.contact.socialLabel);
     setText("form-title", d.contact.formTitle);
     setText("f-name-lbl", d.contact.nameLbl);
@@ -654,6 +734,7 @@
     setText("f-service-lbl", d.contact.serviceLbl);
     setText("f-timeline-lbl", d.contact.budgetLbl);
     setText("f-msg-lbl", d.contact.msgLbl);
+    setText("f-rgpd-lbl", d.contact.rgpdLabel);
     setText("f-submit-btn", d.contact.submitBtn);
     setText("f-copy-btn", d.contact.copyBtn);
 
@@ -665,9 +746,15 @@
     if (msgInput) msgInput.placeholder = d.contact.msgPh;
     renderContactSelects(d);
 
-    // Footer
+    // Footer & Legal
     setText("footer-tagline", d.footer.tagline);
     setText("footer-rights", d.footer.rights);
+    if (d.legal) {
+      setText("open-mentions-btn", d.legal.mentionsLink);
+      setText("open-privacy-btn", d.legal.privacyLink);
+      setText("privacy-bar-text", d.legal.cookieText);
+      setText("privacy-bar-ok", d.legal.cookieBtn);
+    }
 
     // Refresh live simulators & chatbot UI
     updateAutoMLSim();
@@ -867,11 +954,42 @@
         if (e.target === modal) closeProjectModal();
       });
     }
+    // Legal modal & discreet zero-tracker privacy bar
+    const openMentions = document.getElementById("open-mentions-btn");
+    const openPrivacy = document.getElementById("open-privacy-btn");
+    const legalModal = document.getElementById("legal-modal");
+    const legalClose = document.getElementById("legal-close-btn");
+    if (openMentions) openMentions.addEventListener("click", () => openLegalModal("mentions"));
+    if (openPrivacy) openPrivacy.addEventListener("click", () => openLegalModal("privacy"));
+    if (legalClose) legalClose.addEventListener("click", closeLegalModal);
+    if (legalModal) {
+      legalModal.addEventListener("click", (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+    }
+
+    const privacyBar = document.getElementById("privacy-bar");
+    const privacyOk = document.getElementById("privacy-bar-ok");
+    if (privacyBar) {
+      let ack = null;
+      try { ack = localStorage.getItem("ye-privacy-ack"); } catch (_) {}
+      if (ack === "1") privacyBar.classList.add("hidden");
+      if (privacyOk) {
+        privacyOk.addEventListener("click", () => {
+          privacyBar.classList.add("hidden");
+          try { localStorage.setItem("ye-privacy-ack", "1"); } catch (_) {}
+        });
+      }
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeProjectModal();
+      if (e.key === "Escape") {
+        closeProjectModal();
+        closeLegalModal();
+      }
     });
 
-    // Contact & Quote Form handling
+    // Contact & Quote Form handling with RGPD Consent Verification
     const form = document.getElementById("ye-contact-form");
     const copyBtn = document.getElementById("f-copy-btn");
     const feedback = document.getElementById("form-feedback");
@@ -896,8 +1014,16 @@
     if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
+        const consent = document.getElementById("f-rgpd-consent");
+        if (consent && !consent.checked) {
+          if (feedback) {
+            feedback.textContent = window.YE_I18N[currentLang].contact.rgpdError;
+            feedback.classList.add("visible");
+          }
+          return;
+        }
         const brief = buildProjectBrief();
-        const service = document.getElementById("f-service")?.value || "Projet Digital & IA";
+        const service = document.getElementById("f-service")?.value || "Projet Web / AutoML";
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(brief).catch(() => {});
         }
