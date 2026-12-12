@@ -1,19 +1,12 @@
 (function () {
   "use strict";
 
-  let currentLang = "fr"; // French default per founder choice (France market + AR/EN switch)
+  let currentLang = "fr";
   let currentFilter = "all";
   let activeAutoMLDataset = "energy";
   let activeEtlEndpoint = "run-etl";
   let activeOcrSample = "invoice";
   let isSlowMo = false;
-
-  const SERVICE_ICONS = {
-    ai: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3v1a4 4 0 0 1-8 0v-1a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>`,
-    data: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>`,
-    web: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m7 10 2 2-2 2"/><path d="M12 14h4"/></svg>`,
-    iot: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/></svg>`
-  };
 
   function setText(id, val) {
     const el = document.getElementById(id);
@@ -27,37 +20,39 @@
     return String(m).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
   }
 
-  function attachCardSpotlight(container) {
-    if (!container) return;
-    container.querySelectorAll(".service-card, .project-card").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      });
-    });
+  /* ==========================================================================
+     Render Asymmetric Bento Services (2 Core + 2 Compact Supporting)
+     ========================================================================== */
+  function renderServices(dict) {
+    const grid = document.getElementById("services-grid");
+    if (!grid) return;
+    grid.innerHTML = dict.services.items
+      .map(
+        (srv) => `
+      <article class="bento-card ${srv.tier === "core" ? "is-core" : "is-support"}">
+        <div class="bento-media ${srv.lightBg ? "is-doc" : ""}">
+          <img src="${srv.image}" alt="${srv.title}" loading="lazy" />
+        </div>
+        <div class="bento-body">
+          <div class="bento-meta">
+            <span class="bento-num">${srv.num} — ${srv.tag}</span>
+            <span class="tier-pill ${srv.tier === "core" ? "is-core" : "is-support"}">${srv.tierLabel}</span>
+          </div>
+          <h3>${srv.title}</h3>
+          <p>${srv.desc}</p>
+          <ul class="clean-bullets">
+            ${srv.bullets.map((b) => `<li>${b}</li>`).join("")}
+          </ul>
+        </div>
+      </article>
+    `
+      )
+      .join("");
   }
 
-  function observeReveals() {
-    const els = document.querySelectorAll(".reveal:not(.in-view)");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("in-view"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    els.forEach((el) => io.observe(el));
-  }
-
+  /* ==========================================================================
+     Render Compact Horizontal Loyol Video Chapter Pills
+     ========================================================================== */
   function renderLoyolChapters(dict) {
     const list = document.getElementById("loyol-chapters-list");
     const video = document.getElementById("loyol-video");
@@ -66,60 +61,28 @@
     list.innerHTML = dict.loyol.chapters
       .map(
         (ch, idx) => `
-      <button type="button" class="chapter-card ${idx === 0 ? "active" : ""}" data-time="${ch.time}" data-idx="${idx}">
-        <span class="chapter-time">${ch.tag}</span>
-        <span class="chapter-body">
-          <strong>${ch.title}</strong>
-          <span>${ch.desc}</span>
-        </span>
+      <button type="button" class="chapter-pill ${idx === 0 ? "active" : ""}" data-time="${ch.time}" data-idx="${idx}">
+        <code>${ch.tag}</code> <span>${ch.title}</span>
       </button>
     `
       )
       .join("");
 
-    list.querySelectorAll(".chapter-card").forEach((btn) => {
+    list.querySelectorAll(".chapter-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         const t = parseFloat(btn.dataset.time || "0");
         if (video) {
           video.currentTime = t;
           video.play().catch(() => {});
         }
-        list.querySelectorAll(".chapter-card").forEach((b) => b.classList.toggle("active", b === btn));
+        list.querySelectorAll(".chapter-pill").forEach((b) => b.classList.toggle("active", b === btn));
       });
     });
   }
 
-  function renderServices(dict) {
-    const grid = document.getElementById("services-grid");
-    if (!grid) return;
-    grid.innerHTML = dict.services.items
-      .map(
-        (srv) => `
-      <article class="service-card ${srv.tier === "core" ? "service-card-core" : ""} reveal in-view">
-        ${
-          srv.image
-            ? `<div class="card-visual ${srv.lightBg ? "is-doc-frame" : ""}">
-                 <img src="${srv.image}" alt="${srv.title}" loading="lazy" />
-               </div>`
-            : ""
-        }
-        <div class="service-top">
-          <div class="service-icon">${SERVICE_ICONS[srv.icon] || SERVICE_ICONS.ai}</div>
-          <span class="service-tier ${srv.tier === "core" ? "service-tier-core" : "service-tier-support"}">${srv.tierLabel || srv.tag}</span>
-        </div>
-        <h3>${srv.title}</h3>
-        <p>${srv.desc}</p>
-        <ul class="service-bullets">
-          ${srv.bullets.map((b) => `<li>${b}</li>`).join("")}
-        </ul>
-      </article>
-    `
-      )
-      .join("");
-
-    attachCardSpotlight(grid);
-  }
-
+  /* ==========================================================================
+     Render 3-Column Case-Study Gallery (6 Unique Projects)
+     ========================================================================== */
   function renderProjects(dict) {
     const grid = document.getElementById("projects-grid");
     if (!grid) return;
@@ -130,22 +93,24 @@
     grid.innerHTML = filtered
       .map(
         (p) => `
-      <article class="project-card reveal in-view" data-category="${p.category}">
+      <article class="project-card" data-category="${p.category}">
         <div>
-          <div class="card-visual ${p.lightBg ? "is-doc-frame" : ""}">
+          <div class="project-thumb ${p.lightBg ? "is-doc" : ""}">
             <img src="${p.image}" alt="${p.title[currentLang]}" loading="lazy" />
           </div>
-          <div class="project-meta">
-            <span class="project-badge">${p.badge}</span>
-            <span class="project-repo">${p.year}</span>
-          </div>
-          <h3>${p.title[currentLang]}</h3>
-          <p>${p.summary[currentLang]}</p>
-          <div class="stack-tags">
-            ${p.stack.map((t) => `<span class="stack-tag">${t}</span>`).join("")}
+          <div class="project-body">
+            <div class="project-top-meta">
+              <span class="project-badge">${p.badge}</span>
+              <span class="project-year">${p.year}</span>
+            </div>
+            <h3>${p.title[currentLang]}</h3>
+            <p>${p.summary[currentLang]}</p>
+            <div class="stack-tags">
+              ${p.stack.map((t) => `<span class="stack-tag">${t}</span>`).join("")}
+            </div>
           </div>
         </div>
-        <div class="project-actions">
+        <div class="project-footer">
           ${
             p.liveUrl
               ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -153,10 +118,10 @@
                  </a>`
               : ""
           }
-          <button type="button" class="btn ${p.liveUrl ? "btn-silver" : "btn-primary"} btn-sm js-open-modal" data-project-id="${p.id}">
+          <button type="button" class="btn ${p.liveUrl ? "btn-outline" : "btn-primary"} btn-sm js-open-modal" data-project-id="${p.id}">
             ${dict.projects.btnDetails}
           </button>
-          <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-silver btn-sm">
+          <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
             ${dict.projects.btnGithub} ↗
           </a>
         </div>
@@ -168,31 +133,41 @@
     grid.querySelectorAll(".js-open-modal").forEach((btn) => {
       btn.addEventListener("click", () => openProjectModal(btn.dataset.projectId));
     });
-
-    attachCardSpotlight(grid);
   }
 
-  function renderPricing(dict) {
-    const grid = document.getElementById("pricing-grid");
-    if (!grid || !dict.pricing) return;
-    grid.innerHTML = dict.pricing.items
-      .map(
-        (item) => `
-      <article class="pricing-card ${item.featured ? "pricing-card-featured" : ""}">
-        <div>
-          <h3>${item.name}</h3>
-          <div class="pricing-price">${item.price}</div>
-          <div class="pricing-delay">${item.delay}</div>
-          <p>${item.desc}</p>
-          <ul class="service-bullets">
-            ${item.bullets.map((b) => `<li>${b}</li>`).join("")}
-          </ul>
+  function renderFounderTimelines(dict) {
+    const expList = document.getElementById("timeline-exp-list");
+    const eduList = document.getElementById("timeline-edu-list");
+    if (expList) {
+      expList.innerHTML = dict.founder.exp
+        .map(
+          (item) => `
+        <div class="tl-item">
+          <span class="tl-period">${item.period}</span>
+          <div>
+            <div class="tl-title">${item.title}</div>
+            <p class="tl-desc">${item.desc}</p>
+          </div>
         </div>
-        <a href="#contact" class="btn ${item.featured ? "btn-primary" : "btn-silver"} btn-sm">${item.cta}</a>
-      </article>
-    `
-      )
-      .join("");
+      `
+        )
+        .join("");
+    }
+    if (eduList) {
+      eduList.innerHTML = dict.founder.edu
+        .map(
+          (item) => `
+        <div class="tl-item">
+          <span class="tl-period">${item.period}</span>
+          <div>
+            <div class="tl-title">${item.title}</div>
+            <p class="tl-desc">${item.desc}</p>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
   }
 
   function renderFaq(dict) {
@@ -208,37 +183,6 @@
     `
       )
       .join("");
-  }
-
-  function renderFounderTimelines(dict) {
-    const expList = document.getElementById("timeline-exp-list");
-    const eduList = document.getElementById("timeline-edu-list");
-    if (expList) {
-      expList.innerHTML = dict.founder.exp
-        .map(
-          (item) => `
-        <div class="tl-item">
-          <span class="tl-period">${item.period}</span>
-          <div class="tl-title">${item.title}</div>
-          <p class="tl-desc">${item.desc}</p>
-        </div>
-      `
-        )
-        .join("");
-    }
-    if (eduList) {
-      eduList.innerHTML = dict.founder.edu
-        .map(
-          (item) => `
-        <div class="tl-item">
-          <span class="tl-period">${item.period}</span>
-          <div class="tl-title">${item.title}</div>
-          <p class="tl-desc">${item.desc}</p>
-        </div>
-      `
-        )
-        .join("");
-    }
   }
 
   function renderContactSelects(dict) {
@@ -257,7 +201,7 @@
   }
 
   /* ==========================================================================
-     Interactive Lab Simulators (Grounded in Real GitHub Repositories)
+     Simplified Browser Previews
      ========================================================================== */
   function updateAutoMLSim() {
     const out = document.getElementById("automl-output");
@@ -265,33 +209,33 @@
 
     const configs = {
       energy: {
-        file: "simulation_donnees_batiments_nombre_pieces.csv",
-        rows: "142,800 rows • 9 features",
-        cleaned: "0 missing remaining (imputed 1,240 NaNs via data_cleaning_model.pkl)",
+        file: "simulation_donnees_batiments.csv",
+        rows: "142 800 lignes • 9 colonnes",
+        cleaned: "Valeurs manquantes imputées (data_cleaning_model.pkl)",
         models: [
-          { name: "RandomForestRegressor (MLflow Run #a84f)", score: 94.6 },
-          { name: "GradientBoostingRegressor (MLflow Run #b12c)", score: 92.1 },
-          { name: "RidgeCV Baseline (MLflow Run #c03d)", score: 84.3 }
+          { name: "RandomForestRegressor", score: 94.6 },
+          { name: "GradientBoostingRegressor", score: 92.1 },
+          { name: "RidgeCV Baseline", score: 84.3 }
         ]
       },
       mooc: {
         file: "mooc.data1.json + user.csv",
-        rows: "48,320 learners • TF-IDF + Tabular",
-        cleaned: "Normalized timestamps + vectorized learner goals (vectorizer_goals.pkl)",
+        rows: "48 320 apprenants • TF-IDF",
+        cleaned: "Vectorisation objectifs (vectorizer_goals.pkl)",
         models: [
-          { name: "RandomForest Completion Model (Run #f91a)", score: 91.8 },
-          { name: "LogisticRegression + TF-IDF (Run #e40b)", score: 87.4 },
-          { name: "DecisionTree Baseline (Run #d19e)", score: 81.2 }
+          { name: "RandomForest Completion", score: 91.8 },
+          { name: "LogisticRegression + TF-IDF", score: 87.4 },
+          { name: "DecisionTree Baseline", score: 81.2 }
         ]
       },
       fintech: {
-        file: "digital_wallets_realtime_feed.csv",
-        rows: "12,450 fee matrices • 14 currencies",
-        cleaned: "Outliers normalized • JSON schema validated via DRF Serializer",
+        file: "digital_wallets_feed.csv",
+        rows: "12 450 grilles tarifaires",
+        cleaned: "Schéma validé via DRF Serializer",
         models: [
-          { name: "ExtraTrees Fee Optimizer (Run #77de)", score: 96.2 },
-          { name: "RandomForest Classifier (Run #65ab)", score: 93.5 },
-          { name: "KNN Comparator (Run #42cc)", score: 86.9 }
+          { name: "ExtraTrees Optimizer", score: 96.2 },
+          { name: "RandomForest Classifier", score: 93.5 },
+          { name: "KNN Comparator", score: 86.9 }
         ]
       }
     };
@@ -299,22 +243,22 @@
     const c = configs[activeAutoMLDataset] || configs.energy;
     out.innerHTML = `
       <div class="lab-output-header">
-        <span>Django + DRF + MLflow • csv_processor</span>
+        <span>Aperçu navigateur • csv_processor</span>
         <span>
-          <a href="https://automl-oakp.onrender.com/" target="_blank" rel="noopener" style="margin-inline-end:10px;">🚀 App Live ↗</a>
+          <a href="https://automl-oakp.onrender.com/" target="_blank" rel="noopener" style="margin-inline-end:8px;">App Live ↗</a>
           <a href="https://github.com/Yayahajdar/automl" target="_blank" rel="noopener">GitHub ↗</a>
         </span>
       </div>
-      <div><span style="color:#ff8c38">$</span> dataset: <strong>${c.file}</strong> (${c.rows})</div>
-      <div style="color:#bfc6d6;margin-top:4px;">✔ Auto-Clean: ${c.cleaned}</div>
+      <div><span style="color:#ff8533">$</span> fichier : <strong>${c.file}</strong> (${c.rows})</div>
+      <div style="color:#94a3b8;margin-top:3px;">✔ ${c.cleaned}</div>
       <div class="metric-bars">
         ${c.models
           .map(
             (m) => `
-          <div class="mbar-row">
+          <div>
             <div class="mbar-top">
               <span>${m.name}</span>
-              <strong style="color:#ff8c38">${m.score}% R²/F1</strong>
+              <strong style="color:#ff944d">${m.score}%</strong>
             </div>
             <div class="mbar-track"><div class="mbar-fill" style="width:${m.score}%"></div></div>
           </div>
@@ -331,44 +275,32 @@
 
     const responses = {
       "run-etl": `{
-  "endpoint": "POST /run-etl",
-  "auth": "X-API-Key: verified",
-  "status": "ETL started in background (FastAPI BackgroundTasks)",
-  "extractors": ["extract_api.py", "extract_web.py", "extract_csv.py", "extract_sql.py", "extract_big.py"],
-  "transform": "Normalized & deduplicated via Pandas",
-  "targets": {
-    "postgresql": "load_pg.py -> COMMIT OK (SQLAlchemy)",
-    "mongodb": "load_mongo.py -> UPSERT OK (nba_db)"
-  }
+  "preview": "POST /run-etl (exemple JSON)",
+  "extractors": ["api", "web_scraping", "csv", "sql", "big_data"],
+  "transform": "Normalisation Pandas",
+  "targets": { "postgresql": "OK", "mongodb": "OK" }
 }`,
       "rgpd": `{
-  "endpoint": "GET /rgpd/info",
-  "module": "rgpd_compliance_check.py",
+  "preview": "GET /rgpd/info (rgpd_compliance_check.py)",
   "gdpr_compliant": true,
-  "checks": {
-    "pii_minimized": true,
-    "api_key_protection": "ENABLED (Header X-API-Key)",
-    "audit_trail": "PostgreSQL + MongoDB synced",
-    "hosting_zone": "EU / France Ready"
-  }
+  "pii_minimized": true,
+  "api_key_auth": "Header X-API-Key"
 }`,
       "players": `{
-  "endpoint": "GET /players?page=1&size=2",
-  "source": "PostgreSQL SessionLocal (models.py)",
-  "count": 2,
+  "preview": "GET /players?page=1&size=2",
   "items": [
-    { "id": 14, "first": "Nikola", "last": "Jokic", "pos": "C", "team_id": 8 },
-    { "id": 23, "first": "Victor", "last": "Wembanyama", "pos": "C-F", "team_id": 27 }
+    { "id": 14, "first": "Nikola", "last": "Jokic", "pos": "C" },
+    { "id": 23, "first": "Victor", "last": "Wembanyama", "pos": "C-F" }
   ]
 }`
     };
 
     out.innerHTML = `
       <div class="lab-output-header">
-        <span>FastAPI + PostgreSQL + MongoDB</span>
+        <span>Exemple JSON • FastAPI</span>
         <a href="https://github.com/Yayahajdar/nba" target="_blank" rel="noopener">Yayahajdar/nba ↗</a>
       </div>
-      <pre style="white-space:pre-wrap;color:#dde2ec;line-height:1.55;">${responses[activeEtlEndpoint]}</pre>
+      <pre style="white-space:pre-wrap;line-height:1.55;">${responses[activeEtlEndpoint]}</pre>
     `;
   }
 
@@ -393,10 +325,9 @@
 
     out.innerHTML = `
       <div class="lab-output-header">
-        <span>Jeedom API → Apache Kafka → TemperaturePredictor</span>
+        <span>Simulation navigateur • SmartHome</span>
         <a href="https://github.com/Yayahajdar/smartlast" target="_blank" rel="noopener">Yayahajdar/smartlast ↗</a>
       </div>
-      <div style="color:#bfc6d6">topic: <span style="color:#ff8c38">smarthome.telemetry.live</span> • model: <strong>random_forest</strong></div>
       <div class="kpi-pair">
         <div class="kpi-box">
           <div class="num">${predictedTemp} °C</div>
@@ -407,9 +338,6 @@
           <div class="cap">${dict.lab.smarthome.savingTitle}</div>
         </div>
       </div>
-      <div style="margin-top:0.85rem;font-size:0.75rem;color:#959fb3;">
-        ✔ JeedomClient synced • SQLAlchemy SQLite/PG persisted • Dash/Plotly interval: 5m
-      </div>
     `;
   }
 
@@ -419,49 +347,35 @@
 
     const payloads = {
       invoice: {
-        header: "Azure Computer Vision 4.0 • francecentral",
+        header: "Exemple OCR • Azure Vision",
         link: "https://github.com/Yayahajdar/IA_projet/tree/main/ocr",
         body: `{
-  "document": "FAC_2024_0002-2338479.pdf",
-  "azure_region": "francecentral",
-  "ocr_confidence": 0.992,
-  "extracted_fields": {
+  "document": "FAC_2024_0002.pdf",
+  "region": "francecentral",
+  "fields": {
     "invoice_id": "FAC-2024-0002",
-    "vendor": "Loire Services SAS (41000 Blois)",
     "total_ht": "1 450,00 EUR",
-    "tva_20": "290,00 EUR",
     "total_ttc": "1 740,00 EUR",
-    "qr_verified": true,
-    "duplicate_check": "UNIQUE (double.py -> OK)"
+    "duplicate_check": "UNIQUE"
   }
 }`
       },
       blois: {
-        header: "Azure Speech (fr-FR) + HuggingFace XLM-RoBERTa NER",
+        header: "Exemple NLP • Azure Speech + XLM-RoBERTa",
         link: "https://github.com/Yayahajdar/IA_projet/tree/main/Vocal-weather",
         body: `{
-  "speech_sdk_lang": "fr-FR",
   "transcript": "Quel temps fera-t-il à Blois ce week-end ?",
-  "ner_model": "xlm-roberta-large-finetuned-conll03-english",
-  "entities": [
-    { "entity": "LOC", "word": "Blois", "score": 0.998 }
-  ],
-  "opencage_geocode": { "lat": 47.5861, "lng": 1.3359, "postal": "41000" },
-  "temporal_parser": "Saturday + Sunday (weekend_start_date)"
+  "entity_loc": "Blois (41000)",
+  "coords": { "lat": 47.5861, "lng": 1.3359 }
 }`
       },
       tours: {
-        header: "Azure Speech (fr-FR) + HuggingFace XLM-RoBERTa NER",
+        header: "Exemple NLP • Azure Speech + XLM-RoBERTa",
         link: "https://github.com/Yayahajdar/IA_projet/tree/main/Vocal-weather",
         body: `{
-  "speech_sdk_lang": "fr-FR",
   "transcript": "Prévisions météo pour Tours demain matin",
-  "ner_model": "xlm-roberta-large-finetuned-conll03-english",
-  "entities": [
-    { "entity": "LOC", "word": "Tours", "score": 0.997 }
-  ],
-  "opencage_geocode": { "lat": 47.3941, "lng": 0.6848, "region": "Centre-Val de Loire" },
-  "temporal_parser": "tomorrow • 09:00"
+  "entity_loc": "Tours (37000)",
+  "coords": { "lat": 47.3941, "lng": 0.6848 }
 }`
       }
     };
@@ -470,14 +384,14 @@
     out.innerHTML = `
       <div class="lab-output-header">
         <span>${p.header}</span>
-        <a href="${p.link}" target="_blank" rel="noopener">Yayahajdar/IA_projet ↗</a>
+        <a href="${p.link}" target="_blank" rel="noopener">IA_projet ↗</a>
       </div>
-      <pre style="white-space:pre-wrap;color:#dde2ec;line-height:1.55;">${p.body}</pre>
+      <pre style="white-space:pre-wrap;line-height:1.55;">${p.body}</pre>
     `;
   }
 
   /* ==========================================================================
-     Modal Viewer (with Live Video or High-Res Visual Preview)
+     Modals (Project Details & Legal / RGPD)
      ========================================================================== */
   function openProjectModal(projectId) {
     const project = window.YE_PROJECTS.find((p) => p.id === projectId);
@@ -495,14 +409,10 @@
 
     const mediaBox = document.getElementById("modal-media-box");
     if (mediaBox) {
-      mediaBox.classList.toggle("is-doc-frame", Boolean(project.lightBg && !project.video));
-      if (project.video) {
-        mediaBox.innerHTML = `<video src="${project.video}" controls autoplay muted loop playsinline></video>`;
-      } else if (project.image) {
-        mediaBox.innerHTML = `<img src="${project.image}" alt="${project.title[currentLang]}" />`;
-      } else {
-        mediaBox.innerHTML = "";
-      }
+      mediaBox.classList.toggle("is-doc-frame", Boolean(project.lightBg));
+      mediaBox.innerHTML = project.image
+        ? `<img src="${project.image}" alt="${project.title[currentLang]}" />`
+        : "";
     }
 
     const archList = document.getElementById("modal-arch-list");
@@ -578,7 +488,7 @@
   }
 
   /* ==========================================================================
-     Language Application
+     Language Switcher
      ========================================================================== */
   function applyLanguage(lang) {
     if (!window.YE_I18N[lang]) return;
@@ -596,10 +506,10 @@
 
     // Navbar
     setText("nav-services", d.nav.services);
-    setText("nav-pricing", d.nav.pricing);
     setText("nav-projects", d.nav.projects);
-    setText("nav-faq", d.nav.faq);
+    setText("nav-lab", d.nav.lab);
     setText("nav-founder", d.nav.founder);
+    setText("nav-faq", d.nav.faq);
     setText("nav-contact", d.nav.contact);
     setText("nav-cta", d.nav.cta);
 
@@ -621,23 +531,14 @@
     setText("console-header-title", d.hero.cardHeader);
     setText("console-status-text", d.hero.cardStatus);
 
-    // Pricing
-    if (d.pricing) {
-      setText("pricing-eyebrow", d.pricing.eyebrow);
-      setText("pricing-title", d.pricing.title);
-      setText("pricing-subtitle", d.pricing.subtitle);
-      renderPricing(d);
-    }
+    // 01 Services
+    setText("services-index", d.services.index);
+    setText("services-title", d.services.title);
+    setText("services-subtitle", d.services.subtitle);
+    renderServices(d);
 
-    // FAQ
-    if (d.faq) {
-      setText("faq-eyebrow", d.faq.eyebrow);
-      setText("faq-title", d.faq.title);
-      renderFaq(d);
-    }
-
-    // Loyol Cinematic Spotlight
-    setText("loyol-eyebrow", d.loyol.eyebrow);
+    // 02 Loyol Video
+    setText("loyol-index", d.loyol.index);
     setText("loyol-title", d.loyol.title);
     setText("loyol-subtitle", d.loyol.subtitle);
     setText("loyol-live-tag", d.loyol.liveTag);
@@ -647,47 +548,8 @@
     setText("loyol-fs-btn", "⛶ " + d.loyol.fullscreen);
     renderLoyolChapters(d);
 
-    // Services
-    setText("services-eyebrow", d.services.eyebrow);
-    setText("services-title", d.services.title);
-    setText("services-subtitle", d.services.subtitle);
-    renderServices(d);
-
-    // Interactive Lab
-    setText("lab-eyebrow", d.lab.eyebrow);
-    setText("lab-title", d.lab.title);
-    setText("lab-subtitle", d.lab.subtitle);
-    setText("tab-btn-automl", d.lab.tabs.automl);
-    setText("tab-btn-etl", d.lab.tabs.etl);
-    setText("tab-btn-smarthome", d.lab.tabs.smarthome);
-    setText("tab-btn-ocr", d.lab.tabs.ocr);
-
-    setText("lab-automl-title", d.lab.automl.title);
-    setText("lab-automl-desc", d.lab.automl.desc);
-    setText("ds-btn-energy", d.lab.automl.ds1);
-    setText("ds-btn-mooc", d.lab.automl.ds2);
-    setText("ds-btn-fintech", d.lab.automl.ds3);
-    setText("automl-run-btn", d.lab.automl.runBtn);
-    setText("automl-live-btn", "🚀 " + d.projects.btnLive + " ↗");
-
-    setText("lab-etl-title", d.lab.etl.title);
-    setText("lab-etl-desc", d.lab.etl.desc);
-    setText("etl-run-btn", d.lab.etl.runBtn);
-
-    setText("lab-sh-title", d.lab.smarthome.title);
-    setText("lab-sh-desc", d.lab.smarthome.desc);
-    setText("sh-rooms-lbl", d.lab.smarthome.roomsLbl);
-    setText("sh-ext-lbl", d.lab.smarthome.extTempLbl);
-    setText("sh-occ-lbl", d.lab.smarthome.occLbl);
-
-    setText("lab-ocr-title", d.lab.ocr.title);
-    setText("lab-ocr-desc", d.lab.ocr.desc);
-    setText("ocr-btn-invoice", d.lab.ocr.sample1);
-    setText("ocr-btn-blois", d.lab.ocr.sample2);
-    setText("ocr-btn-tours", d.lab.ocr.sample3);
-
-    // Projects
-    setText("projects-eyebrow", d.projects.eyebrow);
+    // 03 Projects
+    setText("projects-index", d.projects.index);
     setText("projects-title", d.projects.title);
     setText("projects-subtitle", d.projects.subtitle);
     setText("filter-all", d.projects.filters.all);
@@ -696,7 +558,6 @@
     setText("filter-web", d.projects.filters.web);
     renderProjects(d);
 
-    // Post-Projects CTA Banner
     if (d.projectsCta) {
       setText("projects-cta-title", d.projectsCta.title);
       setText("projects-cta-subtitle", d.projectsCta.subtitle);
@@ -704,29 +565,59 @@
       setText("projects-cta-secondary", d.projectsCta.secondaryBtn);
     }
 
-    // Founder
-    setText("founder-eyebrow", d.founder.eyebrow);
+    // 04 Preview Lab
+    setText("lab-index", d.lab.index);
+    setText("lab-title", d.lab.title);
+    setText("lab-subtitle", d.lab.subtitle);
+    setText("tab-btn-automl", d.lab.tabs.automl);
+    setText("tab-btn-etl", d.lab.tabs.etl);
+    setText("tab-btn-smarthome", d.lab.tabs.smarthome);
+    setText("tab-btn-ocr", d.lab.tabs.ocr);
+    setText("lab-automl-title", d.lab.automl.title);
+    setText("lab-automl-desc", d.lab.automl.desc);
+    setText("ds-btn-energy", d.lab.automl.ds1);
+    setText("ds-btn-mooc", d.lab.automl.ds2);
+    setText("ds-btn-fintech", d.lab.automl.ds3);
+    setText("automl-run-btn", d.lab.automl.runBtn);
+    setText("automl-live-btn", "🚀 " + d.projects.btnLive + " ↗");
+    setText("lab-etl-title", d.lab.etl.title);
+    setText("lab-etl-desc", d.lab.etl.desc);
+    setText("etl-run-btn", d.lab.etl.runBtn);
+    setText("lab-sh-title", d.lab.smarthome.title);
+    setText("lab-sh-desc", d.lab.smarthome.desc);
+    setText("sh-rooms-lbl", d.lab.smarthome.roomsLbl);
+    setText("sh-ext-lbl", d.lab.smarthome.extTempLbl);
+    setText("sh-occ-lbl", d.lab.smarthome.occLbl);
+    setText("lab-ocr-title", d.lab.ocr.title);
+    setText("lab-ocr-desc", d.lab.ocr.desc);
+    setText("ocr-btn-invoice", d.lab.ocr.sample1);
+    setText("ocr-btn-blois", d.lab.ocr.sample2);
+    setText("ocr-btn-tours", d.lab.ocr.sample3);
+
+    // 05 Founder
+    setText("founder-index", d.founder.index);
     setText("founder-title", d.founder.title);
     setText("founder-role", d.founder.role);
     setText("founder-bio-1", d.founder.bio1);
-    const bio2El = document.getElementById("founder-bio-2");
-    if (bio2El) {
-      bio2El.textContent = d.founder.bio2 || "";
-      bio2El.style.display = d.founder.bio2 ? "block" : "none";
-    }
     setText("founder-skills-title", d.founder.highlightsTitle);
     setText("timeline-exp-title", d.founder.timelineExpTitle);
     setText("timeline-edu-title", d.founder.timelineEduTitle);
     renderFounderTimelines(d);
 
-    // Contact
-    setText("contact-eyebrow", d.contact.eyebrow);
+    // 06 FAQ
+    setText("faq-index", d.faq.index);
+    setText("faq-title", d.faq.title);
+    setText("faq-subtitle", d.faq.subtitle);
+    renderFaq(d);
+
+    // 07 Contact
+    setText("contact-index", d.contact.index);
     setText("contact-title", d.contact.title);
     setText("contact-subtitle", d.contact.subtitle);
     setText("c-loc-lbl", d.contact.locLabel);
     setText("c-loc-val", d.contact.locValue);
-    setText("c-email-lbl", d.contact.emailLabel);
-    setText("c-email-val", d.contact.emailValue);
+    setText("c-legal-lbl", d.contact.legalIdLabel);
+    setText("c-legal-val", d.contact.legalIdValue);
     setText("c-social-lbl", d.contact.socialLabel);
     setText("form-title", d.contact.formTitle);
     setText("f-name-lbl", d.contact.nameLbl);
@@ -756,7 +647,6 @@
       setText("privacy-bar-ok", d.legal.cookieBtn);
     }
 
-    // Refresh live simulators & chatbot UI
     updateAutoMLSim();
     updateEtlSim();
     updateSmartHomeSim();
@@ -764,11 +654,10 @@
     if (typeof window.YE_SYNC_CHATBOT_LANG === "function") {
       window.YE_SYNC_CHATBOT_LANG(lang);
     }
-    observeReveals();
   }
 
   /* ==========================================================================
-     Loyol Cinema Video Player Initialization
+     Video Player & Theme Toggle Init
      ========================================================================== */
   function initLoyolCinemaPlayer() {
     const video = document.getElementById("loyol-video");
@@ -788,24 +677,20 @@
       if (fill) fill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
       if (timeEl) timeEl.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
 
-      // Sync active chapter highlight
       const chapters = window.YE_I18N[currentLang]?.loyol?.chapters || [];
       let activeIdx = 0;
       for (let i = 0; i < chapters.length; i++) {
         if (cur >= chapters[i].time - 0.15) activeIdx = i;
       }
-      document.querySelectorAll("#loyol-chapters-list .chapter-card").forEach((card, idx) => {
-        card.classList.toggle("active", idx === activeIdx);
+      document.querySelectorAll("#loyol-chapters-list .chapter-pill").forEach((pill, idx) => {
+        pill.classList.toggle("active", idx === activeIdx);
       });
     });
 
     if (playBtn) {
       playBtn.addEventListener("click", () => {
-        if (video.paused) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
       });
     }
 
@@ -822,13 +707,9 @@
     if (fsBtn) {
       fsBtn.addEventListener("click", () => {
         const target = fsBox || video;
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        } else if (target.requestFullscreen) {
-          target.requestFullscreen().catch(() => {});
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        }
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
       });
     }
 
@@ -836,19 +717,15 @@
       track.addEventListener("click", (e) => {
         const rect = track.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        if (video.duration) {
-          video.currentTime = ratio * video.duration;
-        }
+        if (video.duration) video.currentTime = ratio * video.duration;
       });
     }
   }
 
-  /* ==========================================================================
-     Day / Night Mode Toggle (Persisted in localStorage)
-     ========================================================================== */
   function initThemeToggle() {
     const btn = document.getElementById("theme-toggle");
-    const saved = localStorage.getItem("ye-theme");
+    let saved = null;
+    try { saved = localStorage.getItem("ye-theme"); } catch (_) {}
     if (saved === "light" || saved === "dark") {
       document.documentElement.setAttribute("data-theme", saved);
     }
@@ -857,25 +734,18 @@
       const current = document.documentElement.getAttribute("data-theme") || "dark";
       const next = current === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("ye-theme", next);
-      } catch (_) {}
+      try { localStorage.setItem("ye-theme", next); } catch (_) {}
     });
   }
 
-  /* ==========================================================================
-     Event Listeners Initialization
-     ========================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
-    // Day / Night Theme
     initThemeToggle();
+    initLoyolCinemaPlayer();
 
-    // Language buttons
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    // Mobile nav menu
     const mobileBtn = document.getElementById("mobile-toggle");
     const navLinks = document.getElementById("nav-links");
     if (mobileBtn && navLinks) {
@@ -885,10 +755,6 @@
       });
     }
 
-    // Loyol Cinema Player
-    initLoyolCinemaPlayer();
-
-    // Lab Tabs
     document.querySelectorAll(".lab-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         const target = tab.dataset.tab;
@@ -899,7 +765,6 @@
       });
     });
 
-    // Lab 1: AutoML dataset chips
     document.querySelectorAll("[data-automl-ds]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeAutoMLDataset = btn.dataset.automlDs;
@@ -910,7 +775,6 @@
     const autoRunBtn = document.getElementById("automl-run-btn");
     if (autoRunBtn) autoRunBtn.addEventListener("click", updateAutoMLSim);
 
-    // Lab 2: ETL endpoints
     document.querySelectorAll("[data-etl-ep]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeEtlEndpoint = btn.dataset.etlEp;
@@ -921,13 +785,11 @@
     const etlRunBtn = document.getElementById("etl-run-btn");
     if (etlRunBtn) etlRunBtn.addEventListener("click", updateEtlSim);
 
-    // Lab 3: SmartHome Sliders
     ["sh-rooms", "sh-ext", "sh-occ"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", updateSmartHomeSim);
     });
 
-    // Lab 4: OCR & Vocal NER samples
     document.querySelectorAll("[data-ocr-sample]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeOcrSample = btn.dataset.ocrSample;
@@ -936,7 +798,6 @@
       });
     });
 
-    // Portfolio filters
     document.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
@@ -945,7 +806,6 @@
       });
     });
 
-    // Modal close events
     const modal = document.getElementById("project-modal");
     const closeBtn = document.getElementById("modal-close-btn");
     if (closeBtn) closeBtn.addEventListener("click", closeProjectModal);
@@ -954,7 +814,7 @@
         if (e.target === modal) closeProjectModal();
       });
     }
-    // Legal modal & discreet zero-tracker privacy bar
+
     const openMentions = document.getElementById("open-mentions-btn");
     const openPrivacy = document.getElementById("open-privacy-btn");
     const legalModal = document.getElementById("legal-modal");
@@ -989,7 +849,6 @@
       }
     });
 
-    // Contact & Quote Form handling with RGPD Consent Verification
     const form = document.getElementById("ye-contact-form");
     const copyBtn = document.getElementById("f-copy-btn");
     const feedback = document.getElementById("form-feedback");
@@ -1002,12 +861,12 @@
       const msg = (document.getElementById("f-msg")?.value || "").trim() || "-";
 
       return (
-        `[YE Creation — Nouveau Projet]\n` +
+        `[YE Creation — Demande de projet]\n` +
         `Nom / Entreprise : ${name}\n` +
         `Email : ${email}\n` +
-        `Besoin : ${service}\n` +
-        `Délai : ${timeline}\n\n` +
-        `Description :\n${msg}`
+        `Projet : ${service}\n` +
+        `Échéance : ${timeline}\n\n` +
+        `Message :\n${msg}`
       );
     }
 
@@ -1050,7 +909,6 @@
       });
     }
 
-    // Boot default language (French)
     applyLanguage("fr");
   });
 })();

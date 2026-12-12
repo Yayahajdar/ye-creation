@@ -164,13 +164,25 @@
       weight: 3,
       keywords: ["prix", "tarif", "tarifs", "cout", "coute", "devis", "budget", "combien", "gratuit", "سعر", "اسعار", "تكلفه", "بكم", "عرض سعر", "ميزانيه", "مجاني", "price", "pricing", "cost", "quote", "budget", "rate"],
       reply: {
-        fr: "Voici mes repères tarifaires indicatifs (studio indépendant, sans surcoût d'agence) :\n• **Site Vitrine Pro** : à partir de **790 €** (~2 semaines)\n• **Application Web ou Automatisation AutoML / OCR** : à partir de **1 500 €** (3 à 5 semaines)\n• **Mission Data / Conseil** : à partir de **350 € / jour**\nLe premier échange de 30 minutes et le devis détaillé sont gratuits.",
-        ar: "إليك الأسعار التقديرية الواضحة (استوديو مستقل بدون تكاليف وسطاء):\n• **موقع تعريفي احترافي**: ابتداءً من **790 €** (حوالي أسبوعين)\n• **تطبيق ويب أو أتمتة AutoML / OCR**: ابتداءً من **1,500 €** (3 إلى 5 أسابيع)\n• **استشارة بيانات أو تطوير يومي**: ابتداءً من **350 € / يوم**\nالمكالمة الأولية (30 دقيقة) وعرض السعر الثابت مجانيان.",
-        en: "Here are my transparent starting rates (independent studio, no agency overhead):\n• **Business Website**: starting at **€790** (~2 weeks)\n• **Web App or AutoML / OCR Automation**: starting at **€1,500** (3–5 weeks)\n• **Data / Technical Consulting**: starting at **€350 / day**\nIncludes a free 30-minute discovery call and fixed quote."
+        fr: "Chaque projet fait l'objet d'un **devis personnalisé et détaillé** établi selon votre besoin exact (site vitrine, application métier ou automatisation AutoML / OCR). **Le premier échange de 30 minutes est gratuit et sans engagement**, avec une réponse sous 24h ouvrées.",
+        ar: "يتم إعداد **عرض سعر مخصص ومفصل** بحسب نطاق مشروعك الفعلي (موقع ويب، تطبيق أعمال، أو أتمتة AutoML / OCR). **المكالمة التمهيدية الأولية (30 دقيقة) مجانية تماماً ودون التزام**، مع رد واضح خلال 24 ساعة عمل.",
+        en: "Every project receives a **tailored, fixed-scope quote** based on your exact requirements (business website, custom web app, or AutoML / OCR automation). **The initial 30-minute discovery call is free**, with a clear reply within 24 business hours."
       },
       actions: [
-        { href: "#pricing", label: { fr: "💶 Voir les tarifs", ar: "💶 عرض الأسعار", en: "💶 View Pricing" } },
-        { href: "#contact", label: { fr: "✉️ Demander un devis", ar: "✉️ اطلب عرض سعر", en: "✉️ Request Quote" } }
+        { href: "#contact", label: { fr: "✉️ Demander un devis sur-mesure", ar: "✉️ اطلب عرض سعر مخصص", en: "✉️ Request a Tailored Quote" } }
+      ]
+    },
+    {
+      id: "legal_siren",
+      weight: 3,
+      keywords: ["siren", "siret", "legal", "legales", "mentions", "statut", "entrepreneur", "entreprise", "قانوني", "قانونيه", "سجل", "رسمي", "ترخيص", "سيرين"],
+      reply: {
+        fr: "Informations légales officielles :\n• **Nom légal** : Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (EI)\n• **Nom commercial** : YE Creation\n• **Siège** : Blois (41000), France\n• **SIREN** : **134 124 387** *(SIRET en cours d'activation)*",
+        ar: "البيانات القانونية الرسمية:\n• **الاسم القانوني**: Ahmed Yahya HAJ DARWISH — Entrepreneur individuel\n• **الاسم التجاري**: YE Creation\n• **العنوان**: Blois (41000), France\n• **رقم SIREN**: **134 124 387** *(ورقم SIRET فور تفعيله)*",
+        en: "Official legal registration:\n• **Legal Name**: Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (Sole Proprietor)\n• **Trade Name**: YE Creation\n• **Location**: Blois (41000), France\n• **SIREN**: **134 124 387** *(SIRET pending activation)*"
+      },
+      actions: [
+        { href: "#contact", label: { fr: "📝 Me contacter", ar: "📝 تواصل معي", en: "📝 Contact Me" } }
       ]
     },
     {
