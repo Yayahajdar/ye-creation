@@ -149,14 +149,15 @@
     {
       id: "founder_cv",
       weight: 3,
-      keywords: ["ahmed", "yahya", "darwish", "fondateur", "qui", "cv", "parcours", "diplome", "experience", "master", "simplon", "microsoft", "احمد", "يحيي", "درويش", "مؤسس", "من هو", "خبره", "شهادات", "سيره", "ماجستير"],
+      keywords: ["ahmed", "yahya", "darwish", "fondateur", "qui", "cv", "resume", "pdf", "telecharger", "download", "parcours", "diplome", "experience", "master", "simplon", "microsoft", "احمد", "يحيي", "درويش", "مؤسس", "من هو", "خبره", "شهادات", "سيره", "تحميل", "تنزيل", "ماجستير"],
       reply: {
-        fr: "**YE Creation** est fondée par **Ahmed Yahya HAJ DARWISH** (basé à Blois) :\n• **+10 ans d'expérience** : Web Designer UI/UX chez *Loyol (Blois)*, Développeur Web à la *Maison de Bégon (Blois)*, Data Analyst au *Croissant Rouge* et 8 ans Data Analyst / Responsable Oracle & Réseau à l'*Hôpital Universitaire Al Kindi*.\n• **Diplômes** : **Bac+4 Développeur IA** (*École IA Microsoft By Simplon*, Tours 2025), **Bac+2 Développeur Web** (*CCI Campus Blois*), et **Double Master** en Ingénierie & Systèmes d'Information.\n• **Trilingue** : Français, Anglais (C1) et Arabe (langue maternelle).",
-        ar: "مؤسس **YE Creation** هو المهندس **أحمد يحيى حاج درويش** (مقيم في بلوا - فرنسا):\n• **أكثر من 10 سنوات خبرة**: مصمم ومطور UI/UX في شركة *Loyol (بلوا)*، مطور ويب في *Maison de Bégon (بلوا)*، محلل بيانات في *الهلال الأحمر*، و8 سنوات محلل بيانات ومسؤول قواعد *Oracle* والشبكات في *مشفى الكندي الجامعي*.\n• **المؤهلات الأكاديمية**: شهادة مطور ذكاء اصطناعي **Bac+4** من *مدرسة Microsoft للذكاء الاصطناعي (Simplon - Tours)*، وشهادة مطور ويب من *CCI Campus Blois*، و**شهادتا ماجستير** في هندسة ونظم المعلومات.\n• **يتحدث 3 لغات بطلاقة**: العربية، الفرنسية، والإنجليزية (مستوى متقدم C1).",
-        en: "**YE Creation** was founded by **Ahmed Yahya HAJ DARWISH** in Blois, France:\n• **10+ years experience**: UI/UX Web Designer at *Loyol (Blois)*, Web Developer at *Maison de Bégon (Blois)*, Data Analyst at the *Red Crescent*, and 8 years as Oracle Data Analyst & Systems Lead at *Al Kindi University Hospital*.\n• **Education**: **AI Developer Degree (Bac+4)** from *Microsoft AI School by Simplon*, Web Dev Degree from *CCI Campus Blois*, plus a **Double Master's** in Computer & Information Systems.\n• **Fluent Trilingual**: French, Advanced English (C1), and Native Arabic."
+        fr: "**YE Creation** est fondée par **Ahmed Yahya HAJ DARWISH** (basé à Blois) :\n• **+10 ans d'expérience** : Web Designer UI/UX chez *Loyol (Blois)*, Développeur Web à la *Maison de Bégon (Blois)*, Data Analyst au *Croissant Rouge* et 8 ans Data Analyst / Responsable Oracle & Réseau à l'*Hôpital Universitaire Al Kindi*.\n• **Diplômes** : **Bac+4 Développeur IA** (*École IA Microsoft By Simplon*, Tours 2025), **Bac+2 Développeur Web** (*CCI Campus Blois*), et **Double Master** en Ingénierie & Systèmes d'Information.\n• **Trilingue** : Français, Anglais (C1) et Arabe (langue maternelle).\n\nVous pouvez télécharger son **CV complet en PDF** ci-dessous :",
+        ar: "مؤسس **YE Creation** هو المهندس **أحمد يحيى حاج درويش** (مقيم في بلوا - فرنسا):\n• **أكثر من 10 سنوات خبرة**: مصمم ومطور UI/UX في شركة *Loyol (بلوا)*، مطور ويب في *Maison de Bégon (بلوا)*، محلل بيانات في *الهلال الأحمر*، و8 سنوات محلل بيانات ومسؤول قواعد *Oracle* والشبكات في *مشفى الكندي الجامعي*.\n• **المؤهلات الأكاديمية**: شهادة مطور ذكاء اصطناعي **Bac+4** من *مدرسة Microsoft للذكاء الاصطناعي (Simplon - Tours)*، وشهادة مطور ويب من *CCI Campus Blois*، و**شهادتا ماجستير** في هندسة ونظم المعلومات.\n• **يتحدث 3 لغات بطلاقة**: العربية، الفرنسية، والإنجليزية (مستوى متقدم C1).\n\nيمكنك تحميل **السيرة الذاتية الكاملة (PDF)** مباشرة من الزر أدناه:",
+        en: "**YE Creation** was founded by **Ahmed Yahya HAJ DARWISH** in Blois, France:\n• **10+ years experience**: UI/UX Web Designer at *Loyol (Blois)*, Web Developer at *Maison de Bégon (Blois)*, Data Analyst at the *Red Crescent*, and 8 years as Oracle Data Analyst & Systems Lead at *Al Kindi University Hospital*.\n• **Education**: **AI Developer Degree (Bac+4)** from *Microsoft AI School by Simplon*, Web Dev Degree from *CCI Campus Blois*, plus a **Double Master's** in Computer & Information Systems.\n• **Fluent Trilingual**: French, Advanced English (C1), and Native Arabic.\n\nYou can download his **full CV (PDF)** directly below:"
       },
       actions: [
-        { href: "#founder", label: { fr: "👤 Voir le parcours complet", ar: "👤 عرض السيرة والمسيرة", en: "👤 View Full CV Timeline" } }
+        { href: "assets/Ahmed_Yahya_HAJ_DARWISH_CV.pdf", download: "Ahmed_Yahya_HAJ_DARWISH_CV.pdf", label: { fr: "📄 Télécharger le CV (PDF)", ar: "📄 تحميل السيرة الذاتية (PDF)", en: "📄 Download CV (PDF)" } },
+        { href: "#founder", label: { fr: "👤 Voir le parcours", ar: "👤 عرض المسيرة", en: "👤 View Timeline" } }
       ]
     },
     {
@@ -334,7 +335,7 @@
           actions
             .map(
               (a, i) =>
-                `<a href="${a.href}" ${a.external ? 'target="_blank" rel="noopener noreferrer"' : ""} class="chat-action-chip" data-prefill="${a.prefill ? "1" : "0"}" data-idx="${i}">${
+                `<a href="${a.href}" ${a.download ? `download="${a.download}"` : ""} ${a.external ? 'target="_blank" rel="noopener noreferrer"' : ""} class="chat-action-chip" data-prefill="${a.prefill ? "1" : "0"}" data-idx="${i}">${
                   a.label[uiLang] || a.label.fr
                 }</a>`
             )

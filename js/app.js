@@ -520,6 +520,7 @@
     setText("hero-subtitle", d.hero.subtitle);
     setText("hero-cta-primary", d.hero.ctaPrimary);
     setText("hero-cta-secondary", d.hero.ctaSecondary);
+    setText("hero-cta-cv-lbl", d.hero.ctaCv);
     setText("stat-1-val", d.hero.stat1Val);
     setText("stat-1-lbl", d.hero.stat1Lbl);
     setText("stat-2-val", d.hero.stat2Val);
@@ -599,6 +600,7 @@
     setText("founder-title", d.founder.title);
     setText("founder-role", d.founder.role);
     setText("founder-bio-1", d.founder.bio1);
+    setText("founder-cv-lbl", d.founder.downloadCvBtn);
     setText("founder-skills-title", d.founder.highlightsTitle);
     setText("timeline-exp-title", d.founder.timelineExpTitle);
     setText("timeline-edu-title", d.founder.timelineEduTitle);
@@ -619,6 +621,7 @@
     setText("c-legal-lbl", d.contact.legalIdLabel);
     setText("c-legal-val", d.contact.legalIdValue);
     setText("c-social-lbl", d.contact.socialLabel);
+    setText("contact-cv-link", d.contact.cvShortLink);
     setText("form-title", d.contact.formTitle);
     setText("f-name-lbl", d.contact.nameLbl);
     setText("f-email-lbl", d.contact.emailLbl);
