@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +7,10 @@
   <meta name="description" content="YE Creation (Blois, France) — Création de sites web sur-mesure, Intelligence Artificielle, OCR Azure, pipelines Data/ETL RGPD &amp; IoT par Ahmed Yahya HAJ DARWISH." />
   <link rel="icon" type="image/svg+xml" href="assets/logo-ye.svg" />
 
-  <!-- Google Fonts: Latin Display/Body + Arabic Cairo + Monospace -->
+  <!-- Google Fonts: Latin + Connected Arabic (IBM Plex Sans Arabic & Tajawal) + Monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -32,7 +32,6 @@
       </a>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#loyol-spotlight" id="nav-loyol">Cas Client Loyol</a></li>
         <li><a href="#services" id="nav-services">Expertises</a></li>
         <li><a href="#lab" id="nav-lab">Démo Live IA</a></li>
         <li><a href="#projects" id="nav-projects">Réalisations</a></li>
@@ -41,6 +40,16 @@
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle Day/Night Mode" title="Mode Jour / Nuit">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
         <div class="lang-switcher" role="group" aria-label="Language Selector">
           <button type="button" class="lang-btn active" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="ar">عربي</button>
@@ -58,15 +67,15 @@
 
   <main id="top">
     <!-- ====================================================================
-         Hero Section with 3D Kinetic Sculpture Visual
+         1. Hero Section
          ==================================================================== -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="reveal">
           <span class="eyebrow" id="hero-badge">Blois (41000), France • Intervention Nationale &amp; Internationale</span>
           <h1 class="hero-title">
-            <span id="hero-title-prefix">L'alliance de l'art visuel, de la Data et de</span>
-            <span class="highlight" id="hero-title-highlight">l'Intelligence Artificielle sur-mesure</span>
+            <span id="hero-title-prefix">Transformez vos idées et vos données en</span>
+            <span class="highlight" id="hero-title-highlight">solutions Web &amp; IA réelles sur-mesure</span>
           </h1>
           <p class="hero-subtitle" id="hero-subtitle">
             YE Creation accompagne les entreprises, PME et porteurs de projets dans la conception d'expériences web haut de gamme, de pipelines Data/ETL conformes RGPD et d'applications d'IA déployées en production.
@@ -97,12 +106,12 @@
           </div>
         </div>
 
-        <!-- Right Column: Artistic 3D Kinetic Sculpture + Live Production Stack -->
+        <!-- Right Column: Live Loyol Preview & Real GitHub Architecture -->
         <aside class="hero-console reveal" aria-label="YE Creation Production Stack">
           <div class="console-top">
             <div class="console-dots"><span></span><span></span><span></span></div>
-            <span class="console-title" id="console-header-title">YE Creation Studio • Design &amp; Ingénierie IA</span>
-            <span class="status-pill"><i></i> <span id="console-status-text">Systèmes Opérationnels</span></span>
+            <span class="console-title" id="console-header-title">Aperçu Réel • Stage Loyol &amp; Dépôts GitHub</span>
+            <span class="status-pill"><i></i> <span id="console-status-text">100% Projets Réels</span></span>
           </div>
 
           <div class="hero-art-banner">
@@ -150,9 +159,7 @@
       </div>
     </section>
 
-    <!-- ====================================================================
-         Artistic Kinetic Marquee Strip
-         ==================================================================== -->
+    <!-- Kinetic Marquee Strip -->
     <div class="marquee-strip" aria-hidden="true">
       <div class="marquee-track">
         <span class="marquee-item"><i>✦</i> YE CREATION STUDIO</span>
@@ -171,11 +178,115 @@
     </div>
 
     <!-- ====================================================================
-         NEW: Loyol Cinematic Video Case Study Spotlight (Blois)
+         2. Services / Core Capabilities
+         ==================================================================== -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="services-eyebrow">NOS DOMAINES D'INTERVENTION</span>
+          <h2 class="section-title" id="services-title">Quatre piliers technologiques illustrés par nos livrables réels</h2>
+          <p class="section-subtitle" id="services-subtitle">
+            Chaque visuel et chaque service ci-dessous est directement issu des dépôts GitHub et réalisations réelles de YE Creation.
+          </p>
+        </div>
+
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Interactive Live AI & Data Lab
+         ==================================================================== -->
+    <section id="lab" class="lab-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="lab-eyebrow">LABORATOIRE INTERACTIF — CODE &amp; BRIQUES RÉELLES</span>
+          <h2 class="section-title" id="lab-title">Testez en direct les moteurs issus de nos dépôts GitHub</h2>
+          <p class="section-subtitle" id="lab-subtitle">
+            Ces démonstrateurs interactifs simulent fidèlement le fonctionnement réel des architectures open-source créées par notre fondateur sur github.com/Yayahajdar.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-tabs" role="tablist">
+            <button type="button" class="lab-tab active" data-tab="automl" id="tab-btn-automl">1. AutoML CSV Studio</button>
+            <button type="button" class="lab-tab" data-tab="etl" id="tab-btn-etl">2. Pipeline ETL &amp; RGPD</button>
+            <button type="button" class="lab-tab" data-tab="smarthome" id="tab-btn-smarthome">3. SmartHome IoT &amp; ML</button>
+            <button type="button" class="lab-tab" data-tab="ocr" id="tab-btn-ocr">4. OCR Factures &amp; Vocal NLP</button>
+          </div>
+
+          <div class="lab-panel active" id="panel-automl">
+            <div class="lab-controls">
+              <h3 id="lab-automl-title">Simulateur AutoML (issu de Yayahajdar/automl)</h3>
+              <p id="lab-automl-desc">Sélectionnez un jeu de données CSV métier pour exécuter le pipeline de nettoyage automatique et comparer les modèles suivis sous MLflow :</p>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-automl-ds="energy" id="ds-btn-energy">Énergie Bâtiments (16.5 Mo CSV)</button>
+                <button type="button" class="chip-btn" data-automl-ds="mooc" id="ds-btn-mooc">Parcours Apprenants MOOC</button>
+                <button type="button" class="chip-btn" data-automl-ds="fintech" id="ds-btn-fintech">Portefeuilles FinTech API</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="automl-run-btn">Lancer Auto-Clean &amp; MLflow Run</button>
+            </div>
+            <div class="lab-output" id="automl-output"></div>
+          </div>
+
+          <div class="lab-panel" id="panel-etl">
+            <div class="lab-controls">
+              <h3 id="lab-etl-title">Orchestrateur FastAPI ETL 5-Sources (issu de Yayahajdar/nba)</h3>
+              <p id="lab-etl-desc">Testez les endpoints REST réels sécurisés par X-API-Key : extraction multi-sources, double chargement PostgreSQL + MongoDB et vérification RGPD :</p>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-etl-ep="run-etl">POST /run-etl</button>
+                <button type="button" class="chip-btn" data-etl-ep="rgpd">GET /rgpd/info</button>
+                <button type="button" class="chip-btn" data-etl-ep="players">GET /players?page=1</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="etl-run-btn">Exécuter l'endpoint FastAPI</button>
+            </div>
+            <div class="lab-output" id="etl-output"></div>
+          </div>
+
+          <div class="lab-panel" id="panel-smarthome">
+            <div class="lab-controls">
+              <h3 id="lab-sh-title">Prédiction Thermique SmartHome (issu de Yayahajdar/smartlast)</h3>
+              <p id="lab-sh-desc">Ajustez les paramètres capteurs (flux Jeedom / Apache Kafka) pour calculer la prédiction Random Forest de température intérieure optimale :</p>
+              <div class="slider-group">
+                <div class="slider-row">
+                  <label><span id="sh-rooms-lbl">Nombre de pièces du bâtiment</span> <strong id="sh-rooms-val">5 pcs</strong></label>
+                  <input type="range" id="sh-rooms" min="1" max="12" value="5" />
+                </div>
+                <div class="slider-row">
+                  <label><span id="sh-ext-lbl">Température extérieure (°C)</span> <strong id="sh-ext-val">9 °C</strong></label>
+                  <input type="range" id="sh-ext" min="-5" max="35" value="9" />
+                </div>
+                <div class="slider-row">
+                  <label><span id="sh-occ-lbl">Activité / Capteurs actifs</span> <strong id="sh-occ-val">6 capteurs</strong></label>
+                  <input type="range" id="sh-occ" min="1" max="15" value="6" />
+                </div>
+              </div>
+            </div>
+            <div class="lab-output" id="smarthome-output"></div>
+          </div>
+
+          <div class="lab-panel" id="panel-ocr">
+            <div class="lab-controls">
+              <h3 id="lab-ocr-title">Extraction OCR Azure Vision &amp; Analyse Vocale NER (IA_projet)</h3>
+              <p id="lab-ocr-desc">Cliquez sur un exemple de requête vocale ou de facture pour visualiser l'extraction d'entités XLM-RoBERTa et la lecture structurée Azure Vision :</p>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-ocr-sample="invoice" id="ocr-btn-invoice">Facture Azure : FAC_2024_0002</button>
+                <button type="button" class="chip-btn" data-ocr-sample="blois" id="ocr-btn-blois">Vocal : Blois week-end</button>
+                <button type="button" class="chip-btn" data-ocr-sample="tours" id="ocr-btn-tours">Vocal : Tours demain</button>
+              </div>
+            </div>
+            <div class="lab-output" id="ocr-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. CENTERPIECE IN THE MIDDLE: Loyol Video Spotlight (Blois)
          ==================================================================== -->
     <section id="loyol-spotlight" class="loyol-section">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header section-header-center reveal">
           <span class="eyebrow" id="loyol-eyebrow">SPOTLIGHT CINÉMATIQUE — RÉALISATION RÉELLE CHEZ LOYOL (BLOIS)</span>
           <h2 class="section-title" id="loyol-title">Comparateur FinTech Interactif : Design UI/UX &amp; Données Temps Réel</h2>
           <p class="section-subtitle" id="loyol-subtitle">
@@ -183,8 +294,8 @@
           </p>
         </div>
 
-        <div class="loyol-showcase reveal">
-          <!-- Left: Studio Cinema Frame with Real Loyol Internship Video -->
+        <div class="loyol-showcase loyol-centered reveal">
+          <!-- Centered Studio Cinema Frame -->
           <div class="cinema-stage">
             <div class="cinema-inner" id="cinema-fullscreen-box">
               <div class="cinema-bar">
@@ -220,135 +331,27 @@
             </div>
           </div>
 
-          <!-- Right: Interactive Chapter Jumpers Synced to Video Timestamps -->
+          <!-- Interactive Chapters Centered Grid Below Video -->
           <div class="chapters-panel">
             <div class="chapters-heading" id="loyol-chapters-title">
               Cliquez sur une séquence pour explorer l'interface dans la vidéo :
             </div>
-            <div class="chapters-list" id="loyol-chapters-list"></div>
+            <div class="chapters-list chapters-grid-3" id="loyol-chapters-list"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Services / Core Capabilities (with Artistic Visual Banners)
-         ==================================================================== -->
-    <section id="services">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow" id="services-eyebrow">NOS DOMAINES D'INTERVENTION</span>
-          <h2 class="section-title" id="services-title">Quatre piliers technologiques pour accélérer votre activité</h2>
-          <p class="section-subtitle" id="services-subtitle">
-            Chaque service proposé par YE Creation s'appuie sur des briques logicielles éprouvées et déjà développées dans nos projets réels.
-          </p>
-        </div>
-
-        <div class="services-grid" id="services-grid"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Interactive Live AI & Data Lab (Real GitHub Repo Simulators)
-         ==================================================================== -->
-    <section id="lab" class="lab-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow" id="lab-eyebrow">LABORATOIRE INTERACTIF — CODE &amp; BRIQUES RÉELLES</span>
-          <h2 class="section-title" id="lab-title">Testez en direct les moteurs issus de nos dépôts GitHub</h2>
-          <p class="section-subtitle" id="lab-subtitle">
-            Ces démonstrateurs interactifs simulent fidèlement le fonctionnement réel des architectures open-source créées par notre fondateur sur github.com/Yayahajdar.
-          </p>
-        </div>
-
-        <div class="lab-shell reveal">
-          <div class="lab-tabs" role="tablist">
-            <button type="button" class="lab-tab active" data-tab="automl" id="tab-btn-automl">1. AutoML CSV Studio</button>
-            <button type="button" class="lab-tab" data-tab="etl" id="tab-btn-etl">2. Pipeline ETL &amp; RGPD</button>
-            <button type="button" class="lab-tab" data-tab="smarthome" id="tab-btn-smarthome">3. SmartHome IoT &amp; ML</button>
-            <button type="button" class="lab-tab" data-tab="ocr" id="tab-btn-ocr">4. OCR Factures &amp; Vocal NLP</button>
-          </div>
-
-          <!-- Panel 1: AutoML (Yayahajdar/automl) -->
-          <div class="lab-panel active" id="panel-automl">
-            <div class="lab-controls">
-              <h3 id="lab-automl-title">Simulateur AutoML (issu de Yayahajdar/automl)</h3>
-              <p id="lab-automl-desc">Sélectionnez un jeu de données CSV métier pour exécuter le pipeline de nettoyage automatique et comparer les modèles suivis sous MLflow :</p>
-              <div class="chip-group">
-                <button type="button" class="chip-btn active" data-automl-ds="energy" id="ds-btn-energy">Énergie Bâtiments (16.5 Mo CSV)</button>
-                <button type="button" class="chip-btn" data-automl-ds="mooc" id="ds-btn-mooc">Parcours Apprenants MOOC</button>
-                <button type="button" class="chip-btn" data-automl-ds="fintech" id="ds-btn-fintech">Portefeuilles FinTech API</button>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" id="automl-run-btn">Lancer Auto-Clean &amp; MLflow Run</button>
-            </div>
-            <div class="lab-output" id="automl-output"></div>
-          </div>
-
-          <!-- Panel 2: FastAPI ETL & RGPD (Yayahajdar/nba) -->
-          <div class="lab-panel" id="panel-etl">
-            <div class="lab-controls">
-              <h3 id="lab-etl-title">Orchestrateur FastAPI ETL 5-Sources (issu de Yayahajdar/nba)</h3>
-              <p id="lab-etl-desc">Testez les endpoints REST réels sécurisés par X-API-Key : extraction multi-sources, double chargement PostgreSQL + MongoDB et vérification RGPD :</p>
-              <div class="chip-group">
-                <button type="button" class="chip-btn active" data-etl-ep="run-etl">POST /run-etl</button>
-                <button type="button" class="chip-btn" data-etl-ep="rgpd">GET /rgpd/info</button>
-                <button type="button" class="chip-btn" data-etl-ep="players">GET /players?page=1</button>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" id="etl-run-btn">Exécuter l'endpoint FastAPI</button>
-            </div>
-            <div class="lab-output" id="etl-output"></div>
-          </div>
-
-          <!-- Panel 3: SmartHome IoT & ML (Yayahajdar/smartlast) -->
-          <div class="lab-panel" id="panel-smarthome">
-            <div class="lab-controls">
-              <h3 id="lab-sh-title">Prédiction Thermique SmartHome (issu de Yayahajdar/smartlast)</h3>
-              <p id="lab-sh-desc">Ajustez les paramètres capteurs (flux Jeedom / Apache Kafka) pour calculer la prédiction Random Forest de température intérieure optimale :</p>
-              <div class="slider-group">
-                <div class="slider-row">
-                  <label><span id="sh-rooms-lbl">Nombre de pièces du bâtiment</span> <strong id="sh-rooms-val">5 pcs</strong></label>
-                  <input type="range" id="sh-rooms" min="1" max="12" value="5" />
-                </div>
-                <div class="slider-row">
-                  <label><span id="sh-ext-lbl">Température extérieure (°C)</span> <strong id="sh-ext-val">9 °C</strong></label>
-                  <input type="range" id="sh-ext" min="-5" max="35" value="9" />
-                </div>
-                <div class="slider-row">
-                  <label><span id="sh-occ-lbl">Activité / Capteurs actifs</span> <strong id="sh-occ-val">6 capteurs</strong></label>
-                  <input type="range" id="sh-occ" min="1" max="15" value="6" />
-                </div>
-              </div>
-            </div>
-            <div class="lab-output" id="smarthome-output"></div>
-          </div>
-
-          <!-- Panel 4: Azure Vision OCR & Vocal NER (Yayahajdar/IA_projet) -->
-          <div class="lab-panel" id="panel-ocr">
-            <div class="lab-controls">
-              <h3 id="lab-ocr-title">Extraction OCR Azure Vision &amp; Analyse Vocale NER (IA_projet)</h3>
-              <p id="lab-ocr-desc">Cliquez sur un exemple de requête vocale ou de facture pour visualiser l'extraction d'entités XLM-RoBERTa et la lecture structurée Azure Vision :</p>
-              <div class="chip-group">
-                <button type="button" class="chip-btn active" data-ocr-sample="invoice" id="ocr-btn-invoice">Facture Azure : FAC_2024_0002</button>
-                <button type="button" class="chip-btn" data-ocr-sample="blois" id="ocr-btn-blois">Vocal : Blois week-end</button>
-                <button type="button" class="chip-btn" data-ocr-sample="tours" id="ocr-btn-tours">Vocal : Tours demain</button>
-              </div>
-            </div>
-            <div class="lab-output" id="ocr-output"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Portfolio / Real Verified Projects (with Video & Artistic Banners)
+         5. Portfolio / Real Verified Projects
          ==================================================================== -->
     <section id="projects">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow" id="projects-eyebrow">PORTFOLIO TECHNIQUE VÉRIFIABLE</span>
-          <h2 class="section-title" id="projects-title">Nos réalisations réelles &amp; projets open-source</h2>
+          <span class="eyebrow" id="projects-eyebrow">PORTFOLIO TECHNIQUE 100% RÉEL</span>
+          <h2 class="section-title" id="projects-title">Nos réalisations réelles, schémas &amp; graphiques issus du code</h2>
           <p class="section-subtitle" id="projects-subtitle">
-            Explorez une sélection authentique combinant nos projets déployés en entreprise à Blois et nos architectures logicielles disponibles sur GitHub.
+            Chaque carte présente un livrable authentique : capture vidéo réelle chez Loyol (Blois), schémas d'architecture SQL/Kafka ou graphiques générés par nos notebooks Python.
           </p>
         </div>
 
@@ -364,7 +367,7 @@
     </section>
 
     <!-- ====================================================================
-         Founder & CV Credentials Section (Ahmed Yahya HAJ DARWISH)
+         6. Founder & CV Credentials Section
          ==================================================================== -->
     <section id="founder" class="founder-section">
       <div class="container">
@@ -444,7 +447,7 @@
     </section>
 
     <!-- ====================================================================
-         Contact & Free Quote Form
+         7. Contact & Free Quote Form
          ==================================================================== -->
     <section id="contact">
       <div class="container">
@@ -552,14 +555,14 @@
       <div class="modal-header">
         <div>
           <span class="project-badge" id="modal-badge"></span>
-          <h3 id="modal-title" style="font-size:1.35rem;color:#f4f6fa;margin-top:0.55rem;"></h3>
+          <h3 id="modal-title" class="modal-heading"></h3>
         </div>
         <button type="button" class="modal-close" id="modal-close-btn">Fermer</button>
       </div>
 
       <div class="modal-media-preview" id="modal-media-box"></div>
 
-      <p id="modal-summary" style="color:#bfc6d6;font-size:0.95rem;"></p>
+      <p id="modal-summary" class="modal-summary-text"></p>
 
       <h4 class="modal-section-title" id="modal-arch-heading">Architecture &amp; Points Techniques Réels</h4>
       <ul class="modal-list" id="modal-arch-list"></ul>

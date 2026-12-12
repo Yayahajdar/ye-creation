@@ -34,9 +34,13 @@
   --grad-card: linear-gradient(165deg, rgba(28, 32, 44, 0.86) 0%, rgba(14, 16, 22, 0.96) 100%);
 
   /* Typography */
-  --font-sans: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
-  --font-display: 'Space Grotesk', 'Cairo', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Unified Heading Color */
+  --heading-color: #f4f6fa;
+  --heading-accent: #ff6b00;
 
   /* Radii & Shadows */
   --radius-sm: 10px;
@@ -46,9 +50,17 @@
   --shadow-orange: 0 10px 30px rgba(255, 107, 0, 0.32);
 }
 
+/* Connected, non-broken Arabic typography */
 html[dir="rtl"] {
-  --font-sans: 'Cairo', 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Cairo', 'Space Grotesk', sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+}
+
+html[dir="rtl"] *,
+[dir="rtl"],
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }
 
 *,
@@ -2242,6 +2254,267 @@ html[dir="rtl"] .chat-msg-bot .chat-bubble {
 }
 
 /* ==========================================================================
+   Unified Heading Colors, Theme Toggle, Centered Loyol & Day Mode (Light)
+   ========================================================================== */
+
+/* 1. Unified solid heading colors across the entire website */
+h1,
+h2,
+h3,
+h4,
+.brand-name,
+.hero-title,
+.section-title,
+.service-card h3,
+.project-card h3,
+.lab-controls h3,
+.timeline-col h3,
+.contact-form-card h3,
+.modal-heading,
+.arch-node-info h4,
+.tl-title {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--heading-color) !important;
+  -webkit-text-fill-color: var(--heading-color) !important;
+}
+
+.hero-title .highlight,
+.brand-name span {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--heading-accent) !important;
+  -webkit-text-fill-color: var(--heading-accent) !important;
+}
+
+.modal-heading {
+  font-size: 1.35rem;
+  margin-top: 0.55rem;
+}
+
+.modal-summary-text {
+  color: var(--silver-300);
+  font-size: 0.95rem;
+}
+
+/* 2. Day/Night Theme Toggle Button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--silver-border-strong);
+  color: var(--orange-400);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--orange-500);
+  transform: translateY(-1px);
+}
+
+.theme-toggle .icon-moon { display: none; }
+html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: block; color: var(--orange-600); }
+
+/* 3. Centered Loyol Video Section in the Middle of the Page */
+.section-header-center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.loyol-showcase.loyol-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.85rem;
+}
+
+.loyol-centered .cinema-stage {
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.loyol-centered .chapters-panel {
+  width: 100%;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+
+.chapters-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+/* 4. Complete Day Mode (Light Theme: Pearl Silver, White, Charcoal & Orange) */
+html[data-theme="light"] {
+  --bg-obsidian: #f4f6fa;
+  --bg-carbon: #e9edf5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8faff;
+  --bg-terminal: #12151e;
+
+  --orange-500: #e85d00;
+  --orange-400: #d95200;
+  --orange-300: #c24900;
+  --orange-600: #b84200;
+  --orange-subtle: rgba(232, 93, 0, 0.1);
+
+  --silver-100: #111622;
+  --silver-200: #1e2636;
+  --silver-300: #3d475c;
+  --silver-400: #5a657d;
+  --silver-500: #76829b;
+  --silver-border: rgba(30, 38, 54, 0.12);
+  --silver-border-strong: rgba(30, 38, 54, 0.22);
+
+  --heading-color: #101521;
+  --heading-accent: #e85d00;
+
+  --grad-card: linear-gradient(165deg, #ffffff 0%, #f5f7fb 100%);
+  --shadow-card: 0 16px 38px rgba(16, 21, 33, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] .ambient-bg {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 107, 0, 0.09), transparent 36%),
+    radial-gradient(circle at 86% 20%, rgba(148, 163, 184, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 82%, rgba(255, 107, 0, 0.06), transparent 44%);
+}
+
+html[data-theme="light"] .ambient-grid {
+  background-image:
+    linear-gradient(rgba(16, 21, 33, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 21, 33, 0.04) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: var(--silver-border);
+}
+
+html[data-theme="light"] .stat-box,
+html[data-theme="light"] .arch-node,
+html[data-theme="light"] .p-metric,
+html[data-theme="light"] .skills-matrix,
+html[data-theme="light"] .chapter-card,
+html[data-theme="light"] .chip-btn {
+  background: #f3f6fb;
+  border-color: var(--silver-border);
+}
+
+html[data-theme="light"] .chip-btn.active,
+html[data-theme="light"] .chapter-card.active {
+  background: rgba(232, 93, 0, 0.1);
+  color: var(--heading-color);
+}
+
+html[data-theme="light"] .btn-silver {
+  background: #ffffff;
+  color: var(--heading-color);
+  border-color: var(--silver-border-strong);
+}
+
+html[data-theme="light"] .btn-silver:hover {
+  color: var(--orange-500);
+  border-color: var(--orange-500);
+}
+
+html[data-theme="light"] .marquee-strip {
+  background: linear-gradient(90deg, #e9edf5 0%, #ffffff 50%, #e9edf5 100%);
+}
+
+html[data-theme="light"] .loyol-section,
+html[data-theme="light"] .lab-section,
+html[data-theme="light"] .founder-section {
+  background: linear-gradient(180deg, #edf1f8 0%, #f6f8fc 100%);
+}
+
+html[data-theme="light"] .lab-tabs {
+  background: #eef2f8;
+}
+
+html[data-theme="light"] .lab-output {
+  color: #e4e8f0;
+}
+
+html[data-theme="light"] .card-visual::after {
+  background: linear-gradient(180deg, transparent 58%, rgba(255, 255, 255, 0.82) 100%);
+}
+
+html[data-theme="light"] .card-visual.is-doc-frame::after {
+  background: linear-gradient(180deg, transparent 74%, rgba(245, 247, 251, 0.9) 100%);
+}
+
+html[data-theme="light"] .cinema-bar,
+html[data-theme="light"] .cinema-controls {
+  background: #141822;
+}
+
+html[data-theme="light"] .cinema-bar .cinema-url,
+html[data-theme="light"] .cinema-controls .cinema-ctrl-btn,
+html[data-theme="light"] .cinema-controls .cinema-time {
+  color: #e2e8f0;
+}
+
+html[data-theme="light"] .hero-art-caption {
+  color: #f4f6fa;
+}
+
+html[data-theme="light"] .ye-chat-panel {
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(16, 21, 33, 0.22);
+}
+
+html[data-theme="light"] .ye-chat-header {
+  background: linear-gradient(90deg, rgba(232, 93, 0, 0.14), #f4f6fa);
+}
+
+html[data-theme="light"] .chat-msg-bot .chat-bubble {
+  background: #f2f5fa;
+  color: #141925;
+}
+
+html[data-theme="light"] .chat-bubble strong {
+  color: #c74c00;
+}
+
+html[data-theme="light"] .chat-bubble code {
+  background: #e5eaf3;
+  color: #b84200;
+}
+
+html[data-theme="light"] .ye-chat-suggestions,
+html[data-theme="light"] .ye-chat-form {
+  background: #f6f8fc;
+}
+
+html[data-theme="light"] .ye-chat-input {
+  background: #ffffff;
+  color: #111622;
+}
+
+html[data-theme="light"] .modal-dialog {
+  background: #ffffff;
+}
+
+html[data-theme="light"] .modal-code {
+  color: #e2e8f0;
+}
+
+html[data-theme="light"] .nav-links {
+  background: transparent;
+}
+
+/* ==========================================================================
    Responsive Design
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -2251,6 +2524,10 @@ html[dir="rtl"] .chat-msg-bot .chat-bubble {
   .founder-hero,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .chapters-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .hero-stats {
@@ -2264,7 +2541,7 @@ html[dir="rtl"] .chat-msg-bot .chat-bubble {
     position: absolute;
     top: 78px;
     inset-inline: 0;
-    background: rgba(13, 15, 20, 0.98);
+    background: var(--bg-carbon);
     border-bottom: 1px solid var(--silver-border);
     flex-direction: column;
     padding: 1.3rem;
@@ -2286,7 +2563,8 @@ html[dir="rtl"] .chat-msg-bot .chat-bubble {
   .services-grid,
   .projects-grid,
   .timeline-grid,
-  .form-grid {
+  .form-grid,
+  .chapters-grid-3 {
     grid-template-columns: 1fr;
   }
 

@@ -534,7 +534,6 @@
     });
 
     // Navbar
-    setText("nav-loyol", d.nav.loyol);
     setText("nav-services", d.nav.services);
     setText("nav-lab", d.nav.lab);
     setText("nav-projects", d.nav.projects);
@@ -749,9 +748,32 @@
   }
 
   /* ==========================================================================
+     Day / Night Mode Toggle (Persisted in localStorage)
+     ========================================================================== */
+  function initThemeToggle() {
+    const btn = document.getElementById("theme-toggle");
+    const saved = localStorage.getItem("ye-theme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("ye-theme", next);
+      } catch (_) {}
+    });
+  }
+
+  /* ==========================================================================
      Event Listeners Initialization
      ========================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
+    // Day / Night Theme
+    initThemeToggle();
+
     // Language buttons
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
