@@ -56,9 +56,9 @@ window.YE_I18N = {
       items: [
         {
           icon: "ai",
-          image: "assets/real-ocr-sales.png",
-          lightBg: true,
-          sourceLabel: "Notebook réel : IA_projet/ocr",
+          image: "assets/real-automl-ui.jpg",
+          lightBg: false,
+          sourceLabel: "App réelle : CSV Analyzer AutoML",
           tag: "Machine Learning & Cloud AI",
           title: "Intelligence Artificielle Appliquée",
           desc: "Automatisation métier par l'IA : plateformes AutoML, lecture automatique de factures (OCR Azure Vision), vision par ordinateur (CNN Keras), assistants vocaux et moteurs de recommandation.",
@@ -76,12 +76,12 @@ window.YE_I18N = {
         },
         {
           icon: "web",
-          video: "assets/loyol-stage.mp4",
+          image: "assets/real-webfloox-ui.jpg",
           lightBg: false,
-          sourceLabel: "Interface réelle : Loyol (Blois)",
+          sourceLabel: "Interface réelle : Webfloox",
           tag: "Sites Vitrines, SaaS & APIs",
           title: "Développement Web & Design UI/UX",
-          desc: "Création de sites d'entreprise rapides, élégants et responsives, comparateurs connectés par API en temps réel (comme Loyol) et applications métier sécurisées.",
+          desc: "Création de sites d'entreprise rapides, élégants et responsives, plateformes interactives connectées par API en temps réel (Loyol, Webfloox) et applications métier sécurisées.",
           bullets: ["Sites modernes HTML5, SCSS, JS & PHP/MySQL", "Backends robustes Django, FastAPI & Flask", "Animations UI/UX orientées conversion client"]
         },
         {
@@ -141,10 +141,10 @@ window.YE_I18N = {
       title: "Nos réalisations réelles, schémas & graphiques issus du code",
       subtitle: "Chaque carte présente un livrable authentique : capture vidéo réelle chez Loyol (Blois), schémas d'architecture SQL/Kafka ou graphiques générés par nos notebooks Python.",
       filters: {
-        all: "Toutes les réalisations (8)",
-        ai: "Intelligence Artificielle (4)",
-        data: "Data & Pipelines ETL (2)",
-        web: "Web, FinTech UI/UX & IoT (2)"
+        all: "Toutes les réalisations (6)",
+        ai: "Intelligence Artificielle (2)",
+        data: "Data, ETL & Azure OCR (2)",
+        web: "Web, Webfloox & IoT (2)"
       },
       btnDetails: "Architecture & Code",
       btnLive: "Ouvrir l'App Live",
@@ -327,9 +327,9 @@ window.YE_I18N = {
       items: [
         {
           icon: "ai",
-          image: "assets/real-ocr-sales.png",
-          lightBg: true,
-          sourceLabel: "رسم حقيقي: IA_projet/ocr",
+          image: "assets/real-automl-ui.jpg",
+          lightBg: false,
+          sourceLabel: "تطبيق حقيقي: CSV Analyzer AutoML",
           tag: "التعلم الآلي وسحابة Azure AI",
           title: "تطبيقات الذكاء الاصطناعي للأعمال",
           desc: "أتمتة العمليات عبر الذكاء الاصطناعي: منصات AutoML، قراءة الفواتير تلقائياً (OCR Azure Vision)، الرؤية الحاسوبية (CNN)، المساعدات الصوتية وأنظمة التوصية الذكية.",
@@ -347,12 +347,12 @@ window.YE_I18N = {
         },
         {
           icon: "web",
-          video: "assets/loyol-stage.mp4",
+          image: "assets/real-webfloox-ui.jpg",
           lightBg: false,
-          sourceLabel: "واجهة حقيقية: Loyol (بلوا)",
-          tag: "مواقع شركات، منصات FinTech وواجهات API",
+          sourceLabel: "واجهة حقيقية: Webfloox",
+          tag: "مواقع شركات، منصات تفاعلية وواجهات API",
           title: "تطوير مواقع الويب وتجربة المستخدم UI/UX",
-          desc: "تصميم وتطوير مواقع احترافية عصرية، منصات مقارنة تفاعلية مرتبطة بـ API (مثل مشروع Loyol)، وتطبيقات ويب مخصصة وآمنة.",
+          desc: "تصميم وتطوير مواقع احترافية عصرية، منصات تفاعلية مرتبطة بـ API (مثل Loyol وWebfloox)، وتطبيقات ويب مخصصة وآمنة.",
           bullets: ["مواقع عصرية بـ HTML5 وSCSS وJavaScript وPHP/MySQL", "أنظمة خلفية قوية بـ Django وFastAPI وFlask", "حركات UI/UX مدروسة ترفع تفاعل العملاء"]
         },
         {
@@ -412,10 +412,10 @@ window.YE_I18N = {
       title: "مشاريعنا الفعلية ومخرجاتها البيانية والمعمارية الحقيقية",
       subtitle: "كل بطاقة تعرض مخرجاً حقيقياً من المشروع نفسه: تسجيل فيديو Loyol، مخططات قواعد البيانات العلائقية وبنية Kafka، والرسوم الإحصائية الفعلية المستخرجة من دفاتر Python.",
       filters: {
-        all: "جميع المشاريع (8)",
-        ai: "الذكاء الاصطناعي (4)",
-        data: "هندسة وتحليل البيانات (2)",
-        web: "الويب وFinTech وIoT (2)"
+        all: "جميع المشاريع (6)",
+        ai: "الذكاء الاصطناعي (2)",
+        data: "البيانات وETL وAzure OCR (2)",
+        web: "الويب وWebfloox وIoT (2)"
       },
       btnDetails: "البنية التقنية والكود",
       btnLive: "فتح التطبيق المباشر",
@@ -598,9 +598,9 @@ window.YE_I18N = {
       items: [
         {
           icon: "ai",
-          image: "assets/real-ocr-sales.png",
-          lightBg: true,
-          sourceLabel: "Real Notebook: IA_projet/ocr",
+          image: "assets/real-automl-ui.jpg",
+          lightBg: false,
+          sourceLabel: "Live App: CSV Analyzer AutoML",
           tag: "Machine Learning & Azure AI",
           title: "Applied Artificial Intelligence",
           desc: "Business-focused AI automation: AutoML platforms, Azure Vision invoice OCR, deep learning computer vision (Keras CNN), voice assistants, and recommendation engines.",
@@ -618,12 +618,12 @@ window.YE_I18N = {
         },
         {
           icon: "web",
-          video: "assets/loyol-stage.mp4",
+          image: "assets/real-webfloox-ui.jpg",
           lightBg: false,
-          sourceLabel: "Real UI: Loyol (Blois)",
-          tag: "Websites, FinTech UI & REST APIs",
+          sourceLabel: "Real UI: Webfloox",
+          tag: "Websites, Platforms & REST APIs",
           title: "Full-Stack Web & UI/UX Design",
-          desc: "Fast, responsive corporate websites, real-time API-driven comparison platforms (like Loyol), and secure custom business web applications.",
+          desc: "Fast, responsive corporate websites, real-time API-driven platforms (Loyol, Webfloox), and secure custom business web applications.",
           bullets: ["Modern HTML5, SCSS, JavaScript & PHP/MySQL", "Scalable Django, FastAPI & Flask backends", "Motion UI/UX engineered for engagement"]
         },
         {
@@ -683,10 +683,10 @@ window.YE_I18N = {
       title: "Real-world deliveries, schemas & notebook analytics",
       subtitle: "Every card displays an authentic deliverable extracted directly from our Loyol engagement in Blois or our Python/SQL GitHub repositories.",
       filters: {
-        all: "All Projects (8)",
-        ai: "Artificial Intelligence (4)",
-        data: "Data & ETL Pipelines (2)",
-        web: "Web, FinTech UI & IoT (2)"
+        all: "All Projects (6)",
+        ai: "Artificial Intelligence (2)",
+        data: "Data, ETL & Azure OCR (2)",
+        web: "Web, Webfloox & IoT (2)"
       },
       btnDetails: "Architecture & Code",
       btnLive: "Launch Live App",
