@@ -230,6 +230,7 @@ projet_mooc/sentiments.py                   # Analyse NLP des messages`
     image: "assets/real-ocr-categories.png",
     lightBg: true,
     visualSource: "Analyse EDA réelle : Yayahajdar/automl & IA_projet",
+    liveUrl: "https://automl-oakp.onrender.com/",
     repoUrl: "https://github.com/Yayahajdar/automl",
     repoLabel: "Yayahajdar/automl",
     badge: "Django • AutoML • MLflow",

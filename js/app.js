@@ -170,7 +170,14 @@
           </div>
         </div>
         <div class="project-actions">
-          <button type="button" class="btn btn-primary btn-sm js-open-modal" data-project-id="${p.id}">
+          ${
+            p.liveUrl
+              ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                   🚀 ${dict.projects.btnLive} ↗
+                 </a>`
+              : ""
+          }
+          <button type="button" class="btn ${p.liveUrl ? "btn-silver" : "btn-primary"} btn-sm js-open-modal" data-project-id="${p.id}">
             ${dict.projects.btnDetails}
           </button>
           <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-silver btn-sm">
@@ -279,7 +286,10 @@
     out.innerHTML = `
       <div class="lab-output-header">
         <span>Django + DRF + MLflow • csv_processor</span>
-        <a href="https://github.com/Yayahajdar/automl" target="_blank" rel="noopener">Yayahajdar/automl ↗</a>
+        <span>
+          <a href="https://automl-oakp.onrender.com/" target="_blank" rel="noopener" style="margin-inline-end:10px;">🚀 App Live ↗</a>
+          <a href="https://github.com/Yayahajdar/automl" target="_blank" rel="noopener">GitHub ↗</a>
+        </span>
       </div>
       <div><span style="color:#ff8c38">$</span> dataset: <strong>${c.file}</strong> (${c.rows})</div>
       <div style="color:#bfc6d6;margin-top:4px;">✔ Auto-Clean: ${c.cleaned}</div>
@@ -498,6 +508,17 @@
         .join("");
     }
 
+    const liveLink = document.getElementById("modal-live-link");
+    if (liveLink) {
+      if (project.liveUrl) {
+        liveLink.href = project.liveUrl;
+        liveLink.textContent = "🚀 " + dict.projects.btnLive + " ↗";
+        liveLink.style.display = "inline-flex";
+      } else {
+        liveLink.style.display = "none";
+      }
+    }
+
     const ghLink = document.getElementById("modal-github-link");
     if (ghLink) {
       ghLink.href = project.repoUrl;
@@ -592,6 +613,7 @@
     setText("ds-btn-mooc", d.lab.automl.ds2);
     setText("ds-btn-fintech", d.lab.automl.ds3);
     setText("automl-run-btn", d.lab.automl.runBtn);
+    setText("automl-live-btn", "🚀 " + d.projects.btnLive + " ↗");
 
     setText("lab-etl-title", d.lab.etl.title);
     setText("lab-etl-desc", d.lab.etl.desc);

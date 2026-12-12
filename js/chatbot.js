@@ -76,7 +76,8 @@
         en: "Our **AutoML platform (`Yayahajdar/automl`)** is built with **Django, DRF, Scikit-learn, MLflow, and Docker**. It automates CSV upload, missing-value cleaning (`data_cleaning_model.pkl`), EDA visualizations, and automated model benchmarking."
       },
       actions: [
-        { href: "#lab", label: { fr: "🧪 Tester AutoML en direct", ar: "🧪 تجربة محاكي AutoML", en: "🧪 Try AutoML Simulator" } }
+        { href: "https://automl-oakp.onrender.com/", external: true, label: { fr: "🚀 Ouvrir AutoML Live ↗", ar: "🚀 فتح تطبيق AutoML المباشر ↗", en: "🚀 Launch Live AutoML ↗" } },
+        { href: "#lab", label: { fr: "🧪 Tester le simulateur", ar: "🧪 تجربة المحاكي", en: "🧪 Try Simulator" } }
       ]
     },
     {
@@ -319,7 +320,7 @@
           actions
             .map(
               (a, i) =>
-                `<a href="${a.href}" class="chat-action-chip" data-prefill="${a.prefill ? "1" : "0"}" data-idx="${i}">${
+                `<a href="${a.href}" ${a.external ? 'target="_blank" rel="noopener noreferrer"' : ""} class="chat-action-chip" data-prefill="${a.prefill ? "1" : "0"}" data-idx="${i}">${
                   a.label[uiLang] || a.label.fr
                 }</a>`
             )

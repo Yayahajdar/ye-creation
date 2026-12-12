@@ -147,6 +147,7 @@ window.YE_I18N = {
         web: "Web, FinTech UI/UX & IoT (2)"
       },
       btnDetails: "Architecture & Code",
+      btnLive: "Ouvrir l'App Live",
       btnGithub: "Voir sur GitHub"
     },
     founder: {
@@ -417,6 +418,7 @@ window.YE_I18N = {
         web: "الويب وFinTech وIoT (2)"
       },
       btnDetails: "البنية التقنية والكود",
+      btnLive: "فتح التطبيق المباشر",
       btnGithub: "فتح في GitHub"
     },
     founder: {
@@ -687,6 +689,7 @@ window.YE_I18N = {
         web: "Web, FinTech UI & IoT (2)"
       },
       btnDetails: "Architecture & Code",
+      btnLive: "Launch Live App",
       btnGithub: "View on GitHub"
     },
     founder: {
