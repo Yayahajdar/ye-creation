@@ -1988,39 +1988,87 @@ html[dir="rtl"] .hero-title {
   display: none;
 }
 
-/* Chatbot */
+/* Floating Assistant (FAB + Levitation & Glass Halo) */
+@keyframes ye-assistant-float {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow:
+      0 0 0 5px rgba(255, 100, 0, 0.14),
+      0 14px 32px rgba(0, 0, 0, 0.42),
+      0 8px 22px rgba(255, 100, 0, 0.36),
+      inset 0 1px 1px rgba(255, 255, 255, 0.42);
+  }
+  50% {
+    transform: translateY(-7px);
+    box-shadow:
+      0 0 0 8px rgba(255, 100, 0, 0.09),
+      0 22px 42px rgba(0, 0, 0, 0.48),
+      0 14px 30px rgba(255, 100, 0, 0.42),
+      inset 0 1px 1px rgba(255, 255, 255, 0.48);
+  }
+}
+
+@keyframes ye-chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .ye-chatbot {
   position: fixed;
-  bottom: 18px;
-  inset-inline-end: 18px;
-  z-index: 190;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: 24px;
+  left: auto;
+  z-index: 950;
+}
+
+html[dir="rtl"] .ye-chatbot {
+  right: auto;
+  left: 24px;
 }
 
 .ye-chat-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: var(--orange);
+  gap: 0.55rem;
+  background: linear-gradient(135deg, rgba(255, 138, 56, 0.95) 0%, rgba(255, 100, 0, 0.93) 56%, rgba(208, 76, 0, 0.96) 100%);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
   color: #ffffff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: var(--r-pill);
-  padding: 0.72rem 1.18rem;
+  padding: 0.78rem 1.28rem;
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   cursor: pointer;
-  box-shadow: var(--shadow-orange);
   position: relative;
+  animation: ye-assistant-float 3.4s ease-in-out infinite;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  will-change: transform;
+}
+
+.ye-chat-toggle:hover,
+.ye-chat-panel.open ~ .ye-chat-toggle {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.03);
+  filter: brightness(1.05);
 }
 
 .ye-chat-unread {
   position: absolute;
-  top: -4px;
-  inset-inline-end: -4px;
-  width: 19px;
-  height: 19px;
+  top: -5px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--heading);
   color: var(--bg-page);
+  border: 2px solid var(--orange);
   font-size: 0.7rem;
   font-weight: 900;
   display: inline-flex;
@@ -2028,12 +2076,18 @@ html[dir="rtl"] .hero-title {
   justify-content: center;
 }
 
+html[dir="rtl"] .ye-chat-unread {
+  right: auto;
+  left: -4px;
+}
+
 .ye-chat-panel {
   position: absolute;
-  bottom: 60px;
-  inset-inline-end: 0;
+  bottom: 68px;
+  right: 0;
+  left: auto;
   width: min(385px, calc(100vw - 28px));
-  height: min(520px, calc(100vh - 120px));
+  height: min(520px, calc(100vh - 130px));
   background: var(--glass-surface-strong);
   backdrop-filter: blur(28px) saturate(175%);
   -webkit-backdrop-filter: blur(28px) saturate(175%);
@@ -2045,8 +2099,14 @@ html[dir="rtl"] .hero-title {
   overflow: hidden;
 }
 
+html[dir="rtl"] .ye-chat-panel {
+  right: auto;
+  left: 0;
+}
+
 .ye-chat-panel.open {
   display: flex;
+  animation: ye-chat-pop 0.22s ease-out;
 }
 
 .ye-chat-header {
@@ -2327,8 +2387,18 @@ html[dir="rtl"] .hero-title {
 
   .privacy-bar {
     inset-inline: 12px;
-    bottom: 76px;
+    bottom: 84px;
     max-width: none;
+  }
+
+  .ye-chatbot {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+  }
+
+  html[dir="rtl"] .ye-chatbot {
+    right: auto;
+    left: 16px;
   }
 }
 
