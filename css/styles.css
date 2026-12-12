@@ -2534,22 +2534,24 @@ html[data-theme="light"] .modal-code {
 @media (max-width: 860px) {
   .nav-links {
     display: none;
-    position: absolute;
+    position: fixed;
     top: 78px;
-    inset-inline: 0;
-    background: #0d0f14;
+    left: 0;
+    right: 0;
+    z-index: 150;
+    background: #0d0f14 !important;
     border-bottom: 1px solid var(--silver-border-strong);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
     flex-direction: column;
-    padding: 1.3rem;
-    gap: 1rem;
+    padding: 1.4rem 1.5rem;
+    gap: 1.05rem;
   }
 
   /* Brushed metallic silver dropdown menu for Mobile in Day Mode */
   html[data-theme="light"] .nav-links {
-    background: linear-gradient(180deg, #e8ecf4 0%, #d8dfe9 100%);
-    border-bottom: 1px solid #bfc8d8;
-    box-shadow: 0 18px 38px rgba(16, 21, 33, 0.15);
+    background: linear-gradient(180deg, #e1e6f0 0%, #cfd7e6 100%) !important;
+    border-bottom: 2px solid #b4bfd3;
+    box-shadow: 0 20px 45px rgba(16, 21, 33, 0.22);
   }
 
   html[data-theme="light"] .nav-links a {
