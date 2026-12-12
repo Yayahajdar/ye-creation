@@ -45,12 +45,12 @@
       weight: 3,
       keywords: ["loyol", "لويول", "ستاج", "تدريب", "portefeuille", "wallet", "fintech", "comparateur", "محافظ", "مقارن", "linxea", "stage", "video", "فيديو"],
       reply: {
-        fr: "Le projet **Loyol (Blois)** est un comparateur interactif de portefeuilles numériques développé en **JavaScript, API REST & JSON** avec un fort accent **UI/UX**. Il compare en temps réel 8 dimensions animées : *Performance, Perte Max, Durabilité ESG (BBB/CCC), Jauges de frais, Ratings (4.6★) et Allocation ETF*, avec bascule *Meilleur / Pire scénario*.",
-        ar: "مشروع **Loyol (بمدينة بلوا)** هو منصة FinTech تفاعلية حقيقية طوّرها المؤسس لمقارنة المحافظ الاستثمارية بالوقت الفعلي باستخدام **JavaScript وواجهات API/JSON** مع تصميم حركي **UI/UX** يقارن 8 مؤشرات حية: *الأداء، أقصى خسارة، الاستدامة ESG، عدادات الرسوم، التقييمات، وتوزيع صناديق ETF*. يمكنك مشاهدة الفيديو الحقيقي للمنصة مباشرة في الموقع!",
-        en: "The **Loyol (Blois)** project is a real-time FinTech digital portfolio comparator built with **JavaScript & REST JSON APIs**. It features choreographed **UI/UX** transitions across 8 financial dimensions: *Performance, Max Drawdown, ESG Durability (BBB/CCC), Fee Gauges, Star Ratings, and ETF Allocation*."
+        fr: "**Comparateur de portefeuilles numériques** : comparer 8 critères financiers en un coup d'œil (*stage chez Loyol, Blois*). Développé en **JavaScript · API JSON**.",
+        ar: "**مقارن المحافظ الاستثمارية الرقمية**: مقارنة 8 معايير مالية في لمحة واحدة (*تدريب في شركة Loyol، بلوا*). مطوّر باستخدام **JavaScript · API JSON**.",
+        en: "**Digital Portfolio Comparator**: compare 8 financial criteria at a glance (*internship at Loyol, Blois*). Built with **JavaScript · API JSON**."
       },
       actions: [
-        { href: "#loyol-spotlight", label: { fr: "▶ Voir la vidéo Loyol", ar: "▶ مشاهدة فيديو Loyol", en: "▶ Watch Loyol Video" } }
+        { href: "#loyol-spotlight", label: { fr: "▶ Voir la vidéo Loyol", ar: "▶ مشاهدة الفيديو", en: "▶ Watch Video" } }
       ]
     },
     {
@@ -58,13 +58,13 @@
       weight: 2,
       keywords: ["service", "services", "offre", "offres", "expertise", "domaine", "proposez", "faites", "site", "web", "خدمه", "خدمات", "تقدمون", "تعملون", "مجالات", "تصميم", "تطوير", "موقع", "مواقع"],
       reply: {
-        fr: "**YE Creation** intervient sur 4 pôles complémentaires :\n• **Développement Web & UI/UX** : sites vitrines modernes, comparateurs temps réel (API/JSON), plateformes Django, FastAPI, Flask & PHP/SCSS.\n• **Intelligence Artificielle** : plateformes AutoML, OCR de factures sur Azure, vision CNN, NLP & assistants vocaux.\n• **Data Engineering & BI** : pipelines ETL multi-sources conformes **RGPD**, bases PostgreSQL, MySQL, MongoDB & Oracle, dashboards Plotly/Streamlit.\n• **IoT & Cloud** : domotique Jeedom, streaming Apache Kafka, déploiement Docker & Microsoft Azure.",
-        ar: "تقدم شركة **YE Creation** أربع خدمات رئيسية متكاملة:\n• **تطوير مواقع الويب وUI/UX**: مواقع شركات عصرية وسريعة، منصات تفاعلية مرتبطة بـ API، وتطبيقات Django وFastAPI وFlask وPHP.\n• **الذكاء الاصطناعي التطبيقي**: منصات AutoML، قراءة الفواتير آلياً (OCR Azure)، الرؤية الحاسوبية (CNN)، ومعالجة اللغات والصوت.\n• **هندسة وتحليل البيانات (ETL & BI)**: استخراج وتوحيد البيانات مع توافق كامل مع **RGPD**، قواعد PostgreSQL وMongoDB وOracle، ولوحات تحكم تفاعلية.\n• **إنترنت الأشياء والسحابة (IoT & Cloud)**: ربط أنظمة المباني الذكية Jeedom وبث Apache Kafka والنشر عبر Docker وAzure.",
-        en: "**YE Creation** delivers across 4 core pillars:\n• **Full-Stack Web & UI/UX**: modern corporate websites, real-time API comparators, and custom Django, FastAPI, Flask & PHP apps.\n• **Applied AI**: AutoML platforms, Azure Vision invoice OCR, Keras CNN computer vision, and voice/NLP pipelines.\n• **Data Engineering & BI**: **GDPR-compliant** multi-source ETL pipelines (PostgreSQL, MongoDB, MySQL, Oracle) and Plotly/Streamlit dashboards.\n• **IoT & Cloud**: Jeedom smart-building telemetry, Apache Kafka streaming, Docker & Microsoft Azure."
+        fr: "Je crée :\n• **Des sites web sur mesure** et outils métier adaptés aux petites entreprises et porteurs de projet.\n• **AutoML** : nettoyer un fichier CSV et tester plusieurs modèles de prévision sans écrire de code.\n• **Des outils de traitement de données (ETL)** : rassembler plusieurs sources dans une base fiable avec contrôle RGPD.\n• **Des prototypes d'IA & IoT** (OCR de factures, requête vocale, prototype maison connectée).",
+        ar: "أصمم وأطور:\n• **مواقع ويب مخصصة** وتطبيقات أعمال للشركات الصغيرة وأصحاب المشاريع.\n• **AutoML**: تنظيف ملفات CSV واختبار عدة نماذج تنبؤية دون كتابة كود.\n• **أدوات معالجة وتجميع البيانات (ETL)** في قاعدة موثوقة مع توافق RGPD.\n• **نماذج أولية للذكاء الاصطناعي وIoT** (قراءة فواتير OCR، استعلام صوتي، ونموذج المنزل المتصل).",
+        en: "I build:\n• **Custom websites** and web tools for small businesses and project founders.\n• **AutoML**: clean CSV files and test multiple forecasting models without writing code.\n• **Data processing pipelines (ETL)**: consolidate data sources into a reliable database with GDPR checks.\n• **AI & IoT prototypes** (invoice OCR, voice queries, connected-home thermal prototype)."
       },
       actions: [
-        { href: "#services", label: { fr: "Découvrir nos 4 pôles", ar: "استعراض الخدمات", en: "Explore Services" } },
-        { href: "#contact", label: { fr: "Discuter de mon besoin", ar: "اطلب استشارة مجانية", en: "Discuss My Project" } }
+        { href: "#services", label: { fr: "Découvrir les offres", ar: "استعراض العروض", en: "Explore Services" } },
+        { href: "#contact", label: { fr: "Premier échange gratuit", ar: "لقاء أول مجاني", en: "Free Intro Call" } }
       ]
     },
     {
@@ -72,13 +72,13 @@
       weight: 3,
       keywords: ["automl", "mlflow", "django", "csv", "scikit", "nettoyage", "cleaning", "تنظيف", "تعلم الي"],
       reply: {
-        fr: "Notre plateforme **AutoML (`Yayahajdar/automl`)** est bâtie sous **Django, Django REST Framework, Scikit-learn, MLflow et Docker**. Elle automatise l'upload CSV, le nettoyage intelligent des valeurs manquantes (`data_cleaning_model.pkl`), l'analyse exploratoire (EDA) et le suivi des modèles ML.",
-        ar: "مشروع **AutoML (`Yayahajdar/automl`)** هو منصة ويب متكاملة مبنية بـ **Django وDRF وScikit-learn وMLflow وDocker**، تقوم بتنظيف ملفات CSV تلقائياً (`data_cleaning_model.pkl`)، وتوليد الرسوم الاستكشافية، وتدريب ومقارنة نماذج التعلم الآلي آلياً.",
-        en: "Our **AutoML platform (`Yayahajdar/automl`)** is built with **Django, DRF, Scikit-learn, MLflow, and Docker**. It automates CSV upload, missing-value cleaning (`data_cleaning_model.pkl`), EDA visualizations, and automated model benchmarking."
+        fr: "**AutoML** : nettoyer un fichier CSV et tester plusieurs modèles de prévision, sans écrire de code (**Django · Scikit-learn · MLflow · Docker**).",
+        ar: "**AutoML**: تنظيف ملفات CSV واختبار عدة نماذج تنبؤية دون كتابة كود (**Django · Scikit-learn · MLflow · Docker**).",
+        en: "**AutoML**: clean a CSV file and test multiple forecasting models without writing code (**Django · Scikit-learn · MLflow · Docker**)."
       },
       actions: [
         { href: "https://automl-oakp.onrender.com/", external: true, label: { fr: "🚀 Ouvrir AutoML Live ↗", ar: "🚀 فتح تطبيق AutoML المباشر ↗", en: "🚀 Launch Live AutoML ↗" } },
-        { href: "#lab", label: { fr: "🧪 Tester le simulateur", ar: "🧪 تجربة المحاكي", en: "🧪 Try Simulator" } }
+        { href: "#lab", label: { fr: "🧪 Voir l'aperçu", ar: "🧪 معاينة مبسطة", en: "🧪 View Preview" } }
       ]
     },
     {
@@ -86,25 +86,25 @@
       weight: 3,
       keywords: ["etl", "rgpd", "gdpr", "fastapi", "nba", "postgres", "postgresql", "mongodb", "mongo", "oracle", "sql", "scraping", "data", "بيانات", "قواعد", "استخراج", "انابيب"],
       reply: {
-        fr: "En **Data Engineering**, notre architecture **FastAPI ETL (`Yayahajdar/nba`)** extrait les données depuis **5 sources** (API REST, Web Scraping BeautifulSoup4, CSV, SQL, Big Data), les normalise avec Pandas, charge en double base **PostgreSQL + MongoDB**, et intègre un module d'audit **RGPD (`rgpd_compliance_check.py`)**. Notre fondateur cumule aussi **8 ans d'administration Oracle Database**.",
-        ar: "في مجال **هندسة البيانات**، طورنا محرك **ETL خماسي المصادر (`Yayahajdar/nba`)** بـ **FastAPI** يستخرج البيانات من (API، كشط الويب، CSV، SQL، Big Data)، ويوحّدها عبر Pandas ويخزنها في **PostgreSQL وMongoDB** مع وحدة فحص امتثال **RGPD** الأوروبي، إضافة إلى خبرة 8 سنوات في قواعد بيانات **Oracle**.",
-        en: "In **Data Engineering**, our **FastAPI ETL engine (`Yayahajdar/nba`)** extracts from **5 sources** (REST API, BeautifulSoup web scraping, CSV, SQL, Big Data), normalizes with Pandas, dual-loads into **PostgreSQL + MongoDB**, and runs automated **GDPR checks (`rgpd_compliance_check.py`)**, backed by 8+ years of **Oracle** experience."
+        fr: "**Pipeline ETL** : rassembler 5 sources de données dans une base fiable, avec contrôle RGPD (**FastAPI · PostgreSQL · MongoDB**), appuyé par 8 ans d'expérience sur bases Oracle.",
+        ar: "**Pipeline ETL**: تجميع 5 مصادر بيانات في قاعدة موثوقة مع فحص توافق RGPD (**FastAPI · PostgreSQL · MongoDB**)، بالاستناد إلى 8 سنوات خبرة في قواعد بيانات Oracle.",
+        en: "**ETL Pipeline**: consolidate 5 data sources into a reliable database with GDPR checks (**FastAPI · PostgreSQL · MongoDB**), backed by 8 years of Oracle database experience."
       },
       actions: [
-        { href: "#lab", label: { fr: "🧪 Tester l'API ETL", ar: "🧪 تجربة محرك ETL", en: "🧪 Test ETL Engine" } }
+        { href: "#lab", label: { fr: "🧪 Voir l'exemple ETL", ar: "🧪 عرض مثال ETL", en: "🧪 View ETL Sample" } }
       ]
     },
     {
       id: "smarthome_iot",
       weight: 3,
-      keywords: ["smarthome", "smartlast", "iot", "kafka", "jeedom", "domotique", "thermique", "temperature", "batiment", "مباني", "حراره", "طاقه", "حساسات", "كافكا"],
+      keywords: ["smarthome", "smartlast", "iot", "mqtt", "maison", "connectee", "prototype", "jeedom", "domotique", "thermique", "temperature", "batiment", "مباني", "منزل", "حراره", "طاقه", "حساسات", "نموذج اولي"],
       reply: {
-        fr: "Le projet **SmartHome IoT (`Yayahajdar/smartlast`)** connecte une installation domotique **Jeedom** et un flux temps réel **Apache Kafka** à une application **Flask + Dash/Plotly**, utilisant un modèle **Random Forest (`TemperaturePredictor`)** pour prédire la température intérieure et optimiser l'énergie.",
-        ar: "مشروع **المباني الذكية (`Yayahajdar/smartlast`)** يربط نظام **Jeedom** مع بث البيانات اللحظي عبر **Apache Kafka** ولوحة تحكم **Flask وDash/Plotly** للتنبؤ بدرجة الحرارة الداخلية وتحسين استهلاك الطاقة بواسطة نموذج **Random Forest**.",
-        en: "Our **SmartHome IoT platform (`Yayahajdar/smartlast`)** connects **Jeedom** home-automation APIs and **Apache Kafka** streams to a **Flask + Dash/Plotly** web app powered by a **Random Forest `TemperaturePredictor`**."
+        fr: "**Maison connectée (Prototype)** : prototype en cours de développement qui prédit la température intérieure à partir des capteurs (**Flask · MQTT · Random Forest**).",
+        ar: "**المنزل المتصل (نموذج أولي Prototype)**: مشروع تجريبي قيد التطوير يتنبأ بدرجة الحرارة الداخلية انطلاقاً من قراءات الحساسات (**Flask · MQTT · Random Forest**).",
+        en: "**Connected Home (Prototype)**: a work-in-progress prototype that predicts indoor temperature from room sensor readings (**Flask · MQTT · Random Forest**)."
       },
       actions: [
-        { href: "#lab", label: { fr: "🏠 Simuler SmartHome ML", ar: "🏠 تجربة التنبؤ الحراري", en: "🏠 Run Thermal Simulator" } }
+        { href: "#lab", label: { fr: "🏠 Voir l'aperçu du prototype", ar: "🏠 معاينة النموذج الأولي", en: "🏠 Preview Prototype" } }
       ]
     },
     {
@@ -149,15 +149,15 @@
     {
       id: "founder_cv",
       weight: 3,
-      keywords: ["ahmed", "yahya", "darwish", "fondateur", "qui", "cv", "resume", "pdf", "telecharger", "download", "parcours", "diplome", "experience", "master", "simplon", "microsoft", "احمد", "يحيي", "درويش", "مؤسس", "من هو", "خبره", "شهادات", "سيره", "تحميل", "تنزيل", "ماجستير"],
+      keywords: ["ahmed", "yahya", "darwish", "fondateur", "qui", "cv", "resume", "pdf", "telecharger", "download", "parcours", "diplome", "formation", "formations", "competences", "experience", "simplon", "microsoft", "احمد", "يحيي", "درويش", "مؤسس", "من هو", "خبره", "شهادات", "تكوين", "مهارات", "سيره", "تحميل", "تنزيل"],
       reply: {
-        fr: "**YE Creation** est fondée par **Ahmed Yahya HAJ DARWISH** (basé à Blois) :\n• **+10 ans d'expérience** : Web Designer UI/UX chez *Loyol (Blois)*, Développeur Web à la *Maison de Bégon (Blois)*, Data Analyst au *Croissant Rouge* et 8 ans Data Analyst / Responsable Oracle & Réseau à l'*Hôpital Universitaire Al Kindi*.\n• **Diplômes** : **Bac+4 Développeur IA** (*École IA Microsoft By Simplon*, Tours 2025), **Bac+2 Développeur Web** (*CCI Campus Blois*), et **Double Master** en Ingénierie & Systèmes d'Information.\n• **Trilingue** : Français, Anglais (C1) et Arabe (langue maternelle).\n\nVous pouvez télécharger son **CV complet en PDF** ci-dessous :",
-        ar: "مؤسس **YE Creation** هو المهندس **أحمد يحيى حاج درويش** (مقيم في بلوا - فرنسا):\n• **أكثر من 10 سنوات خبرة**: مصمم ومطور UI/UX في شركة *Loyol (بلوا)*، مطور ويب في *Maison de Bégon (بلوا)*، محلل بيانات في *الهلال الأحمر*، و8 سنوات محلل بيانات ومسؤول قواعد *Oracle* والشبكات في *مشفى الكندي الجامعي*.\n• **المؤهلات الأكاديمية**: شهادة مطور ذكاء اصطناعي **Bac+4** من *مدرسة Microsoft للذكاء الاصطناعي (Simplon - Tours)*، وشهادة مطور ويب من *CCI Campus Blois*، و**شهادتا ماجستير** في هندسة ونظم المعلومات.\n• **يتحدث 3 لغات بطلاقة**: العربية، الفرنسية، والإنجليزية (مستوى متقدم C1).\n\nيمكنك تحميل **السيرة الذاتية الكاملة (PDF)** مباشرة من الزر أدناه:",
-        en: "**YE Creation** was founded by **Ahmed Yahya HAJ DARWISH** in Blois, France:\n• **10+ years experience**: UI/UX Web Designer at *Loyol (Blois)*, Web Developer at *Maison de Bégon (Blois)*, Data Analyst at the *Red Crescent*, and 8 years as Oracle Data Analyst & Systems Lead at *Al Kindi University Hospital*.\n• **Education**: **AI Developer Degree (Bac+4)** from *Microsoft AI School by Simplon*, Web Dev Degree from *CCI Campus Blois*, plus a **Double Master's** in Computer & Information Systems.\n• **Fluent Trilingual**: French, Advanced English (C1), and Native Arabic.\n\nYou can download his **full CV (PDF)** directly below:"
+        fr: "**Ahmed Yahya Haj Darwish** — Développeur Web & IA, data analyste à **Blois (41)** :\n• **8 ans** comme informaticien et data analyste à l'hôpital universitaire Al Kindi (Alep).\n• **Formations en France** : titre de Développeur Web et Web Mobile (*CCI Campus Blois, 2023*), puis formation Développeur IA (*École IA Microsoft by Simplon, Tours, 2024-2025*).\n• **Langues** : Français · English · عربي.\n• Premier échange gratuit, en présentiel à Blois ou à distance.",
+        ar: "**أحمد يحيى حاج درويش** — مطور ويب وذكاء اصطناعي، محلل بيانات في **بلوا (41)**:\n• **8 سنوات خبرة** كمعلوماتي ومحلل بيانات في مشفى الكندي الجامعي (حلب).\n• **التكوين في فرنسا**: شهادة مطور ويب وتطبيقات جوال (*CCI Campus Blois، 2023*)، ثم تكوين مطور ذكاء اصطناعي (*École IA Microsoft by Simplon، تور، 2024-2025*).\n• **اللغات**: Français · English · عربي.\n• اللقاء الأول مجاني حضورياً في بلوا أو عن بُعد.",
+        en: "**Ahmed Yahya Haj Darwish** — Web & AI Developer, Data Analyst in **Blois (41)** :\n• **8 years' experience** as an IT specialist and data analyst at Al Kindi University Hospital (Aleppo).\n• **Training in France**: Web & Mobile Web Developer title (*CCI Campus Blois, 2023*), followed by AI Developer training (*École IA Microsoft by Simplon, Tours, 2024-2025*).\n• **Languages**: Français · English · عربي.\n• Free initial consultation, in person in Blois or remotely."
       },
       actions: [
         { href: "assets/Ahmed_Yahya_HAJ_DARWISH_CV.pdf", download: "Ahmed_Yahya_HAJ_DARWISH_CV.pdf", label: { fr: "📄 Télécharger le CV (PDF)", ar: "📄 تحميل السيرة الذاتية (PDF)", en: "📄 Download CV (PDF)" } },
-        { href: "#founder", label: { fr: "👤 Voir le parcours", ar: "👤 عرض المسيرة", en: "👤 View Timeline" } }
+        { href: "#founder", label: { fr: "👤 Voir le parcours", ar: "👤 عرض المسيرة", en: "👤 View Profile" } }
       ]
     },
     {

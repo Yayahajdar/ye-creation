@@ -19,14 +19,14 @@ window.YE_I18N = {
       ctaPrimary: "Discuter de votre projet",
       ctaSecondary: "Explorer les réalisations",
       ctaCv: "Télécharger mon CV",
-      stat1Val: "10+ ans",
-      stat1Lbl: "Expérience IT & données",
-      stat2Val: "6 projets",
-      stat2Lbl: "Code & démos accessibles",
-      stat3Val: "2× Master",
-      stat3Lbl: "Systèmes d'info & IA (Simplon)",
-      stat4Val: "3 langues",
-      stat4Lbl: "Français, Anglais C1, Arabe",
+      stat1Val: "8 ans d'expérience",
+      stat1Lbl: "en informatique et analyse de données",
+      stat2Val: "6 projets en démonstration",
+      stat2Lbl: "applications, prototypes & code source",
+      stat3Val: "Formé à l'IA",
+      stat3Lbl: "par l'École IA Microsoft by Simplon",
+      stat4Val: "Français · English · عربي",
+      stat4Lbl: "accompagnement dans votre langue",
       cardHeader: "YE Creation • Application en ligne",
       cardStatus: "Disponible"
     },
@@ -78,17 +78,17 @@ window.YE_I18N = {
           tierLabel: "En complément",
           image: "assets/real-smartlast-arch.png",
           lightBg: true,
-          tag: "Capteurs & Cloud",
-          title: "Objets connectés (IoT) & Déploiement Cloud",
-          desc: "Collecte de mesures bâtiments/énergie en temps réel et mise en production fiable de vos outils sur le cloud.",
-          bullets: ["Suivi énergétique & estimation thermique", "Déploiement sécurisé HTTPS (Docker, Azure)"]
+          tag: "Prototypes & Cloud",
+          title: "Prototypes IoT & mise en ligne Cloud",
+          desc: "Prototypage de tableau de bord connecté aux capteurs (MQTT / Flask) et déploiement de vos outils web sous Docker.",
+          bullets: ["Prototype maison connectée (prévision de température intérieure)", "Déploiement HTTPS (Docker, Render, Azure)"]
         }
       ]
     },
     loyol: {
       index: "02 / DÉMO INTERFACE",
-      title: "Comparateur interactif de portefeuilles numériques",
-      subtitle: "Démonstration enregistrée lors de mon stage UI/UX chez Loyol (Blois) : navigation dynamique entre 8 critères financiers alimentés en JSON.",
+      title: "Comparateur de portefeuilles numériques",
+      subtitle: "Comparer 8 critères financiers en un coup d'œil (stage chez Loyol, Blois). JavaScript · API JSON",
       chaptersTitle: "Séquences clés de la vidéo :",
       playPause: "Lecture / Pause",
       slowMo: "Ralenti 0.75×",
@@ -148,8 +148,8 @@ window.YE_I18N = {
         runBtn: "Afficher l'exemple"
       },
       smarthome: {
-        title: "Aperçu simplifié — Estimation thermique",
-        desc: "Simulation pédagogique inspirée du dépôt SmartHome (Flask & Random Forest) :",
+        title: "Aperçu simplifié — Maison connectée (Prototype)",
+        desc: "Simulation dans le navigateur inspirée de mon prototype Flask · MQTT · Random Forest :",
         roomsLbl: "Nombre de pièces",
         extTempLbl: "Température extérieure (°C)",
         occLbl: "Capteurs actifs",
@@ -166,24 +166,26 @@ window.YE_I18N = {
     },
     founder: {
       index: "05 / À PROPOS",
-      title: "Ahmed Yahya HAJ DARWISH",
-      role: "Entrepreneur individuel — Développeur Web, IA & Data Analyst (Blois)",
-      bio1: "Basé à Blois (41000), j'allie plus de 10 ans d'expérience en gestion de bases de données et développement web à une formation spécialisée à l'École IA Microsoft By Simplon (Tours). Vous échangez directement avec la personne qui conçoit et livre votre outil, en français, anglais (C1) ou arabe.",
-      highlightsTitle: "Socle technique",
+      title: "Ahmed Yahya Haj Darwish",
+      role: "Développeur Web & IA, data analyste — Blois (41)",
+      bio1: "J'ai travaillé 8 ans comme informaticien et data analyste à l'hôpital universitaire Al Kindi (Alep), avant de me reconvertir en France dans le développement : titre de Développeur Web et Web Mobile (CCI Campus Blois, 2023), puis formation Développeur IA (École IA Microsoft by Simplon, Tours, 2024-2025).",
+      bio2: "Je crée des sites web sur mesure, des outils de traitement de données et des prototypes d'IA, pour les petites entreprises et les porteurs de projet. Je parle arabe, anglais et français, et je peux vous accompagner dans la langue qui vous convient.",
+      bio3: "Premier échange gratuit, en présentiel à Blois ou à distance.",
+      highlightsTitle: "Compétences",
       downloadCvBtn: "Télécharger mon CV (PDF)",
       timelineExpTitle: "Parcours professionnel",
-      timelineEduTitle: "Formations & Diplômes",
+      timelineEduTitle: "Formations",
       exp: [
-        { period: "2026 — Présent", title: "YE Creation — Entrepreneur individuel (Blois)", desc: "Sites web, outils AutoML et automatisations pour PME." },
-        { period: "2023", title: "Web Designer UI/UX — Loyol (Blois, stage)", desc: "Comparateur de portefeuilles numériques (API JSON & JS)." },
+        { period: "2026 — Présent", title: "YE Creation — Entrepreneur individuel (Blois)", desc: "Sites web sur mesure, outils de données et prototypes d'IA." },
+        { period: "2023", title: "Web Designer UI/UX — Loyol (stage, Blois)", desc: "Comparateur de portefeuilles numériques (JavaScript · API JSON)." },
         { period: "2019 — 2020", title: "Développeur Web — Maison de Bégon (Blois)", desc: "Création du site du musée numérique Les Micro-Folies." },
-        { period: "2005 — 2013", title: "Data Analyst & Resp. SI — Al Kindi & Croissant Rouge", desc: "Bases de données Oracle, reporting et administration réseau." }
+        { period: "2005 — 2013", title: "Informaticien & Data Analyste — Hôpital universitaire Al Kindi (Alep)", desc: "8 ans en gestion de bases de données Oracle, analyse de données et réseau." }
       ],
       edu: [
-        { period: "2024 — 2025", title: "Bac+4 Développeur IA — École IA Microsoft By Simplon (Tours)", desc: "Machine Learning, Deep Learning, NLP, Vision & Azure." },
-        { period: "2023", title: "Bac+2 Développeur Web et Web Mobile — CCI Campus (Blois)", desc: "Front-end, PHP/MySQL, JavaScript & UI/UX." },
-        { period: "2013", title: "Master Systèmes d'Information (Commerce & Gestion)", desc: "Université d'Alep." },
-        { period: "2003 — 2005", title: "Master Ingénierie des Systèmes Informatiques", desc: "Architecture logicielle, bases de données & réseaux." }
+        { period: "2024 — 2025", title: "Formation Développeur IA — École IA Microsoft by Simplon (Tours)", desc: "Machine Learning, Deep Learning, NLP, Vision & déploiement cloud." },
+        { period: "2023", title: "Titre Développeur Web et Web Mobile — CCI Campus Blois", desc: "Développement front-end et back-end (JavaScript, PHP, MySQL, UI/UX)." },
+        { period: "2013", title: "Systèmes d'information (Commerce & Gestion)", desc: "Université d'Alep." },
+        { period: "2003 — 2005", title: "Ingénierie des systèmes informatiques", desc: "Architecture logicielle, bases de données & réseaux — Université d'Alep." }
       ]
     },
     faq: {
@@ -321,14 +323,14 @@ window.YE_I18N = {
       ctaPrimary: "ناقش مشروعك معي",
       ctaSecondary: "استعرض الأعمال",
       ctaCv: "تحميل السيرة الذاتية (CV)",
-      stat1Val: "+10 سنوات",
-      stat1Lbl: "خبرة في الأنظمة والبيانات",
-      stat2Val: "6 مشاريع",
-      stat2Lbl: "مشاريع متاحة بالكود والروابط",
-      stat3Val: "ماجستير مزدوج",
-      stat3Lbl: "نظم معلومات وتكوين ذكاء اصطناعي",
-      stat4Val: "3 لغات",
-      stat4Lbl: "العربية، الفرنسية والإنجليزية",
+      stat1Val: "8 سنوات خبرة",
+      stat1Lbl: "في المعلوماتية وتحليل البيانات",
+      stat2Val: "6 مشاريع معروضة",
+      stat2Lbl: "تطبيقات ونماذج أولية مع الكود المصدري",
+      stat3Val: "تكوين متخصص في IA",
+      stat3Lbl: "École IA Microsoft by Simplon",
+      stat4Val: "Français · English · عربي",
+      stat4Lbl: "مرافقة باللغة التي تناسبك",
       cardHeader: "YE Creation • تطبيق حي على الإنترنت",
       cardStatus: "متاح لمشاريع جديدة"
     },
@@ -380,17 +382,17 @@ window.YE_I18N = {
           tierLabel: "خدمة مساندة",
           image: "assets/real-smartlast-arch.png",
           lightBg: true,
-          tag: "حساسات وسحابة",
-          title: "إنترنت الأشياء (IoT) والنشر السحابي",
-          desc: "ربط حساسات المباني والطاقة ونشر التطبيقات السحابية بشكل آمن ومستقر.",
-          bullets: ["متابعة استهلاك الطاقة والتقدير الحراري", "نشر مؤمّن بشهادة HTTPS عبر Docker وAzure"]
+          tag: "نماذج أولية وسحابة",
+          title: "نماذج أولية لإنترنت الأشياء (IoT) والنشر السحابي",
+          desc: "بناء نماذج أولية للوحات مرتبطة بالحساسات (Flask · MQTT) ونشر التطبيقات عبر Docker.",
+          bullets: ["نموذج أولي للمنزل المتصل (توقع درجة الحرارة الداخلية)", "نشر مؤمّن بشهادة HTTPS عبر Docker وRender وAzure"]
         }
       ]
     },
     loyol: {
       index: "02 / عرض واجهة",
-      title: "واجهة مقارنة المحافظ الرقمية بالوقت الفعلي",
-      subtitle: "تسجيل لواجهة طوّرتها خلال تدريبي المهني في شركة Loyol ببلوا: تنقل سلس بين 8 معايير مالية مرتبطة ببيانات JSON.",
+      title: "مقارن المحافظ الاستثمارية الرقمية",
+      subtitle: "مقارنة 8 معايير مالية في لمحة واحدة (تدريب في شركة Loyol، بلوا). JavaScript · API JSON",
       chaptersTitle: "مشاهد الفيديو:",
       playPause: "تشغيل / إيقاف",
       slowMo: "بطيء 0.75×",
@@ -450,8 +452,8 @@ window.YE_I18N = {
         runBtn: "عرض المثال"
       },
       smarthome: {
-        title: "عرض توضيحي مبسّط — التقدير الحراري",
-        desc: "محاكاة مبسّطة مستلهمة من مشروع SmartHome على GitHub:",
+        title: "عرض توضيحي مبسّط — المنزل المتصل (Prototype)",
+        desc: "محاكاة في المتصفح مستلهمة من النموذج الأولي Flask · MQTT · Random Forest:",
         roomsLbl: "عدد الغرف",
         extTempLbl: "الحرارة الخارجية (°C)",
         occLbl: "الحساسات النشطة",
@@ -469,23 +471,25 @@ window.YE_I18N = {
     founder: {
       index: "05 / عني",
       title: "أحمد يحيى حاج درويش",
-      role: "مؤسس YE Creation (Entrepreneur individuel) — مطور ويب وذكاء اصطناعي ومحلل بيانات (بلوا)",
-      bio1: "مقيم في بلوا (41000) بفرنسا، أدمج خبرة تتجاوز 10 سنوات في قواعد البيانات وتطوير الويب مع تكويني المتخصص في مدرسة Microsoft By Simplon للذكاء الاصطناعي بمدينة تور. تتعامل معي مباشرةً من التخطيط حتى الإطلاق بالعربية أو الفرنسية أو الإنجليزية (C1).",
-      highlightsTitle: "القاعدة التقنية",
+      role: "مطور ويب وذكاء اصطناعي، محلل بيانات — بلوا (41)",
+      bio1: "عملت لمدة 8 سنوات كمعلوماتي ومحلل بيانات في مشفى الكندي الجامعي (حلب)، قبل أن أتجه في فرنسا إلى تطوير البرمجيات: شهادة مطور ويب وتطبيقات جوال (CCI Campus Blois، 2023)، ثم تكوين مطور ذكاء اصطناعي (École IA Microsoft by Simplon، تور، 2024-2025).",
+      bio2: "أصمم مواقع ويب مخصصة، وأدوات لمعالجة البيانات، ونماذج أولية للذكاء الاصطناعي للشركات الصغيرة وأصحاب المشاريع. أتحدث العربية والإنجليزية والفرنسية، وأرافقك باللغة التي تناسبك.",
+      bio3: "اللقاء الأول مجاني، حضورياً في بلوا أو عن بُعد.",
+      highlightsTitle: "المهارات",
       downloadCvBtn: "تحميل السيرة الذاتية (PDF)",
       timelineExpTitle: "المسيرة المهنية",
-      timelineEduTitle: "الشهادات والتكوين",
+      timelineEduTitle: "التكوين",
       exp: [
-        { period: "2026 — الآن", title: "YE Creation — مؤسسة فردية مستقلة (بلوا)", desc: "تصميم مواقع، أدوات AutoML وأتمتة للشركات الصغيرة." },
-        { period: "2023", title: "مصمم ومطور UI/UX — شركة Loyol (تدريب، بلوا)", desc: "واجهة مقارنة المحافظ الرقمية عبر API وJSON." },
-        { period: "2019 — 2020", title: "مطور ويب — Maison de Bégon (بلوا)", desc: "تطوير موقع المتحف الرقمي Les Micro-Folies." },
-        { period: "2005 — 2013", title: "محلل بيانات ومسؤول نظم — مشفى الكندي والهلال الأحمر", desc: "قواعد بيانات Oracle، التقارير الإحصائية والشبكات." }
+        { period: "2026 — الآن", title: "YE Creation — مؤسسة فردية مستقلة (بلوا)", desc: "مواقع مخصصة، أدوات معالجة بيانات ونماذج أولية للذكاء الاصطناعي." },
+        { period: "2023", title: "مصمم ومطور UI/UX — شركة Loyol (تدريب، بلوا)", desc: "مقارن المحافظ الاستثمارية الرقمية (JavaScript · API JSON)." },
+        { period: "2019 — 2020", title: "مطور ويب — Maison de Bégon (بلوا)", desc: "إنشاء موقع المتحف الرقمي Les Micro-Folies." },
+        { period: "2005 — 2013", title: "معلوماتي ومحلل بيانات — مشفى الكندي الجامعي (حلب)", desc: "8 سنوات في إدارة قواعد بيانات Oracle وتحليل البيانات والشبكات." }
       ],
       edu: [
-        { period: "2024 — 2025", title: "مطور ذكاء اصطناعي (Bac+4) — مدرسة Microsoft (تور)", desc: "التعلم الآلي، التعلم العميق، الرؤية الحاسوبية وسحابة Azure." },
-        { period: "2023", title: "دبلوم مطور ويب وتطبيقات (Bac+2) — CCI Campus (بلوا)", desc: "تطوير الواجهات، PHP/MySQL وJavaScript." },
-        { period: "2013", title: "ماجستير نظم المعلومات في التجارة والاقتصاد", desc: "جامعة حلب." },
-        { period: "2003 — 2005", title: "ماجستير هندسة النظم المعلوماتية", desc: "هندسة البرمجيات، قواعد البيانات والشبكات." }
+        { period: "2024 — 2025", title: "تكوين مطور ذكاء اصطناعي — École IA Microsoft by Simplon (تور)", desc: "التعلم الآلي، التعلم العميق، معالجة اللغات والرؤية الحاسوبية." },
+        { period: "2023", title: "شهادة مطور ويب وتطبيقات جوال — CCI Campus Blois", desc: "تطوير الواجهات والخلفية (JavaScript، PHP، MySQL، UI/UX)." },
+        { period: "2013", title: "نظم المعلومات (التجارة والإدارة)", desc: "جامعة حلب." },
+        { period: "2003 — 2005", title: "هندسة النظم المعلوماتية", desc: "هندسة البرمجيات، قواعد البيانات والشبكات — جامعة حلب." }
       ]
     },
     faq: {
@@ -623,14 +627,14 @@ window.YE_I18N = {
       ctaPrimary: "Discuss Your Project",
       ctaSecondary: "Explore Selected Work",
       ctaCv: "Download CV",
-      stat1Val: "10+ yrs",
-      stat1Lbl: "IT & Data Experience",
-      stat2Val: "6 projects",
-      stat2Lbl: "Open code & live links",
-      stat3Val: "2× Master's",
-      stat3Lbl: "Information Systems & AI",
-      stat4Val: "3 languages",
-      stat4Lbl: "French, English C1, Arabic",
+      stat1Val: "8 years' experience",
+      stat1Lbl: "in IT systems and data analysis",
+      stat2Val: "6 demo projects",
+      stat2Lbl: "live apps, prototypes & source code",
+      stat3Val: "Trained in AI",
+      stat3Lbl: "by École IA Microsoft by Simplon",
+      stat4Val: "Français · English · عربي",
+      stat4Lbl: "guidance in the language that suits you",
       cardHeader: "YE Creation • Live Application",
       cardStatus: "Available"
     },
@@ -682,17 +686,17 @@ window.YE_I18N = {
           tierLabel: "Supporting Work",
           image: "assets/real-smartlast-arch.png",
           lightBg: true,
-          tag: "Sensors & Cloud",
-          title: "IoT Telemetry & Cloud Deployment",
-          desc: "Real-time building sensor integration for energy tracking and reliable HTTPS cloud deployment.",
-          bullets: ["Energy monitoring & thermal estimation", "Containerized hosting on Docker & Microsoft Azure"]
+          tag: "Prototypes & Cloud",
+          title: "IoT Prototypes & Cloud Hosting",
+          desc: "Sensor dashboard prototyping (Flask · MQTT) and reliable HTTPS deployment for your web tools.",
+          bullets: ["Connected-home prototype (indoor temperature prediction)", "Containerized hosting on Docker, Render & Azure"]
         }
       ]
     },
     loyol: {
       index: "02 / UI SHOWCASE",
-      title: "Interactive Digital Portfolio Comparator",
-      subtitle: "Screen recording from my UI/UX internship at Loyol in Blois: dynamic switching across 8 financial dimensions fed by JSON APIs.",
+      title: "Digital Portfolio Comparator",
+      subtitle: "Compare 8 financial criteria at a glance (internship at Loyol, Blois). JavaScript · API JSON",
       chaptersTitle: "Video chapters:",
       playPause: "Play / Pause",
       slowMo: "Slow 0.75×",
@@ -752,8 +756,8 @@ window.YE_I18N = {
         runBtn: "Show Sample"
       },
       smarthome: {
-        title: "Simplified Preview — Thermal Estimation",
-        desc: "Browser simulation inspired by the SmartHome repository:",
+        title: "Simplified Preview — Connected Home (Prototype)",
+        desc: "Browser simulation inspired by my Flask · MQTT · Random Forest prototype:",
         roomsLbl: "Room count",
         extTempLbl: "Outdoor temp (°C)",
         occLbl: "Active sensors",
@@ -770,24 +774,26 @@ window.YE_I18N = {
     },
     founder: {
       index: "05 / ABOUT",
-      title: "Ahmed Yahya HAJ DARWISH",
-      role: "Sole Proprietor (EI) — Independent Web, AI Developer & Data Analyst (Blois)",
-      bio1: "Based in Blois (41000), France, I combine 10+ years of database and web development experience with specialized training at Microsoft AI School by Simplon (Tours). You work directly with the person designing and building your solution, in French, English (C1), or Arabic.",
-      highlightsTitle: "Technical Foundation",
+      title: "Ahmed Yahya Haj Darwish",
+      role: "Web & AI Developer, Data Analyst — Blois (41)",
+      bio1: "I worked for 8 years as an IT specialist and data analyst at Al Kindi University Hospital (Aleppo) before retraining in software development in France: Web & Mobile Web Developer title (CCI Campus Blois, 2023), followed by AI Developer training (École IA Microsoft by Simplon, Tours, 2024-2025).",
+      bio2: "I build custom websites, data-processing tools, and AI prototypes for small businesses and project founders. I speak Arabic, English, and French, and can work with you in whichever language you prefer.",
+      bio3: "Free initial consultation, in person in Blois or remotely.",
+      highlightsTitle: "Skills",
       downloadCvBtn: "Download CV (PDF)",
       timelineExpTitle: "Professional Background",
-      timelineEduTitle: "Education & Degrees",
+      timelineEduTitle: "Training",
       exp: [
-        { period: "2026 — Present", title: "YE Creation — Entrepreneur individuel (Blois)", desc: "Websites, AutoML tools & automations for SMBs." },
-        { period: "2023", title: "UI/UX Web Designer — Loyol (Blois, internship)", desc: "Digital portfolio comparator (JSON API & JS)." },
-        { period: "2019 — 2020", title: "Web Developer — Maison de Bégon (Blois)", desc: "Official website for Les Micro-Folies digital museum." },
-        { period: "2005 — 2013", title: "Data Analyst & IT Lead — Al Kindi & Red Crescent", desc: "Oracle database automation, reporting & networks." }
+        { period: "2026 — Present", title: "YE Creation — Entrepreneur individuel (Blois)", desc: "Custom websites, data tools, and AI prototypes." },
+        { period: "2023", title: "UI/UX Web Designer — Loyol (internship, Blois)", desc: "Digital portfolio comparator (JavaScript · API JSON)." },
+        { period: "2019 — 2020", title: "Web Developer — Maison de Bégon (Blois)", desc: "Website for Les Micro-Folies digital museum." },
+        { period: "2005 — 2013", title: "IT Specialist & Data Analyst — Al Kindi University Hospital (Aleppo)", desc: "8 years managing Oracle databases, data analysis, and networks." }
       ],
       edu: [
-        { period: "2024 — 2025", title: "AI Developer (Bac+4) — Microsoft AI School by Simplon (Tours)", desc: "Machine Learning, Deep Learning, NLP, Vision & Azure." },
-        { period: "2023", title: "Web Developer (Bac+2) — CCI Campus (Blois)", desc: "Front-end, PHP/MySQL, JavaScript & UI/UX." },
-        { period: "2013", title: "Master's in Information Systems (Commerce)", desc: "University of Aleppo." },
-        { period: "2003 — 2005", title: "Master's in Computer Systems Engineering", desc: "Software architecture, databases & networks." }
+        { period: "2024 — 2025", title: "AI Developer Training — École IA Microsoft by Simplon (Tours)", desc: "Machine Learning, Deep Learning, NLP, Computer Vision & Cloud." },
+        { period: "2023", title: "Web & Mobile Web Developer Title — CCI Campus Blois", desc: "Front-end and back-end web development (JavaScript, PHP, MySQL, UI/UX)." },
+        { period: "2013", title: "Information Systems (Commerce & Management)", desc: "University of Aleppo." },
+        { period: "2003 — 2005", title: "Computer Systems Engineering", desc: "Software architecture, databases & networks — University of Aleppo." }
       ]
     },
     faq: {

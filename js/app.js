@@ -600,6 +600,8 @@
     setText("founder-title", d.founder.title);
     setText("founder-role", d.founder.role);
     setText("founder-bio-1", d.founder.bio1);
+    setText("founder-bio-2", d.founder.bio2);
+    setText("founder-bio-3", d.founder.bio3);
     setText("founder-cv-lbl", d.founder.downloadCvBtn);
     setText("founder-skills-title", d.founder.highlightsTitle);
     setText("timeline-exp-title", d.founder.timelineExpTitle);
