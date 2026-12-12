@@ -2511,6 +2511,82 @@ html[data-theme="light"] .modal-code {
 }
 
 /* ==========================================================================
+   Clean Visuals, Service Tier Badges, Post-Projects CTA & Airy Mobile Spacing
+   ========================================================================== */
+.card-visual::after,
+.hero-art-banner::after {
+  display: none;
+}
+
+.card-visual.is-doc-frame {
+  padding: 10px 12px;
+}
+
+.service-card-core {
+  border-color: rgba(255, 107, 0, 0.42);
+}
+
+.service-tier {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+}
+
+.service-tier-core {
+  background: var(--grad-orange);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.28);
+}
+
+.service-tier-support {
+  background: rgba(191, 198, 214, 0.12);
+  border: 1px solid var(--silver-border-strong);
+  color: var(--silver-300);
+}
+
+/* Dedicated Post-Projects CTA Banner */
+.projects-cta-banner {
+  margin-top: 3.2rem;
+  padding: 2.2rem 2.4rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.16) 0%, rgba(19, 22, 31, 0.94) 55%, rgba(25, 29, 40, 0.96) 100%);
+  border: 1px solid rgba(255, 107, 0, 0.42);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.projects-cta-text {
+  max-width: 600px;
+}
+
+.projects-cta-text h3 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  margin-bottom: 0.4rem;
+}
+
+.projects-cta-text p {
+  font-size: 0.95rem;
+  color: var(--silver-300);
+}
+
+.projects-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+html[data-theme="light"] .projects-cta-banner {
+  background: linear-gradient(135deg, rgba(232, 93, 0, 0.1) 0%, #ffffff 60%, #edf1f8 100%);
+  border-color: rgba(232, 93, 0, 0.35);
+}
+
+/* ==========================================================================
    Responsive Design
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -2532,6 +2608,18 @@ html[data-theme="light"] .modal-code {
 }
 
 @media (max-width: 860px) {
+  section {
+    padding: 4.4rem 0;
+  }
+
+  .hero {
+    padding: 3.4rem 0 3.8rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.3rem;
+  }
+
   .nav-links {
     display: none;
     position: fixed;
@@ -2581,6 +2669,20 @@ html[data-theme="light"] .modal-code {
   .form-grid,
   .chapters-grid-3 {
     grid-template-columns: 1fr;
+    gap: 1.85rem;
+  }
+
+  .chapters-grid-3 {
+    gap: 0.7rem;
+  }
+
+  .cinema-url {
+    display: none;
+  }
+
+  .projects-cta-banner {
+    padding: 1.7rem 1.4rem;
+    margin-top: 2.6rem;
   }
 
   .lab-tabs {

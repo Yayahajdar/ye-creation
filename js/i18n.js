@@ -1,813 +1,729 @@
 window.YE_I18N = {
   fr: {
     dir: "ltr",
-    metaTitle: "YE Creation — Agence IA, Data Engineering & Développement Web | Blois",
+    metaTitle: "YE Creation — Applications Web & AutoML pour PME et Startups | Blois",
     nav: {
-      services: "Expertises",
-      loyol: "Cas Client Loyol",
-      lab: "Démo Live IA",
-      projects: "Réalisations",
-      founder: "Fondateur & Parcours",
+      services: "Services",
+      lab: "Démo IA",
+      projects: "Projets",
+      founder: "À propos",
       contact: "Contact",
       cta: "Demander un devis"
     },
     hero: {
-      badge: "Blois (41000), France • Intervention Nationale & Internationale",
-      titlePrefix: "Transformez vos idées et vos données en",
-      titleHighlight: "solutions Web & IA réelles sur-mesure",
-      subtitle: "YE Creation accompagne les entreprises, PME et porteurs de projets dans la conception d'expériences web haut de gamme, de pipelines Data/ETL conformes RGPD et d'applications d'IA déployées en production.",
-      ctaPrimary: "Lancer votre projet",
-      ctaSecondary: "Voir la démo vidéo Loyol",
-      stat1Val: "10+",
-      stat1Lbl: "Années d'expertise Data & IT",
-      stat2Val: "10+",
-      stat2Lbl: "Projets IA, ETL & Web livrés",
-      stat3Val: "Bac+5 / IA",
-      stat3Lbl: "Double Master SI + École IA Microsoft",
-      stat4Val: "FR • EN • AR",
-      stat4Lbl: "Accompagnement trilingue fluide",
-      cardHeader: "Aperçu Réel • Stage Loyol & Dépôts GitHub",
-      cardStatus: "100% Projets Réels",
-      artCaption: "Capture réelle : Comparateur FinTech Loyol (Blois)"
+      badge: "Blois (41000) & à distance • Pour PME, Startups & Indépendants",
+      titlePrefix: "Applications Web & Solutions",
+      titleHighlight: "AutoML sur-mesure pour PME",
+      subtitle: "YE Creation conçoit des sites web modernes, des plateformes métier rapides et des outils d'automatisation IA/AutoML — appuyés par une expertise complémentaire en Data/ETL RGPD et IoT.",
+      ctaPrimary: "Discuter de votre projet",
+      ctaSecondary: "Voir la démo Loyol",
+      stat1Val: "10+ ans",
+      stat1Lbl: "Expérience Data & Systèmes IT",
+      stat2Val: "6 projets",
+      stat2Lbl: "Livrables réels vérifiables",
+      stat3Val: "Double Master",
+      stat3Lbl: "SI + École IA Microsoft (Bac+4)",
+      stat4Val: "3 langues",
+      stat4Lbl: "Français, Anglais C1, Arabe",
+      cardHeader: "Aperçu Réel • Loyol & AutoML Live",
+      cardStatus: "En ligne",
+      artCaption: "Interface réelle : Comparateur FinTech Loyol (Blois)"
     },
     loyol: {
-      eyebrow: "SPOTLIGHT CINÉMATIQUE — RÉALISATION RÉELLE CHEZ LOYOL (BLOIS)",
-      title: "Comparateur FinTech Interactif : Design UI/UX & Données Temps Réel",
-      subtitle: "Découvrez en vidéo l'interface développée lors de la mission chez Loyol à Blois : une application JavaScript / API JSON permettant de comparer instantanément les portefeuilles numériques selon 8 dimensions financières animées.",
-      chaptersTitle: "Cliquez sur une séquence pour explorer l'interface dans la vidéo :",
+      eyebrow: "CAS CLIENT VIDÉO — LOYOL (BLOIS)",
+      title: "Comparateur FinTech en temps réel (UI/UX & API JSON)",
+      subtitle: "Aperçu vidéo de l'interface développée chez Loyol à Blois : 8 critères financiers animés et scénarios comparatifs en direct.",
+      chaptersTitle: "Accès direct aux séquences clés :",
       playPause: "Lecture / Pause",
-      slowMo: "Ralenti UI (0.75×)",
+      slowMo: "Ralenti 0.75×",
       normalSpeed: "Vitesse 1×",
       fullscreen: "Plein écran",
-      liveTag: "CAPTURE VIDÉO RÉELLE • STAGE LOYOL (BLOIS)",
+      liveTag: "CAPTURE RÉELLE • LOYOL BLOIS",
       chapters: [
-        { time: 0.0, tag: "00:00", title: "Performance & Scénarios", desc: "Comparaison directe des rendements (Linxea Avenir 11.5%, Bourse Direct 10.5%) avec bascule Meilleur / Pire scénario." },
-        { time: 1.8, tag: "00:02", title: "Perte Max. & Risque", desc: "Transition chorégraphiée des cartes et indicateurs circulaires de drawdown (-10.1%, -12.8%)." },
-        { time: 3.1, tag: "00:03", title: "Durabilité ESG", desc: "Notation visuelle instantanée de l'impact responsable (BBB Impliqué, CCC)." },
-        { time: 5.0, tag: "00:05", title: "Jauges de Frais", desc: "Compteurs vectoriels animés comparant les frais totaux de gestion (0.75% vs 0.82%)." },
-        { time: 6.5, tag: "00:06", title: "Ratings & Confiance", desc: "Agrégation des notes utilisateurs et étoiles dynamiques (4.60 ★)." },
-        { time: 8.0, tag: "00:08", title: "Allocation ETF", desc: "Décomposition fine des supports (Amundi Low Carbon, Lyxor MSCI World, iShares)." }
+        { time: 0.0, tag: "00:00", title: "Performance", desc: "Rendements & scénarios en direct." },
+        { time: 1.8, tag: "00:02", title: "Perte Max.", desc: "Jauges de risque animées." },
+        { time: 3.1, tag: "00:03", title: "Durabilité ESG", desc: "Notation responsable BBB / CCC." },
+        { time: 5.0, tag: "00:05", title: "Frais", desc: "Compteurs dynamiques 0.75%." },
+        { time: 6.5, tag: "00:06", title: "Ratings", desc: "Notes & étoiles 4.60 ★." },
+        { time: 8.0, tag: "00:08", title: "Allocation ETF", desc: "Détail des fonds & supports." }
       ]
     },
     services: {
-      eyebrow: "NOS DOMAINES D'INTERVENTION",
-      title: "Quatre piliers technologiques illustrés par nos livrables réels",
-      subtitle: "Chaque visuel et chaque service ci-dessous est directement issu des dépôts GitHub et réalisations réelles de YE Creation.",
+      eyebrow: "OFFRE CLAIRE & CIBLÉE",
+      title: "Notre cœur de métier pour les PME — et nos expertises d'appui",
+      subtitle: "Deux services principaux pour digitaliser et automatiser votre activité, complétés par deux expertises techniques selon vos besoins.",
       items: [
         {
+          icon: "web",
+          tier: "core",
+          tierLabel: "Service Principal",
+          image: "assets/real-webfloox-ui.jpg",
+          lightBg: false,
+          tag: "PME • Startups • Vitrines & SaaS",
+          title: "Développement Web & UI/UX",
+          desc: "Sites d'entreprise rapides, plateformes connectées par API et applications métier Django, FastAPI ou PHP.",
+          bullets: ["Design moderne responsive & orienté conversion", "APIs temps réel, back-office & bases SQL"]
+        },
+        {
           icon: "ai",
+          tier: "core",
+          tierLabel: "Service Principal",
           image: "assets/real-automl-ui.jpg",
           lightBg: false,
-          sourceLabel: "App réelle : CSV Analyzer AutoML",
-          tag: "Machine Learning & Cloud AI",
-          title: "Intelligence Artificielle Appliquée",
-          desc: "Automatisation métier par l'IA : plateformes AutoML, lecture automatique de factures (OCR Azure Vision), vision par ordinateur (CNN Keras), assistants vocaux et moteurs de recommandation.",
-          bullets: ["OCR intelligent & extraction documentaire", "Modèles prédictifs Scikit-learn & MLflow", "NLP, analyse de sentiments & reconnaissance vocale"]
+          tag: "Machine Learning & Automatisation",
+          title: "AutoML",
+          desc: "Outils d'automatisation IA sur-mesure : nettoyage CSV, modèles prédictifs MLflow, OCR de factures Azure et NLP.",
+          bullets: ["Plateformes AutoML clés en main (Scikit-learn / MLflow)", "Extraction documentaire OCR & assistants IA"]
         },
         {
           icon: "data",
+          tier: "support",
+          tierLabel: "Expertise Complémentaire",
           image: "assets/real-netfloox-schema.png",
           lightBg: false,
-          sourceLabel: "Schéma SQL réel : IA_projet/Netfloox",
-          tag: "Pipelines ETL & Gouvernance RGPD",
-          title: "Data Engineering & Analyse Décisionnelle",
-          desc: "Collecte, nettoyage et centralisation de vos données depuis vos APIs, sites web (scraping), fichiers Excel/CSV et bases SQL vers des tableaux de bord clairs.",
-          bullets: ["Pipelines ETL multi-sources automatisés", "PostgreSQL, MySQL, MongoDB & Oracle", "Dashboards interactifs Plotly, Dash & Streamlit"]
-        },
-        {
-          icon: "web",
-          image: "assets/real-webfloox-ui.jpg",
-          lightBg: false,
-          sourceLabel: "Interface réelle : Webfloox",
-          tag: "Sites Vitrines, SaaS & APIs",
-          title: "Développement Web & Design UI/UX",
-          desc: "Création de sites d'entreprise rapides, élégants et responsives, plateformes interactives connectées par API en temps réel (Loyol, Webfloox) et applications métier sécurisées.",
-          bullets: ["Sites modernes HTML5, SCSS, JS & PHP/MySQL", "Backends robustes Django, FastAPI & Flask", "Animations UI/UX orientées conversion client"]
+          tag: "Appui Data & RGPD",
+          title: "Data Engineering & ETL RGPD",
+          desc: "Collecte multi-sources (API, scraping, SQL), centralisation PostgreSQL / MongoDB / Oracle et tableaux de bord.",
+          bullets: ["Pipelines ETL automatisés & audit RGPD", "Dashboards décisionnels Plotly & Streamlit"]
         },
         {
           icon: "iot",
+          tier: "support",
+          tierLabel: "Expertise Complémentaire",
           image: "assets/real-smartlast-arch.png",
           lightBg: true,
-          sourceLabel: "Architecture réelle : Yayahajdar/smartlast",
-          tag: "Domotique, Kafka & Cloud Azure",
-          title: "IoT, Bâtiments Intelligents & Cloud",
-          desc: "Connexion de capteurs et box domotiques (Jeedom), traitement de flux temps réel Apache Kafka, prédiction énergétique et mise en production Docker / Azure.",
-          bullets: ["Intégration APIs IoT / Smart Building", "Streaming temps réel Apache Kafka", "Conteneurisation Docker, Nginx & Microsoft Azure"]
+          tag: "Appui IoT & Cloud",
+          title: "IoT, Kafka & Déploiement Cloud",
+          desc: "Intégration de capteurs (Jeedom), flux temps réel Apache Kafka et mise en production Docker / Microsoft Azure.",
+          bullets: ["Télémétrie bâtiments & prédiction énergétique", "Hébergement conteneurisé Docker & Azure"]
         }
       ]
     },
     lab: {
-      eyebrow: "LABORATOIRE INTERACTIF — CODE & BRIQUES RÉELLES",
-      title: "Testez en direct les moteurs issus de nos dépôts GitHub",
-      subtitle: "Ces démonstrateurs interactifs simulent fidèlement le fonctionnement réel des architectures open-source créées par notre fondateur sur github.com/Yayahajdar.",
+      eyebrow: "DÉMONSTRATEUR INTERACTIF",
+      title: "Testez nos briques techniques en direct",
+      subtitle: "Aperçu rapide de 4 moteurs issus directement de nos dépôts GitHub.",
       tabs: {
-        automl: "1. AutoML CSV Studio",
-        etl: "2. Pipeline ETL & RGPD",
-        smarthome: "3. SmartHome IoT & ML",
-        ocr: "4. OCR Factures & Vocal NLP"
+        automl: "1. AutoML CSV",
+        etl: "2. ETL & RGPD",
+        smarthome: "3. SmartHome ML",
+        ocr: "4. OCR & Vocal"
       },
       automl: {
-        title: "Simulateur AutoML (issu de Yayahajdar/automl — Django + MLflow)",
-        desc: "Sélectionnez un jeu de données CSV métier pour exécuter le pipeline de nettoyage automatique (data_cleaning_model.pkl) et comparer les modèles suivis sous MLflow :",
-        ds1: "Énergie Bâtiments (16.5 Mo CSV)",
-        ds2: "Parcours Apprenants MOOC",
-        ds3: "Portefeuilles FinTech API",
-        runBtn: "Lancer Auto-Clean & MLflow Run"
+        title: "AutoML CSV Studio (Yayahajdar/automl)",
+        desc: "Sélectionnez un dataset pour simuler le nettoyage automatique et le benchmark MLflow :",
+        ds1: "Énergie Bâtiments",
+        ds2: "Apprenants MOOC",
+        ds3: "Portefeuilles FinTech",
+        runBtn: "Lancer le benchmark"
       },
       etl: {
-        title: "Orchestrateur FastAPI ETL 5-Sources (issu de Yayahajdar/nba)",
-        desc: "Testez les endpoints REST réels sécurisés par X-API-Key : extraction multi-sources, double chargement PostgreSQL + MongoDB et vérification RGPD :",
-        runBtn: "Exécuter l'endpoint FastAPI"
+        title: "FastAPI ETL 5-Sources (Yayahajdar/nba)",
+        desc: "Testez les endpoints protégés par X-API-Key (PostgreSQL + MongoDB + RGPD) :",
+        runBtn: "Exécuter l'endpoint"
       },
       smarthome: {
-        title: "Prédiction Thermique SmartHome (issu de Yayahajdar/smartlast)",
-        desc: "Ajustez les paramètres capteurs (flux Jeedom / Apache Kafka) pour calculer la prédiction Random Forest de température intérieure optimale :",
-        roomsLbl: "Nombre de pièces du bâtiment",
+        title: "Prédiction Thermique IoT (Yayahajdar/smartlast)",
+        desc: "Ajustez les capteurs Jeedom / Kafka pour estimer la température idéale :",
+        roomsLbl: "Nombre de pièces",
         extTempLbl: "Température extérieure (°C)",
-        occLbl: "Activité / Capteurs actifs",
-        predTitle: "Température intérieure prédite (RandomForest)",
-        savingTitle: "Optimisation énergétique estimée"
+        occLbl: "Capteurs actifs",
+        predTitle: "Température prédite",
+        savingTitle: "Gain énergétique estimé"
       },
       ocr: {
-        title: "Extraction OCR Azure Vision & Analyse Vocale NER (Yayahajdar/IA_projet)",
-        desc: "Cliquez sur un exemple de requête vocale ou de facture pour visualiser l'extraction d'entités XLM-RoBERTa et la lecture structurée Azure Vision :",
-        sample1: "Facture Azure : FAC_2024_0002",
-        sample2: "Vocal : « Quel temps fera-t-il à Blois ce week-end ? »",
-        sample3: "Vocal : « Prévisions météo pour Tours demain matin »"
+        title: "OCR Azure & Vocal NER (IA_projet)",
+        desc: "Choisissez un exemple pour inspecter l'extraction JSON :",
+        sample1: "Facture FAC_2024_0002",
+        sample2: "Vocal : Blois week-end",
+        sample3: "Vocal : Tours demain"
       }
     },
     projects: {
-      eyebrow: "PORTFOLIO TECHNIQUE 100% RÉEL",
-      title: "Nos réalisations réelles, schémas & graphiques issus du code",
-      subtitle: "Chaque carte présente un livrable authentique : capture vidéo réelle chez Loyol (Blois), schémas d'architecture SQL/Kafka ou graphiques générés par nos notebooks Python.",
+      eyebrow: "RÉALISATIONS VÉRIFIABLES",
+      title: "Projets réels & applications déployées",
+      subtitle: "Chaque carte présente un résumé court ; cliquez sur « Détails & Code » pour l'architecture complète.",
       filters: {
-        all: "Toutes les réalisations (6)",
-        ai: "Intelligence Artificielle (2)",
-        data: "Data, ETL & Azure OCR (2)",
-        web: "Web, Webfloox & IoT (2)"
+        all: "Tous (6)",
+        ai: "IA & AutoML (2)",
+        data: "Data & OCR (2)",
+        web: "Web & IoT (2)"
       },
-      btnDetails: "Architecture & Code",
+      btnDetails: "Détails & Code",
       btnLive: "Ouvrir l'App Live",
-      btnGithub: "Voir sur GitHub"
+      btnGithub: "GitHub"
+    },
+    projectsCta: {
+      title: "Un projet Web, AutoML ou Data en tête ?",
+      subtitle: "Obtenez un premier diagnostic technique gratuit et une réponse claire sous 24h.",
+      primaryBtn: "Demander un devis gratuit",
+      secondaryBtn: "Appeler : 07 66 80 86 71"
     },
     founder: {
-      eyebrow: "DIRECTION & EXPERTISE",
-      title: "Fondée par Ahmed Yahya HAJ DARWISH",
-      role: "Fondateur de YE Creation — Ingénieur SI, Data Analyst & Développeur IA / Web",
-      bio1: "Basée à Blois (41000) au cœur du Centre-Val de Loire, YE Creation est née de la convergence entre plus de 10 années d'expérience opérationnelle en gestion de bases de données critiques (Oracle, SQL, ETL), le design d'interfaces web dynamiques et une spécialisation avancée à l'École IA Microsoft By Simplon.",
-      bio2: "Notre force : un interlocuteur unique, créatif, rigoureux et trilingue (Français, Anglais C1, Arabe langue maternelle), capable de piloter votre projet de l'animation UI/UX jusqu'aux algorithmes d'intelligence artificielle et à l'hébergement Cloud Azure.",
-      highlightsTitle: "Compétences Clés Certifiées",
-      timelineExpTitle: "Expériences Professionnelles Clés",
-      timelineEduTitle: "Diplômes & Certifications d'Excellence",
+      eyebrow: "À PROPOS DU FONDATEUR",
+      title: "Ahmed Yahya HAJ DARWISH",
+      role: "Fondateur de YE Creation — Développeur Web, IA & Data Analyst (Blois)",
+      bio1: "Basé à Blois (41000), j'allie plus de 10 ans d'expérience opérationnelle en bases de données et développement web à une spécialisation à l'École IA Microsoft By Simplon. Un interlocuteur unique, fiable et trilingue (FR / EN / AR) pour livrer votre projet de A à Z.",
+      bio2: "",
+      highlightsTitle: "Stack Technique Essentielle",
+      timelineExpTitle: "Expériences Clés",
+      timelineEduTitle: "Diplômes & Formations",
       exp: [
-        {
-          period: "2026 — Présent",
-          title: "Fondateur & Consultant Tech — YE Creation (Blois)",
-          desc: "Création de sites web sur-mesure, intégration d'IA métier, automatisation OCR, pipelines ETL conformes RGPD et dashboards."
-        },
-        {
-          period: "2023",
-          title: "Web Designer & Développeur UI/UX — Loyol (Blois)",
-          desc: "Conception du comparateur interactif de portefeuilles numériques en temps réel (API REST, JSON, JavaScript) visible en vidéo ci-dessus."
-        },
-        {
-          period: "2019 — 2020",
-          title: "Développeur Web — Maison de Bégon (Blois, 9 mois)",
-          desc: "Création complète du site web du musée numérique « Les Micro-Folies » (HTML5, CSS3, JS) et maintenance du parc informatique."
-        },
-        {
-          period: "2012 — 2013",
-          title: "Data Analyst & Technicien IT — Le Croissant Rouge",
-          desc: "Collecte, structuration de bases de données, reporting statistique et datavisualisation décisionnelle."
-        },
-        {
-          period: "2005 — 2013 (8 ans)",
-          title: "Data Analyst & Responsable Système/Réseau — Hôpital Universitaire Al Kindi",
-          desc: "Automatisation du traitement des données médicales et administratives sous Oracle Database, archivage numérique et administration réseau."
-        }
+        { period: "2026 — Présent", title: "Fondateur — YE Creation (Blois)", desc: "Applications Web, AutoML, OCR & Data pour PME." },
+        { period: "2023", title: "Web Designer UI/UX — Loyol (Blois)", desc: "Comparateur FinTech temps réel (API/JSON/JS)." },
+        { period: "2019 — 2020", title: "Développeur Web — Maison de Bégon (Blois)", desc: "Site officiel du musée numérique Les Micro-Folies." },
+        { period: "2005 — 2013", title: "Data Analyst & Resp. SI — Al Kindi & Croissant Rouge", desc: "Automatisation Oracle Database, statistiques & réseau." }
       ],
       edu: [
-        {
-          period: "2024 — 2025",
-          title: "Bac+4 Développeur en Intelligence Artificielle",
-          desc: "École IA Microsoft By Simplon & Greta Val de Loire (Tours) — Deep Learning, NLP, Computer Vision, MLOps & Cloud Azure."
-        },
-        {
-          period: "2023",
-          title: "Bac+2 Développeur Web et Web Mobile",
-          desc: "CCI Campus Centre — Blois (Front-end moderne, PHP/MySQL, UI/UX & architecture MVC)."
-        },
-        {
-          period: "2013",
-          title: "Master Systèmes Informatiques et d'Information",
-          desc: "Spécialité Commerce, Économie et Comptabilité — Université d'Alep."
-        },
-        {
-          period: "2003 — 2005",
-          title: "Master Ingénierie des Systèmes Informatiques",
-          desc: "Architecture logicielle, bases de données relationnelles et réseaux."
-        }
+        { period: "2024 — 2025", title: "Bac+4 Développeur IA — École IA Microsoft (Tours)", desc: "Machine Learning, Deep Learning, NLP, Vision & Azure." },
+        { period: "2023", title: "Bac+2 Développeur Web — CCI Campus (Blois)", desc: "Développement Web, UI/UX, PHP/MySQL & JS." },
+        { period: "2013", title: "Master Systèmes d'Information (Commerce & Gestion)", desc: "Université d'Alep." },
+        { period: "2003 — 2005", title: "Master Ingénierie des Systèmes Informatiques", desc: "Architecture logicielle, BDD & réseaux." }
       ]
     },
     contact: {
-      eyebrow: "DÉMARRONS VOTRE PROJET",
-      title: "Parlons de votre futur site web, outil Data ou solution IA",
-      subtitle: "Réponse rapide sous 24h. Premier échange et diagnostic technique offerts à Blois, en région Centre-Val de Loire ou à distance.",
-      locLabel: "Siège",
-      locValue: "Blois (41000), France — Présentiel & Télétravail",
+      eyebrow: "PASSER À L'ACTION",
+      title: "Parlons de votre projet",
+      subtitle: "Réponse sous 24h • Premier échange offert à Blois ou à distance.",
+      locLabel: "Localisation",
+      locValue: "Blois (41000), France — Sur place & à distance",
       emailLabel: "Email direct",
       phoneLabel: "Téléphone / WhatsApp",
       socialLabel: "Profils vérifiés",
-      formTitle: "Demande de devis ou de conseil gratuit",
+      formTitle: "Demander un devis gratuit",
       nameLbl: "Votre nom / entreprise",
-      namePh: "Ex : Marie Laurent — Société LoireTech",
-      emailLbl: "Votre email professionnel",
+      namePh: "Ex : Marie Laurent — LoireTech",
+      emailLbl: "Votre email",
       emailPh: "contact@entreprise.fr",
-      serviceLbl: "Type de besoin",
+      serviceLbl: "Besoin principal",
       serviceOpts: [
-        "Création de site web / Refonte UI-UX",
-        "Application IA / OCR / Automatisation",
-        "Pipeline Data / ETL / Dashboard BI",
-        "Application Métier Django / FastAPI / IoT",
-        "Autre projet sur-mesure"
+        "Développement Web / Refonte UI-UX",
+        "Solution AutoML / IA / OCR",
+        "Pipeline Data / ETL RGPD / Dashboard",
+        "Application IoT / Cloud Azure",
+        "Autre demande"
       ],
-      budgetLbl: "Délai souhaité",
+      budgetLbl: "Échéance souhaitée",
       budgetOpts: [
-        "Démarrage rapide (sous 2 semaines)",
+        "Rapide (sous 2 semaines)",
         "Ce mois-ci",
-        "À planifier (1 à 3 mois)",
-        "Simple prise de renseignement"
+        "Sous 1 à 3 mois",
+        "Simple renseignement"
       ],
-      msgLbl: "Décrivez brièvement votre projet",
-      msgPh: "Vos objectifs, fonctionnalités souhaitées ou problématique actuelle...",
-      submitBtn: "Envoyer ma demande à YE Creation",
-      copyBtn: "Copier le brief",
-      successMsg: "Votre brief est prêt ! Votre messagerie s'ouvre vers ayhdoct@gmail.com (le résumé a aussi été copié dans votre presse-papiers)."
+      msgLbl: "Votre besoin en quelques lignes",
+      msgPh: "Objectifs, délais ou question principale...",
+      submitBtn: "Envoyer ma demande",
+      copyBtn: "Copier le résumé",
+      successMsg: "Votre brief est prêt ! Votre messagerie s'ouvre vers ayhdoct@gmail.com (copié dans le presse-papiers)."
     },
     modal: {
-      archTitle: "Architecture & Points Techniques Réels",
-      codeTitle: "Extrait du Dépôt Source",
-      stackTitle: "Technologies utilisées",
+      archTitle: "Points Techniques & Architecture",
+      codeTitle: "Extrait du Code Source",
+      stackTitle: "Technologies",
       close: "Fermer"
     },
     footer: {
-      tagline: "Ingénierie Web, Data Analysis & Intelligence Artificielle à Blois (41000), France.",
-      rights: "Tous droits réservés — YE Creation • Ahmed Yahya HAJ DARWISH."
+      tagline: "Applications Web, AutoML & Data Engineering — Blois (41000), France.",
+      rights: "© YE Creation — Ahmed Yahya HAJ DARWISH."
     },
     chatbot: {
       launcherLabel: "Assistant IA",
       title: "Assistant YE Creation",
       status: "En ligne • FR / AR / EN",
-      welcome: "Bonjour ! Je suis l'assistant intelligent de **YE Creation**. Posez-moi vos questions (en français, arabe ou anglais) sur nos services Web/IA/Data, le projet **Loyol**, nos dépôts GitHub, le parcours d'**Ahmed Yahya HAJ DARWISH** ou un devis !",
-      placeholder: "Posez votre question ici...",
+      welcome: "Bonjour ! Je suis l'assistant de **YE Creation**. Posez-moi vos questions sur nos services **Web & AutoML**, le projet **Loyol**, nos réalisations ou un devis gratuit !",
+      placeholder: "Posez votre question...",
       send: "Envoyer",
       suggestions: [
-        "Quels services propose YE Creation ?",
-        "Parlez-moi du projet Loyol",
-        "Quels projets IA & Data sur GitHub ?",
-        "Comment demander un devis ?"
+        "Quelle est votre offre principale ?",
+        "Parlez-moi d'AutoML & Loyol",
+        "Quels sont vos tarifs ?",
+        "Comment vous contacter ?"
       ]
     }
   },
 
   ar: {
     dir: "rtl",
-    metaTitle: "YE Creation — شركة تصميم مواقع ويب، هندسة البيانات والذكاء الاصطناعي | بلوا - فرنسا",
+    metaTitle: "YE Creation — تطوير تطبيقات الويب وAutoML للشركات الناشئة والصغيرة | بلوا",
     nav: {
-      services: "خدماتنا",
-      loyol: "فيديو مشروع Loyol",
-      lab: "مختبر الذكاء التفاعلي",
-      projects: "أعمالنا الحقيقية",
-      founder: "المؤسس والخبرة",
+      services: "الخدمات",
+      lab: "تجربة الذكاء",
+      projects: "المشاريع",
+      founder: "المؤسس",
       contact: "تواصل معنا",
       cta: "اطلب عرض سعر"
     },
     hero: {
-      badge: "بلوا (41000)، فرنسا • خدماتنا متاحة في فرنسا ودولياً",
-      titlePrefix: "نحوّل أفكارك وبياناتك إلى",
-      titleHighlight: "مواقع ويب وحلول ذكاء اصطناعي حقيقية",
-      subtitle: "ترافق شركة YE Creation الشركات والمؤسسات في تصميم مواقع ويب احترافية، بناء خطوط أنابيب البيانات (ETL) المتوافقة مع معايير RGPD الأوروبية، وتطوير تطبيقات الذكاء الاصطناعي الموثقة بمشاريع فعلية.",
+      badge: "بلوا (فرنسا) وعن بُعد • موجّه للشركات الصغيرة والمتوسطة والناشئة",
+      titlePrefix: "نطوّر تطبيقات ويب وحلول",
+      titleHighlight: "AutoML عملية لنمو شركتك",
+      subtitle: "نركّز في YE Creation على بناء مواقع وتطبيقات ويب حديثة وأتمتة الأعمال بالذكاء الاصطناعي للشركات الصغيرة والمتوسطة، مع خدمات مساندة في هندسة البيانات وإنترنت الأشياء.",
       ctaPrimary: "ابدأ مشروعك الآن",
-      ctaSecondary: "شاهد فيديو مشروع Loyol",
-      stat1Val: "+10",
-      stat1Lbl: "سنوات خبرة في البيانات والبرمجة",
-      stat2Val: "+10",
-      stat2Lbl: "مشاريع ذكاء اصطناعي وويب منجزة",
-      stat3Val: "ماجستير + IA",
-      stat3Lbl: "ماجستير مزدوج + مدرسة Microsoft للذكاء الاصطناعي",
-      stat4Val: "AR • FR • EN",
-      stat4Lbl: "تواصل احترافي بثلاث لغات",
-      cardHeader: "معاينة حقيقية • مشروع Loyol ومستودعات GitHub",
-      cardStatus: "مشاريع حقيقية 100%",
-      artCaption: "تسجيل حقيقي: مقارن المحافظ المالية Loyol (بلوا)"
+      ctaSecondary: "شاهد فيديو Loyol",
+      stat1Val: "+10 سنوات",
+      stat1Lbl: "خبرة في الأنظمة والبيانات",
+      stat2Val: "6 مشاريع",
+      stat2Lbl: "منجزة وموثقة بالكود",
+      stat3Val: "ماجستير مزدوج",
+      stat3Lbl: "نظم معلومات وتطوير ذكاء اصطناعي",
+      stat4Val: "3 لغات",
+      stat4Lbl: "العربية، الفرنسية والإنجليزية",
+      cardHeader: "معاينة حقيقية • Loyol وAutoML",
+      cardStatus: "مباشر",
+      artCaption: "واجهة حقيقية: منصة Loyol المالية (بلوا)"
     },
     loyol: {
-      eyebrow: "عرض سينمائي حي — مشروع حقيقي منفذ في شركة LOYOL (بلوا، فرنسا)",
-      title: "مقارن المحافظ الاستثمارية التفاعلي: تجربة UI/UX حركية وبيانات لحظية",
-      subtitle: "شاهد في هذا الفيديو الحقيقي المنصة التي تم تصميمها وتطويرها خلال فترة التدريب في شركة Loyol بمدينة بلوا: تطبيق ويب مبني بـ JavaScript وAPI/JSON يقارن المحافظ المالية لحظياً عبر 8 مؤشرات بصرية متحركة.",
-      chaptersTitle: "اضغط على أي مشهد للانتقال مباشرة إلى الميزة داخل الفيديو:",
+      eyebrow: "نموذج حي بالفيديو — مشروع LOYOL (بلوا)",
+      title: "مقارن المحافظ الاستثمارية بالوقت الفعلي",
+      subtitle: "تسجيل حقيقي للواجهة التي طوّرناها في شركة Loyol ببلوا: 8 مؤشرات مالية متحركة مرتبطة بواجهات API/JSON.",
+      chaptersTitle: "انتقل مباشرة إلى أي ميزة في الفيديو:",
       playPause: "تشغيل / إيقاف",
-      slowMo: "عرض بطيء للتصميم (0.75×)",
-      normalSpeed: "سرعة طبيعية 1×",
+      slowMo: "عرض بطيء 0.75×",
+      normalSpeed: "سرعة 1×",
       fullscreen: "ملء الشاشة",
-      liveTag: "تسجيل فيديو حقيقي • تدريب شركة LOYOL (BLOIS)",
+      liveTag: "تسجيل حقيقي • LOYOL BLOIS",
       chapters: [
-        { time: 0.0, tag: "00:00", title: "الأداء والسيناريوهات", desc: "مقارنة فورية لعوائد المحافظ (Linxea Avenir 11.5%، Bourse Direct 10.5%) مع زر تبديل أفضل / أسوأ سيناريو." },
-        { time: 1.8, tag: "00:02", title: "أقصى تراجع ومخاطر (Perte Max)", desc: "حركة انتقالية سلسة للبطاقات مع مؤشرات دائرية لحساب أقصى خسارة محتملة (-10.1%، -12.8%)." },
-        { time: 3.1, tag: "00:03", title: "معيار الاستدامة ESG", desc: "تصنيف بصري فوري لمستوى الاستثمار المسؤول والبيئي (BBB Impliqué، CCC)." },
-        { time: 5.0, tag: "00:05", title: "عدادات الرسوم الحية", desc: "مؤشرات قياس متحركة تقارن إجمالي رسوم الإدارة بدقة (0.75% مقابل 0.82%)." },
-        { time: 6.5, tag: "00:06", title: "التقييمات والنجوم", desc: "عرض تقييمات العملاء بالنجوم الديناميكية لتسهيل اتخاذ القرار (4.60 ★)." },
-        { time: 8.0, tag: "00:08", title: "توزيع الأصول وصناديق ETF", desc: "تفصيل مكونات كل محفظة استثمارية (Amundi Low Carbon، Lyxor MSCI World، iShares)." }
+        { time: 0.0, tag: "00:00", title: "الأداء والعوائد", desc: "مقارنة العوائد والسيناريوهات." },
+        { time: 1.8, tag: "00:02", title: "أقصى تراجع", desc: "مؤشرات المخاطر الدائرية." },
+        { time: 3.1, tag: "00:03", title: "الاستدامة ESG", desc: "تصنيف الاستثمار المسؤول." },
+        { time: 5.0, tag: "00:05", title: "عدادات الرسوم", desc: "مقارنة رسوم الإدارة الحية." },
+        { time: 6.5, tag: "00:06", title: "التقييمات", desc: "النجوم وتقييم العملاء 4.60★." },
+        { time: 8.0, tag: "00:08", title: "توزيع ETF", desc: "تفاصيل الصناديق والمحافظ." }
       ]
     },
     services: {
-      eyebrow: "مجالات تخصصنا",
-      title: "أربع ركائز تقنية موثقة بصور ومخططات حقيقية من مشاريعنا",
-      subtitle: "جميع الصور والمخططات أدناه مستخرجة مباشرة من دفاتر Jupyter البرمجية ومستودعات GitHub ومشاريعنا الفعلية دون أي صور خيالية.",
+      eyebrow: "خدماتنا بوضوح",
+      title: "تخصصنا الأساسي للشركات — ومجالاتنا التقنية المساندة",
+      subtitle: "نركّز على خدمتين رئيسيتين لتحويل أفكارك إلى منتجات رقمية، تدعمهما خبرتان تقنيتان عند الحاجة.",
       items: [
         {
+          icon: "web",
+          tier: "core",
+          tierLabel: "الخدمة الأساسية",
+          image: "assets/real-webfloox-ui.jpg",
+          lightBg: false,
+          tag: "للشركات الصغيرة والمتوسطة والناشئة",
+          title: "تطوير مواقع وتطبيقات الويب",
+          desc: "بناء مواقع شركات سريعة ومتجاوبة ومنصات تفاعلية مرتبطة بـ API عبر Django وFastAPI وPHP.",
+          bullets: ["تجربة مستخدم UI/UX حديثة وجاذبة للعملاء", "واجهات برمجية ولوحات إدارة وقواعد بيانات SQL"]
+        },
+        {
           icon: "ai",
+          tier: "core",
+          tierLabel: "الخدمة الأساسية",
           image: "assets/real-automl-ui.jpg",
           lightBg: false,
-          sourceLabel: "تطبيق حقيقي: CSV Analyzer AutoML",
-          tag: "التعلم الآلي وسحابة Azure AI",
-          title: "تطبيقات الذكاء الاصطناعي للأعمال",
-          desc: "أتمتة العمليات عبر الذكاء الاصطناعي: منصات AutoML، قراءة الفواتير تلقائياً (OCR Azure Vision)، الرؤية الحاسوبية (CNN)، المساعدات الصوتية وأنظمة التوصية الذكية.",
-          bullets: ["رقمنة الفواتير واستخراج البيانات بالرؤية الحاسوبية", "نماذج تنبؤية بـ Scikit-learn وإدارة MLflow", "معالجة اللغات الطبيعية NLP والتعرف الصوتي"]
+          tag: "التعلم الآلي وأتمتة الأعمال",
+          title: "AutoML",
+          desc: "تطوير أدوات ذكاء اصطناعي عملية: تنظيف ملفات CSV، نماذج MLflow، قراءة الفواتير OCR ومعالجة النصوص.",
+          bullets: ["منصات AutoML جاهزة للعمل عبر Scikit-learn وMLflow", "أتمتة قراءة الوثائق والفواتير على سحابة Azure"]
         },
         {
           icon: "data",
+          tier: "support",
+          tierLabel: "خدمة مساندة",
           image: "assets/real-netfloox-schema.png",
           lightBg: false,
-          sourceLabel: "مخطط SQL حقيقي: IA_projet/Netfloox",
-          tag: "هندسة البيانات والامتثال لـ RGPD",
-          title: "تحليل البيانات وخطوط أنابيب ETL",
-          desc: "جمع وتنظيف وتوحيد بيانات شركتك من واجهات API، مواقع الويب، ملفات CSV/Excel وقواعد البيانات لتحويلها إلى لوحات تحكم تدعم اتخاذ القرار.",
-          bullets: ["استخراج آلي متعدد المصادر وتحميل مزدوج SQL/NoSQL", "إدارة قواعد PostgreSQL وMySQL وMongoDB وOracle", "لوحات مؤشرات تفاعلية عبر Plotly وDash وStreamlit"]
-        },
-        {
-          icon: "web",
-          image: "assets/real-webfloox-ui.jpg",
-          lightBg: false,
-          sourceLabel: "واجهة حقيقية: Webfloox",
-          tag: "مواقع شركات، منصات تفاعلية وواجهات API",
-          title: "تطوير مواقع الويب وتجربة المستخدم UI/UX",
-          desc: "تصميم وتطوير مواقع احترافية عصرية، منصات تفاعلية مرتبطة بـ API (مثل Loyol وWebfloox)، وتطبيقات ويب مخصصة وآمنة.",
-          bullets: ["مواقع عصرية بـ HTML5 وSCSS وJavaScript وPHP/MySQL", "أنظمة خلفية قوية بـ Django وFastAPI وFlask", "حركات UI/UX مدروسة ترفع تفاعل العملاء"]
+          tag: "دعم البيانات والامتثال",
+          title: "هندسة البيانات وخطوط ETL",
+          desc: "جمع وتوحيد البيانات من عدة مصادر نحو PostgreSQL وMongoDB وOracle مع التزام كامل بقانون RGPD.",
+          bullets: ["خطوط ETL مؤتمتة وفحص امتثال RGPD", "لوحات مؤشرات تفاعلية عبر Plotly وStreamlit"]
         },
         {
           icon: "iot",
+          tier: "support",
+          tierLabel: "خدمة مساندة",
           image: "assets/real-smartlast-arch.png",
           lightBg: true,
-          sourceLabel: "معمارية حقيقية: Yayahajdar/smartlast",
-          tag: "إنترنت الأشياء، Kafka والنشر السحابي",
-          title: "المباني الذكية IoT والحلول السحابية",
-          desc: "ربط الحساسات وأنظمة المنازل الذكية (Jeedom)، معالجة البث اللحظي عبر Apache Kafka، التنبؤ باستهلاك الطاقة والنشر عبر Docker وMicrosoft Azure.",
-          bullets: ["تكامل مع أنظمة التحكم والحساسات الذكية", "معالجة البيانات اللحظية عبر Apache Kafka", "نشر سحابي مؤمّن عبر Docker وNginx وAzure"]
+          tag: "دعم إنترنت الأشياء والسحابة",
+          title: "المباني الذكية IoT والسحابة",
+          desc: "ربط الحساسات وأنظمة Jeedom مع بث Apache Kafka والنشر السحابي الآمن عبر Docker وAzure.",
+          bullets: ["تحليل بيانات الحساسات والتنبؤ بالطاقة", "نشر واستضافة مستقرة عبر Docker وAzure"]
         }
       ]
     },
     lab: {
-      eyebrow: "المختبر التفاعلي — أجزاء حقيقية من مشاريعنا",
-      title: "جرّب بنفسك نماذج حية مستخرجة من مشاريعنا على GitHub",
-      subtitle: "تحاكي هذه الأدوات التفاعلية البنية البرمجية الفعلية للمشاريع المفتوحة التي طورها مؤسس الشركة على حسابه github.com/Yayahajdar.",
+      eyebrow: "تجربة تفاعلية سريعة",
+      title: "جرّب نماذج مصغّرة من كود مشاريعنا",
+      subtitle: "معاينة فورية لأربع وحدات برمجية مستخرجة مباشرة من حسابنا على GitHub.",
       tabs: {
-        automl: "1. منصة AutoML CSV",
-        etl: "2. محرك ETL وRGPD",
-        smarthome: "3. المباني الذكية IoT",
-        ocr: "4. قارئ الفواتير والمساعد الصوتي"
+        automl: "1. AutoML CSV",
+        etl: "2. ETL وRGPD",
+        smarthome: "3. المباني الذكية",
+        ocr: "4. OCR والصوت"
       },
       automl: {
-        title: "محاكي AutoML الآلي (مستخرج من مشروع Yayahajdar/automl)",
-        desc: "اختر ملف بيانات CSV لتشغيل نموذج التنظيف الآلي (data_cleaning_model.pkl) ومقارنة دقة الخوارزميات المتتبعة عبر MLflow:",
-        ds1: "بيانات طاقة المباني (16.5MB CSV)",
-        ds2: "بيانات المتعلمين (MOOC)",
-        ds3: "مقارنة المحافظ الرقمية (FinTech)",
-        runBtn: "تشغيل التنظيف الآلي وتدريب MLflow"
+        title: "محاكي AutoML (من Yayahajdar/automl)",
+        desc: "اختر ملف بيانات لتجربة التنظيف الآلي ومقارنة دقة النماذج في MLflow:",
+        ds1: "طاقة المباني",
+        ds2: "متعلمي MOOC",
+        ds3: "المحافظ المالية",
+        runBtn: "تشغيل المحاكي"
       },
       etl: {
-        title: "منسق البيانات FastAPI ETL خماسي المصادر (من مشروع Yayahajdar/nba)",
-        desc: "اختبر نقاط النهاية الحقيقية المحمية بمفتاح X-API-Key: استخراج من 5 مصادر، تخزين في PostgreSQL وMongoDB، وفحص امتثال RGPD:",
-        runBtn: "تنفيذ طلب FastAPI الآن"
+        title: "محرك FastAPI ETL (من Yayahajdar/nba)",
+        desc: "اختبر نقاط النهاية المحمية بمفتاح X-API-Key وفحص امتثال RGPD:",
+        runBtn: "تنفيذ الطلب"
       },
       smarthome: {
-        title: "التنبؤ الحراري للمباني الذكية (من مشروع Yayahajdar/smartlast)",
-        desc: "عدّل قراءات الحساسات (Jeedom / Apache Kafka) لحساب التنبؤ الفوري لدرجة الحرارة الداخلية المثلى بواسطة نموذج Random Forest:",
-        roomsLbl: "عدد غرف المبنى",
-        extTempLbl: "درجة الحرارة الخارجية (°C)",
-        occLbl: "نشاط الحساسات / الإشغال",
-        predTitle: "درجة الحرارة الداخلية المتوقعة (RandomForest)",
-        savingTitle: "التوفير المتوقع في الطاقة"
+        title: "التنبؤ الحراري للمباني (من smartlast)",
+        desc: "عدّل القراءات لحساب التنبؤ الحراري وتوفير الطاقة عبر Random Forest:",
+        roomsLbl: "عدد الغرف",
+        extTempLbl: "الحرارة الخارجية (°C)",
+        occLbl: "عدد الحساسات النشطة",
+        predTitle: "الحرارة المتوقعة",
+        savingTitle: "التوفير المتوقع"
       },
       ocr: {
-        title: "استخراج الفواتير Azure OCR والمساعد الصوتي الذكي (IA_projet)",
-        desc: "اختر فاتورة سحابية أو جملة صوتية لمعاينة استخراج الكيانات بنموذج XLM-RoBERTa وقراءة الفواتير عبر Azure Vision:",
-        sample1: "فاتورة سحابية: FAC_2024_0002",
-        sample2: "أمر صوتي: «ما حالة الطقس في بلوا نهاية الأسبوع؟»",
-        sample3: "أمر صوتي: «توقعات الطقس في مدينة تور غداً صباحاً»"
+        title: "قراءة الفواتير OCR والمساعد الصوتي",
+        desc: "اختر نموذجاً لمعاينة النتيجة المهيكلة بصيغة JSON:",
+        sample1: "فاتورة FAC_2024_0002",
+        sample2: "صوت: طقس بلوا",
+        sample3: "صوت: طقس تور"
       }
     },
     projects: {
-      eyebrow: "سابقة أعمال حقيقية 100% من الكود المصدري",
-      title: "مشاريعنا الفعلية ومخرجاتها البيانية والمعمارية الحقيقية",
-      subtitle: "كل بطاقة تعرض مخرجاً حقيقياً من المشروع نفسه: تسجيل فيديو Loyol، مخططات قواعد البيانات العلائقية وبنية Kafka، والرسوم الإحصائية الفعلية المستخرجة من دفاتر Python.",
+      eyebrow: "أعمال موثقة وحقيقية",
+      title: "مشاريع مختارة وتطبيقات منشورة",
+      subtitle: "ملخص سريع لكل مشروع؛ اضغط على «التفاصيل والكود» للاطلاع على البنية المعمارية الكاملة.",
       filters: {
-        all: "جميع المشاريع (6)",
-        ai: "الذكاء الاصطناعي (2)",
-        data: "البيانات وETL وAzure OCR (2)",
-        web: "الويب وWebfloox وIoT (2)"
+        all: "الكل (6)",
+        ai: "الذكاء وAutoML (2)",
+        data: "البيانات وOCR (2)",
+        web: "الويب وIoT (2)"
       },
-      btnDetails: "البنية التقنية والكود",
+      btnDetails: "التفاصيل والكود",
       btnLive: "فتح التطبيق المباشر",
-      btnGithub: "فتح في GitHub"
+      btnGithub: "GitHub"
+    },
+    projectsCta: {
+      title: "هل لديك فكرة موقع أو مشروع AutoML أو بيانات؟",
+      subtitle: "تواصل معنا مباشرة للحصول على تشخيص تقني أولي مجاني ورد واضح خلال 24 ساعة.",
+      primaryBtn: "تواصل معنا لبدء مشروعك",
+      secondaryBtn: "اتصال مباشر: 07 66 80 86 71"
     },
     founder: {
-      eyebrow: "القيادة والخبرة التقنية",
-      title: "بقيادة المؤسس أحمد يحيى حاج درويش",
-      role: "مؤسس YE Creation — مهندس نظم معلومات، محلل بيانات ومطور ذكاء اصطناعي وويب",
-      bio1: "انطلقت شركة YE Creation من مدينة بلوا (Blois 41000) في فرنسا، مستندةً إلى أكثر من 10 سنوات من الخبرة العملية في إدارة قواعد البيانات الكبرى (Oracle وPostgreSQL وMongoDB)، وتصميم واجهات الويب التفاعلية، والتخرج المتخصص من مدرسة الذكاء الاصطناعي لمايكروسوفت (École IA Microsoft By Simplon).",
-      bio2: "ميزتنا التنافسية: شريك تقني واحد يجمع بين الحس الفني والدقة الهندسية والتواصل المتقن بثلاث لغات (العربية كلغة أم، الفرنسية، والإنجليزية بمستوى متقدم C1)، ليقود مشروعك من الفكرة وحتى الإطلاق السحابي.",
-      highlightsTitle: "الكفاءات التقنية المعتمدة",
-      timelineExpTitle: "محطات الخبرة المهنية",
-      timelineEduTitle: "الشهادات الأكاديمية والتكوين المتقدم",
+      eyebrow: "عن المؤسس",
+      title: "أحمد يحيى حاج درويش",
+      role: "مؤسس YE Creation — مطور ويب وذكاء اصطناعي ومحلل بيانات (بلوا، فرنسا)",
+      bio1: "أجمع بين خبرة عملية تفوق 10 سنوات في إدارة قواعد البيانات وتطوير الويب وبين التخصص في الذكاء الاصطناعي من مدرسة Microsoft By Simplon. أرافق مشروعك بشكل مباشر وبثلاث لغات (العربية، الفرنسية والإنجليزية) من التصميم حتى الإطلاق.",
+      bio2: "",
+      highlightsTitle: "المهارات التقنية الأساسية",
+      timelineExpTitle: "أبرز الخبرات المهنية",
+      timelineEduTitle: "المؤهلات الأكاديمية",
       exp: [
-        {
-          period: "2026 — الآن",
-          title: "مؤسس ومدير تقني — شركة YE Creation (بلوا، فرنسا)",
-          desc: "تصميم وتطوير مواقع الشركات، حلول الذكاء الاصطناعي، أتمتة الوثائق OCR، وأنابيب البيانات المتوافقة مع RGPD."
-        },
-        {
-          period: "2023",
-          title: "مصمم ومطور ويب UI/UX — شركة Loyol (بلوا، فرنسا)",
-          desc: "تطوير منصة مقارنة المحافظ الرقمية التفاعلية بالوقت الفعلي (المعروضة في الفيديو أعلاه) باستخدام API وJSON وJavaScript."
-        },
-        {
-          period: "2019 — 2020",
-          title: "مطور ويب — Maison de Bégon (بلوا، 9 أشهر)",
-          desc: "إنشاء الموقع الإلكتروني للمتحف الرقمي «Les Micro-Folies» وصيانة البنية المعلوماتية للمؤسسة."
-        },
-        {
-          period: "2012 — 2013",
-          title: "محلل بيانات وتقني معلوماتية — الهلال الأحمر",
-          desc: "جمع وهيكلة البيانات، بناء التقارير الإحصائية والتمثيل البصري للبيانات."
-        },
-        {
-          period: "2005 — 2013 (8 سنوات)",
-          title: "محلل بيانات ومسؤول نظم وشبكات — مشفى الكندي الجامعي",
-          desc: "أتمتة معالجة وتخزين البيانات على قواعد بيانات Oracle، الأرشفة الرقمية للوثائق وإدارة الأنظمة والشبكات."
-        }
+        { period: "2026 — الآن", title: "مؤسس — شركة YE Creation (بلوا)", desc: "تطوير تطبيقات الويب وحلول AutoML والبيانات للشركات." },
+        { period: "2023", title: "مصمم ومطور UI/UX — شركة Loyol (بلوا)", desc: "تطوير منصة مقارنة المحافظ الاستثمارية بالوقت الفعلي." },
+        { period: "2019 — 2020", title: "مطور ويب — Maison de Bégon (بلوا)", desc: "إنشاء الموقع الرسمي للمتحف الرقمي Les Micro-Folies." },
+        { period: "2005 — 2013", title: "محلل بيانات ومسؤول نظم — مشفى الكندي والهلال الأحمر", desc: "أتمتة قواعد بيانات Oracle، الإحصاء وإدارة الشبكات." }
       ],
       edu: [
-        {
-          period: "2024 — 2025",
-          title: "شهادة مطور ذكاء اصطناعي (Bac+4)",
-          desc: "مدرسة مايكروسوفت للذكاء الاصطناعي (École IA Microsoft By Simplon) مع Greta Val de Loire بمدينة تور — تعلم عميق، رؤية حاسوبية، NLP وسحابة Azure."
-        },
-        {
-          period: "2023",
-          title: "شهادة مطور ويب وتطبيقات موبايل (Bac+2)",
-          desc: "غرفة التجارة والصناعة CCI Campus — مدينة بلوا، فرنسا."
-        },
-        {
-          period: "2013",
-          title: "ماجستير في النظم المعلوماتية في التجارة والاقتصاد والمحاسبة",
-          desc: "جامعة حلب — تكامل نظم المعلومات مع الإدارة المالية والاقتصادية."
-        },
-        {
-          period: "2003 — 2005",
-          title: "ماجستير في هندسة النظم المعلوماتية",
-          desc: "هندسة البرمجيات، قواعد البيانات العلائقية والشبكات."
-        }
+        { period: "2024 — 2025", title: "دبلوم مطور ذكاء اصطناعي (Bac+4) — مدرسة Microsoft (تور)", desc: "التعلم الآلي، التعلم العميق، الرؤية الحاسوبية وسحابة Azure." },
+        { period: "2023", title: "دبلوم مطور ويب وتطبيقات (Bac+2) — CCI Campus (بلوا)", desc: "تطوير الواجهات الأمامية والخلفية وتجربة المستخدم." },
+        { period: "2013", title: "ماجستير نظم المعلومات في التجارة والاقتصاد", desc: "جامعة حلب." },
+        { period: "2003 — 2005", title: "ماجستير هندسة النظم المعلوماتية", desc: "هندسة البرمجيات، قواعد البيانات والشبكات." }
       ]
     },
     contact: {
-      eyebrow: "لنبدأ العمل معاً",
-      title: "تحدث معنا حول موقعك القادم أو مشروعك في البيانات والذكاء الاصطناعي",
-      subtitle: "نرد خلال 24 ساعة. استشارة تقنية أولية مجانية في مدينة بلوا، عموم فرنسا أو عن بُعد.",
+      eyebrow: "الخطوة التالية",
+      title: "تواصل معنا لبدء مشروعك",
+      subtitle: "نرد خلال 24 ساعة • استشارة أولية مجانية في بلوا أو عن بُعد.",
       locLabel: "المقر",
-      locValue: "بلوا (Blois 41000)، فرنسا — حضوري أو عن بُعد",
-      emailLabel: "البريد الإلكتروني المباشر",
+      locValue: "بلوا (41000)، فرنسا — حضوري وعن بُعد",
+      emailLabel: "البريد الإلكتروني",
       phoneLabel: "الهاتف / واتساب",
       socialLabel: "الحسابات الرسمية",
-      formTitle: "طلب عرض سعر أو استشارة مجانية",
-      nameLbl: "الاسم الكامل / اسم الشركة",
-      namePh: "مثال: شركة النور للتجارة",
-      emailLbl: "البريد الإلكتروني المهني",
+      formTitle: "اطلب عرض سعر مجاني",
+      nameLbl: "الاسم / اسم الشركة",
+      namePh: "مثال: شركة النور",
+      emailLbl: "البريد الإلكتروني",
       emailPh: "name@company.com",
-      serviceLbl: "نوع الخدمة المطلوبة",
+      serviceLbl: "الخدمة المطلوبة",
       serviceOpts: [
-        "تصميم وتطوير موقع إلكتروني احترافي",
-        "حلول ذكاء اصطناعي / قراءة فواتير OCR",
-        "تحليل بيانات / خطوط ETL / لوحة مؤشرات",
-        "تطبيق ويب مخصص (Django / FastAPI / IoT)",
-        "استشارة أو مشروع تقني آخر"
+        "تطوير موقع أو تطبيق ويب",
+        "حلول AutoML / ذكاء اصطناعي / OCR",
+        "هندسة بيانات / ETL / لوحة مؤشرات",
+        "إنترنت الأشياء IoT / سحابة Azure",
+        "استفسار آخر"
       ],
-      budgetLbl: "الموعد المفضل للانطلاق",
+      budgetLbl: "الموعد المفضل",
       budgetOpts: [
-        "انطلاق سريع (خلال أسبوعين)",
+        "سريع (خلال أسبوعين)",
         "خلال هذا الشهر",
-        "تخطيط مستقبلي (1 إلى 3 أشهر)",
+        "خلال 1 إلى 3 أشهر",
         "استفسار أولي"
       ],
-      msgLbl: "تفاصيل مختصرة عن مشروعك",
-      msgPh: "اشرح فكرتك، الأهداف المطلوبة أو التحديات التقنية التي تواجهها...",
-      submitBtn: "إرسال الطلب إلى YE Creation",
-      copyBtn: "نسخ ملخص الطلب",
-      successMsg: "تم تجهيز طلبك بنجاح! سيتم فتح تطبيق البريد لإرساله إلى ayhdoct@gmail.com (كما تم نسخ الملخص إلى الحافظة)."
+      msgLbl: "نبذة مختصرة عن مشروعك",
+      msgPh: "الهدف الرئيسي أو الميزات المطلوبة...",
+      submitBtn: "إرسال الطلب الآن",
+      copyBtn: "نسخ الملخص",
+      successMsg: "تم تجهيز طلبك! سيُفتح البريد لإرساله إلى ayhdoct@gmail.com (وتم نسخ الملخص للحافظة)."
     },
     modal: {
-      archTitle: "البنية المعمارية والتفاصيل التقنية الحقيقية",
-      codeTitle: "مقتطف حقيقي من الكود المصدري",
-      stackTitle: "التقنيات المستخدمة",
+      archTitle: "البنية التقنية وأبرز المزايا",
+      codeTitle: "مقتطف من الكود المصدري",
+      stackTitle: "التقنيات",
       close: "إغلاق"
     },
     footer: {
-      tagline: "تطوير الويب، هندسة البيانات والذكاء الاصطناعي — بلوا (41000)، فرنسا.",
-      rights: "جميع الحقوق محفوظة — YE Creation • أحمد يحيى حاج درويش."
+      tagline: "تطوير الويب، AutoML وهندسة البيانات — بلوا (41000)، فرنسا.",
+      rights: "© YE Creation — أحمد يحيى حاج درويش."
     },
     chatbot: {
       launcherLabel: "المساعد الذكي",
-      title: "مساعد YE Creation الذكي",
-      status: "متصل الآن • يجيب بالعربية والفرنسية والإنجليزية",
-      welcome: "أهلاً بك في **YE Creation**! أنا المساعد الذكي للشركة. اسألني بأي لغة (العربية أو الفرنسية أو الإنجليزية) عن خدماتنا، أو مشروع **Loyol**، أو مشاريعنا الحقيقية على GitHub، أو خبرة المؤسس **أحمد يحيى حاج درويش**، أو كيفية طلب عرض سعر!",
+      title: "مساعد YE Creation",
+      status: "متصل • عربي / FR / EN",
+      welcome: "أهلاً بك في **YE Creation**! اسألني عن خدماتنا الأساسية في **الويب وAutoML**، أو مشروع **Loyol**، أو الأسعار وطلب عرض سعر مجاني.",
       placeholder: "اكتب سؤالك هنا...",
       send: "إرسال",
       suggestions: [
-        "ما هي خدمات شركة YE Creation؟",
-        "حدثني عن مشروع Loyol",
-        "ما هي مشاريعكم الحقيقية على GitHub؟",
-        "كيف أتواصل معكم أو أطلب عرض سعر؟"
+        "ما هي خدمتكم الأساسية؟",
+        "حدثني عن AutoML ومشروع Loyol",
+        "كيف أطلب عرض سعر؟",
+        "ما هي طرق التواصل؟"
       ]
     }
   },
 
   en: {
     dir: "ltr",
-    metaTitle: "YE Creation — AI, Data Engineering & Web Studio | Blois, France",
+    metaTitle: "YE Creation — Custom Web Apps & AutoML for SMBs | Blois, France",
     nav: {
       services: "Services",
-      loyol: "Loyol Video Case",
-      lab: "Live AI Lab",
-      projects: "Case Studies",
-      founder: "Founder & CV",
+      lab: "AI Demo",
+      projects: "Projects",
+      founder: "About",
       contact: "Contact",
       cta: "Get a Quote"
     },
     hero: {
-      badge: "Blois (41000), France • Serving France & International Clients",
-      titlePrefix: "Turn your ideas and data into",
-      titleHighlight: "authentic Web & AI solutions",
-      subtitle: "YE Creation partners with SMBs, startups, and institutions to craft high-converting websites, GDPR-compliant ETL data pipelines, and production-ready Artificial Intelligence applications.",
+      badge: "Blois, France & Remote • Built for SMBs & Startups",
+      titlePrefix: "Custom Web Apps &",
+      titleHighlight: "AutoML Solutions for SMBs",
+      subtitle: "YE Creation focuses on building modern business web apps and practical AI/AutoML automation — backed by supporting expertise in GDPR Data/ETL pipelines and IoT.",
       ctaPrimary: "Start Your Project",
-      ctaSecondary: "Watch Loyol Video Case",
-      stat1Val: "10+",
-      stat1Lbl: "Years in Data & IT Systems",
-      stat2Val: "10+",
-      stat2Lbl: "AI, ETL & Web Apps Built",
-      stat3Val: "2× Master",
-      stat3Lbl: "IS Masters + Microsoft AI School",
-      stat4Val: "FR • EN • AR",
-      stat4Lbl: "Fluent Trilingual Delivery",
-      cardHeader: "Authentic Preview • Loyol & GitHub Repos",
-      cardStatus: "100% Real Deliverables",
-      artCaption: "Real capture: Loyol FinTech Comparator (Blois)"
+      ctaSecondary: "Watch Loyol Demo",
+      stat1Val: "10+ yrs",
+      stat1Lbl: "Data & IT Engineering",
+      stat2Val: "6 projects",
+      stat2Lbl: "Verified Real Deliverables",
+      stat3Val: "2× Master's",
+      stat3Lbl: "IS Masters & Microsoft AI School",
+      stat4Val: "3 languages",
+      stat4Lbl: "French, English C1, Arabic",
+      cardHeader: "Real Preview • Loyol & Live AutoML",
+      cardStatus: "Live",
+      artCaption: "Authentic UI: Loyol FinTech Comparator (Blois)"
     },
     loyol: {
-      eyebrow: "CINEMATIC SPOTLIGHT — REAL FINTECH DELIVERY AT LOYOL (BLOIS)",
-      title: "Interactive FinTech Comparator: Motion UI/UX & Real-Time JSON Data",
-      subtitle: "Watch the actual interface built during our engagement at Loyol in Blois: a responsive JavaScript & REST API platform comparing digital investment portfolios across 8 animated financial dimensions.",
-      chaptersTitle: "Click any chapter to jump directly to that UI sequence in the video:",
+      eyebrow: "VIDEO CASE STUDY — LOYOL (BLOIS)",
+      title: "Real-Time FinTech Comparator (UI/UX & JSON API)",
+      subtitle: "Authentic recording of the interface built at Loyol in Blois: 8 animated financial dimensions powered by live JSON data.",
+      chaptersTitle: "Jump directly to a feature:",
       playPause: "Play / Pause",
-      slowMo: "UI Inspect (0.75×)",
+      slowMo: "Slow 0.75×",
       normalSpeed: "Speed 1×",
       fullscreen: "Fullscreen",
-      liveTag: "AUTHENTIC SCREEN RECORDING • LOYOL INTERNSHIP (BLOIS)",
+      liveTag: "REAL CAPTURE • LOYOL BLOIS",
       chapters: [
-        { time: 0.0, tag: "00:00", title: "Performance & Scenarios", desc: "Side-by-side yield comparison (Linxea Avenir 11.5%, Bourse Direct 10.5%) with Best / Worst scenario toggle." },
-        { time: 1.8, tag: "00:02", title: "Max Drawdown & Risk", desc: "Choreographed card transitions revealing circular risk gauges (-10.1%, -12.8%)." },
-        { time: 3.1, tag: "00:03", title: "ESG Sustainability", desc: "Instant visual grading of responsible investment impact (BBB Impliqué, CCC)." },
-        { time: 5.0, tag: "00:05", title: "Animated Fee Gauges", desc: "Dynamic vector dials comparing total management fees (0.75% vs 0.82%)." },
-        { time: 6.5, tag: "00:06", title: "Ratings & Trust", desc: "Aggregated customer scores and dynamic star ratings (4.60 ★)." },
-        { time: 8.0, tag: "00:08", title: "ETF Allocation", desc: "Granular fund breakdown (Amundi Low Carbon, Lyxor MSCI World, iShares)." }
+        { time: 0.0, tag: "00:00", title: "Performance", desc: "Live yields & scenarios." },
+        { time: 1.8, tag: "00:02", title: "Max Loss", desc: "Animated risk gauges." },
+        { time: 3.1, tag: "00:03", title: "ESG Rating", desc: "BBB / CCC impact badges." },
+        { time: 5.0, tag: "00:05", title: "Fee Dials", desc: "Dynamic 0.75% gauges." },
+        { time: 6.5, tag: "00:06", title: "Ratings", desc: "4.60 ★ user trust scores." },
+        { time: 8.0, tag: "00:08", title: "ETF Split", desc: "Underlying fund breakdown." }
       ]
     },
     services: {
-      eyebrow: "CORE CAPABILITIES",
-      title: "Four engineering pillars backed by real repository visuals",
-      subtitle: "Every chart, schema, and interface shown below comes directly from YE Creation's real GitHub codebases and client deliveries.",
+      eyebrow: "FOCUSED CAPABILITIES",
+      title: "Our core offering for SMBs — plus supporting engineering",
+      subtitle: "Two primary services to launch and automate your digital product, reinforced by two technical pillars when needed.",
       items: [
         {
+          icon: "web",
+          tier: "core",
+          tierLabel: "Core Service",
+          image: "assets/real-webfloox-ui.jpg",
+          lightBg: false,
+          tag: "SMBs • Startups • Web & SaaS",
+          title: "Web Apps & UI/UX Design",
+          desc: "Fast corporate websites, real-time API platforms, and custom business applications in Django, FastAPI, or PHP.",
+          bullets: ["Modern responsive UI/UX built for engagement", "Live APIs, admin portals & SQL databases"]
+        },
+        {
           icon: "ai",
+          tier: "core",
+          tierLabel: "Core Service",
           image: "assets/real-automl-ui.jpg",
           lightBg: false,
-          sourceLabel: "Live App: CSV Analyzer AutoML",
-          tag: "Machine Learning & Azure AI",
-          title: "Applied Artificial Intelligence",
-          desc: "Business-focused AI automation: AutoML platforms, Azure Vision invoice OCR, deep learning computer vision (Keras CNN), voice assistants, and recommendation engines.",
-          bullets: ["Automated Invoice OCR & QR extraction", "Predictive Scikit-learn models & MLflow tracking", "Multilingual NLP, sentiment & voice pipelines"]
+          tag: "Machine Learning & Automation",
+          title: "AutoML",
+          desc: "Practical AI automation: CSV cleaning platforms, MLflow predictive pipelines, Azure invoice OCR, and NLP.",
+          bullets: ["Turnkey AutoML tools (Scikit-learn / MLflow)", "Automated Azure document OCR & AI assistants"]
         },
         {
           icon: "data",
+          tier: "support",
+          tierLabel: "Supporting Expertise",
           image: "assets/real-netfloox-schema.png",
           lightBg: false,
-          sourceLabel: "Real SQL Schema: IA_projet/Netfloox",
-          tag: "ETL Pipelines & GDPR Governance",
-          title: "Data Engineering & BI Analytics",
-          desc: "Extract, clean, and unify scattered data from REST APIs, web scraping, CSV/Excel files, and relational databases into actionable executive dashboards.",
-          bullets: ["Automated multi-source ETL orchestration", "PostgreSQL, MySQL, MongoDB & Oracle expertise", "Interactive Plotly, Dash & Streamlit dashboards"]
-        },
-        {
-          icon: "web",
-          image: "assets/real-webfloox-ui.jpg",
-          lightBg: false,
-          sourceLabel: "Real UI: Webfloox",
-          tag: "Websites, Platforms & REST APIs",
-          title: "Full-Stack Web & UI/UX Design",
-          desc: "Fast, responsive corporate websites, real-time API-driven platforms (Loyol, Webfloox), and secure custom business web applications.",
-          bullets: ["Modern HTML5, SCSS, JavaScript & PHP/MySQL", "Scalable Django, FastAPI & Flask backends", "Motion UI/UX engineered for engagement"]
+          tag: "Data & GDPR Support",
+          title: "Data Engineering & GDPR ETL",
+          desc: "Multi-source extraction (APIs, scraping, SQL) into PostgreSQL, MongoDB, or Oracle with executive dashboards.",
+          bullets: ["Automated ETL orchestration & GDPR checks", "Interactive Plotly & Streamlit dashboards"]
         },
         {
           icon: "iot",
+          tier: "support",
+          tierLabel: "Supporting Expertise",
           image: "assets/real-smartlast-arch.png",
           lightBg: true,
-          sourceLabel: "Real Diagram: Yayahajdar/smartlast",
-          tag: "Smart Building, Kafka & Cloud",
-          title: "IoT Telemetry & Cloud Deployment",
-          desc: "Smart-home & building integration (Jeedom), real-time Apache Kafka sensor streaming, energy forecasting, and containerized Docker / Azure hosting.",
-          bullets: ["Smart building & IoT API connectors", "Real-time Apache Kafka event streaming", "Docker, Nginx & Microsoft Azure deployment"]
+          tag: "IoT & Cloud Support",
+          title: "IoT Telemetry & Cloud Ops",
+          desc: "Smart-building connectors (Jeedom), real-time Apache Kafka streaming, and Docker / Microsoft Azure hosting.",
+          bullets: ["Building telemetry & thermal forecasting", "Containerized Docker & Azure deployment"]
         }
       ]
     },
     lab: {
-      eyebrow: "INTERACTIVE SANDBOX — REAL REPOSITORY MODULES",
-      title: "Test-drive live engines from our GitHub portfolio",
-      subtitle: "These interactive simulators mirror the actual architectures built by our founder at github.com/Yayahajdar.",
+      eyebrow: "INTERACTIVE SANDBOX",
+      title: "Test-drive live engines from our repos",
+      subtitle: "Quick interactive previews of 4 modules extracted from our GitHub portfolio.",
       tabs: {
-        automl: "1. AutoML CSV Studio",
-        etl: "2. 5-Source ETL & GDPR",
-        smarthome: "3. SmartHome IoT ML",
-        ocr: "4. Invoice OCR & Voice NER"
+        automl: "1. AutoML CSV",
+        etl: "2. ETL & GDPR",
+        smarthome: "3. SmartHome ML",
+        ocr: "4. OCR & Voice"
       },
       automl: {
-        title: "AutoML Pipeline Simulator (from Yayahajdar/automl — Django + MLflow)",
-        desc: "Pick a business CSV dataset to run automated data cleaning (data_cleaning_model.pkl) and benchmark MLflow-tracked models:",
-        ds1: "Building Energy (16.5 MB CSV)",
-        ds2: "MOOC Learner Analytics",
-        ds3: "FinTech Wallet API Feed",
-        runBtn: "Run Auto-Clean & MLflow Benchmark"
+        title: "AutoML CSV Studio (Yayahajdar/automl)",
+        desc: "Pick a dataset to simulate automated cleaning and MLflow benchmarking:",
+        ds1: "Building Energy",
+        ds2: "MOOC Learners",
+        ds3: "FinTech Wallets",
+        runBtn: "Run Benchmark"
       },
       etl: {
-        title: "FastAPI 5-Source ETL Orchestrator (from Yayahajdar/nba)",
-        desc: "Trigger API-key protected FastAPI endpoints: 5-source extraction, dual PostgreSQL + MongoDB loading, and GDPR compliance verification:",
-        runBtn: "Execute FastAPI Endpoint"
+        title: "5-Source FastAPI ETL (Yayahajdar/nba)",
+        desc: "Trigger API-key protected FastAPI endpoints (PostgreSQL + MongoDB + GDPR):",
+        runBtn: "Run Endpoint"
       },
       smarthome: {
-        title: "SmartHome Thermal Predictor (from Yayahajdar/smartlast)",
-        desc: "Adjust live Jeedom / Apache Kafka building parameters to compute Random Forest indoor temperature & energy optimization:",
-        roomsLbl: "Building room count",
-        extTempLbl: "Outdoor temperature (°C)",
-        occLbl: "Sensor / Occupancy load",
-        predTitle: "Predicted Indoor Temperature (RandomForest)",
-        savingTitle: "Estimated Energy Optimization"
+        title: "IoT Thermal Predictor (Yayahajdar/smartlast)",
+        desc: "Adjust Jeedom / Kafka inputs to compute Random Forest indoor temperature:",
+        roomsLbl: "Room count",
+        extTempLbl: "Outdoor temp (°C)",
+        occLbl: "Active sensors",
+        predTitle: "Predicted Temp",
+        savingTitle: "Energy Saving"
       },
       ocr: {
-        title: "Azure Vision Invoice OCR & Voice NER (from Yayahajdar/IA_projet)",
-        desc: "Select a sample cloud invoice or spoken query to inspect Azure Vision Read extraction and XLM-RoBERTa Named Entity Recognition:",
-        sample1: "Cloud Invoice: FAC_2024_0002",
-        sample2: "Voice: “Quel temps fera-t-il à Blois ce week-end ?”",
-        sample3: "Voice: “Prévisions météo pour Tours demain matin”"
+        title: "Azure OCR & Voice NER (IA_projet)",
+        desc: "Select a sample to inspect structured JSON extraction:",
+        sample1: "Invoice FAC_2024_0002",
+        sample2: "Voice: Blois weekend",
+        sample3: "Voice: Tours tomorrow"
       }
     },
     projects: {
-      eyebrow: "100% AUTHENTIC REPOSITORY PORTFOLIO",
-      title: "Real-world deliveries, schemas & notebook analytics",
-      subtitle: "Every card displays an authentic deliverable extracted directly from our Loyol engagement in Blois or our Python/SQL GitHub repositories.",
+      eyebrow: "VERIFIED PORTFOLIO",
+      title: "Selected real projects & live apps",
+      subtitle: "Short summary on each card; click “Details & Code” for full architecture and source excerpts.",
       filters: {
-        all: "All Projects (6)",
-        ai: "Artificial Intelligence (2)",
-        data: "Data, ETL & Azure OCR (2)",
-        web: "Web, Webfloox & IoT (2)"
+        all: "All (6)",
+        ai: "AI & AutoML (2)",
+        data: "Data & OCR (2)",
+        web: "Web & IoT (2)"
       },
-      btnDetails: "Architecture & Code",
+      btnDetails: "Details & Code",
       btnLive: "Launch Live App",
-      btnGithub: "View on GitHub"
+      btnGithub: "GitHub"
+    },
+    projectsCta: {
+      title: "Have a Web, AutoML, or Data project in mind?",
+      subtitle: "Get a free initial technical consultation and a clear response within 24 hours.",
+      primaryBtn: "Request a Free Quote",
+      secondaryBtn: "Call: +33 7 66 80 86 71"
     },
     founder: {
-      eyebrow: "LEADERSHIP & CREDENTIALS",
-      title: "Founded by Ahmed Yahya HAJ DARWISH",
-      role: "Founder of YE Creation — Information Systems Engineer, Data Analyst & AI / Web Developer",
-      bio1: "Headquartered in Blois (41000), France, YE Creation brings together over 10 years of mission-critical database & IT experience (Oracle, SQL, ETL), modern full-stack web craftsmanship, and advanced AI specialization from Microsoft AI School by Simplon.",
-      bio2: "Your advantage: a single, accountable, trilingual engineering partner (French, C1 Advanced English, Native Arabic) guiding your product from interactive UI/UX motion to predictive AI models and Azure Cloud deployment.",
+      eyebrow: "ABOUT THE FOUNDER",
+      title: "Ahmed Yahya HAJ DARWISH",
+      role: "Founder of YE Creation — Web, AI Developer & Data Analyst (Blois, France)",
+      bio1: "Based in Blois, France, I combine 10+ years of production database & web engineering experience with Microsoft AI School specialization — giving you one accountable, trilingual partner (FR / EN / AR) from concept to deployment.",
+      bio2: "",
       highlightsTitle: "Core Technical Stack",
-      timelineExpTitle: "Professional Experience",
-      timelineEduTitle: "Academic Degrees & Certifications",
+      timelineExpTitle: "Key Experience",
+      timelineEduTitle: "Education & Degrees",
       exp: [
-        {
-          period: "2026 — Present",
-          title: "Founder & Principal Engineer — YE Creation (Blois, France)",
-          desc: "Delivering custom corporate websites, applied AI & OCR automation, GDPR-compliant ETL pipelines, and executive dashboards."
-        },
-        {
-          period: "2023",
-          title: "Web Designer & UI/UX Developer — Loyol (Blois)",
-          desc: "Built the real-time digital portfolio comparison platform featured in the video spotlight above using JSON REST APIs and modern JS."
-        },
-        {
-          period: "2019 — 2020",
-          title: "Web Developer — Maison de Bégon (Blois, 9 months)",
-          desc: "Created the official website for the 'Les Micro-Folies' digital museum (HTML5, CSS3, JS) and managed IT systems."
-        },
-        {
-          period: "2012 — 2013",
-          title: "Data Analyst & IT Specialist — Red Crescent",
-          desc: "Data collection, relational structuring, statistical analysis, and executive data visualization."
-        },
-        {
-          period: "2005 — 2013 (8 years)",
-          title: "Data Analyst & Systems/Network Lead — Al Kindi University Hospital",
-          desc: "Automated clinical and administrative data workflows on Oracle databases, digital document archiving, and network administration."
-        }
+        { period: "2026 — Present", title: "Founder — YE Creation (Blois)", desc: "Custom Web apps, AutoML & Data solutions for SMBs." },
+        { period: "2023", title: "UI/UX Web Designer — Loyol (Blois)", desc: "Real-time FinTech wallet comparator (API/JSON/JS)." },
+        { period: "2019 — 2020", title: "Web Developer — Maison de Bégon (Blois)", desc: "Official website for Les Micro-Folies digital museum." },
+        { period: "2005 — 2013", title: "Data Analyst & IT Lead — Al Kindi & Red Crescent", desc: "Oracle Database automation, reporting & networks." }
       ],
       edu: [
-        {
-          period: "2024 — 2025",
-          title: "AI Developer Degree (Bac+4 / EQF Level 6)",
-          desc: "École IA Microsoft By Simplon & Greta Val de Loire (Tours) — Deep Learning, Computer Vision, NLP, MLOps & Azure."
-        },
-        {
-          period: "2023",
-          title: "Web & Mobile Web Developer Degree (Bac+2)",
-          desc: "CCI Campus — Blois, France."
-        },
-        {
-          period: "2013",
-          title: "Master's in Information Systems for Commerce, Economics & Accounting",
-          desc: "University of Aleppo — Enterprise information systems & business analytics."
-        },
-        {
-          period: "2003 — 2005",
-          title: "Master's in Computer Systems Engineering",
-          desc: "Software engineering, relational databases, and network infrastructure."
-        }
+        { period: "2024 — 2025", title: "AI Developer Degree (Bac+4) — Microsoft AI School", desc: "ML, Deep Learning, NLP, Computer Vision & Azure." },
+        { period: "2023", title: "Web Developer Degree (Bac+2) — CCI Campus Blois", desc: "Modern Web, UI/UX, PHP/MySQL & JavaScript." },
+        { period: "2013", title: "Master's in Information Systems (Commerce)", desc: "University of Aleppo." },
+        { period: "2003 — 2005", title: "Master's in Computer Systems Engineering", desc: "Software architecture, databases & networks." }
       ]
     },
     contact: {
-      eyebrow: "LET'S BUILD TOGETHER",
-      title: "Tell us about your website, Data pipeline, or AI project",
-      subtitle: "Response within 24 hours. Free initial technical consultation in Blois, across France, or remotely.",
-      locLabel: "Headquarters",
+      eyebrow: "NEXT STEP",
+      title: "Let's discuss your project",
+      subtitle: "Reply within 24h • Free initial consultation in Blois or remotely.",
+      locLabel: "Location",
       locValue: "Blois (41000), France — On-site & Remote",
       emailLabel: "Direct Email",
       phoneLabel: "Phone / WhatsApp",
       socialLabel: "Verified Profiles",
-      formTitle: "Request a Free Quote or Consultation",
-      nameLbl: "Your Name / Company",
+      formTitle: "Request a Free Quote",
+      nameLbl: "Name / Company",
       namePh: "e.g. Jane Doe — Acme SAS",
-      emailLbl: "Business Email",
+      emailLbl: "Email",
       emailPh: "contact@company.com",
-      serviceLbl: "Service Needed",
+      serviceLbl: "Primary Need",
       serviceOpts: [
-        "Corporate Website / UI-UX Redesign",
-        "AI Solution / Invoice OCR / Automation",
-        "Data Pipeline / ETL / BI Dashboard",
-        "Custom Django / FastAPI / IoT Web App",
-        "Other Custom Engineering"
+        "Web App / Corporate Website",
+        "AutoML / AI / Invoice OCR",
+        "Data Pipeline / GDPR ETL / BI",
+        "IoT Telemetry / Azure Cloud",
+        "Other Inquiry"
       ],
-      budgetLbl: "Target Timeline",
+      budgetLbl: "Timeline",
       budgetOpts: [
-        "Immediate start (within 2 weeks)",
+        "Fast start (within 2 weeks)",
         "This month",
-        "Planned (1 to 3 months)",
-        "Initial exploratory chat"
+        "1 to 3 months",
+        "Exploratory inquiry"
       ],
-      msgLbl: "Project Overview",
-      msgPh: "Share your goals, key features, or current data/web challenges...",
-      submitBtn: "Send Inquiry to YE Creation",
-      copyBtn: "Copy Project Brief",
-      successMsg: "Your brief is ready! Opening your email client addressed to ayhdoct@gmail.com (brief also copied to clipboard)."
+      msgLbl: "Brief project overview",
+      msgPh: "Main goal, timeline, or question...",
+      submitBtn: "Send Inquiry",
+      copyBtn: "Copy Brief",
+      successMsg: "Brief ready! Opening your email app to ayhdoct@gmail.com (copied to clipboard)."
     },
     modal: {
-      archTitle: "Real Architecture & Engineering Highlights",
-      codeTitle: "Authentic Repository Excerpt",
+      archTitle: "Architecture & Highlights",
+      codeTitle: "Source Code Excerpt",
       stackTitle: "Tech Stack",
       close: "Close"
     },
     footer: {
-      tagline: "Web Engineering, Data Analytics & Artificial Intelligence in Blois (41000), France.",
-      rights: "All rights reserved — YE Creation • Ahmed Yahya HAJ DARWISH."
+      tagline: "Web Apps, AutoML & Data Engineering — Blois (41000), France.",
+      rights: "© YE Creation — Ahmed Yahya HAJ DARWISH."
     },
     chatbot: {
       launcherLabel: "AI Assistant",
-      title: "YE Creation AI Assistant",
+      title: "YE Creation Assistant",
       status: "Online • FR / AR / EN",
-      welcome: "Welcome to **YE Creation**! Ask me anything (in English, French, or Arabic) about our Web/AI/Data services, the **Loyol** FinTech project, our GitHub repositories, founder **Ahmed Yahya HAJ DARWISH**, or getting a free quote!",
+      welcome: "Welcome to **YE Creation**! Ask me about our core **Web & AutoML** services, the **Loyol** demo, pricing, or getting a free quote.",
       placeholder: "Ask a question...",
       send: "Send",
       suggestions: [
-        "What services does YE Creation offer?",
-        "Tell me about the Loyol project",
-        "What real AI & Data projects are on GitHub?",
-        "How can I request a quote?"
+        "What is your core service?",
+        "Tell me about AutoML & Loyol",
+        "How do I request a quote?",
+        "How can I contact you?"
       ]
     }
   }

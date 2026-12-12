@@ -95,23 +95,17 @@
     grid.innerHTML = dict.services.items
       .map(
         (srv) => `
-      <article class="service-card reveal in-view">
+      <article class="service-card ${srv.tier === "core" ? "service-card-core" : ""} reveal in-view">
         ${
-          srv.video
-            ? `<div class="card-visual">
-                 <video src="${srv.video}" autoplay muted loop playsinline preload="metadata"></video>
-                 <span class="card-visual-pill">${srv.sourceLabel || srv.tag}</span>
-               </div>`
-            : srv.image
+          srv.image
             ? `<div class="card-visual ${srv.lightBg ? "is-doc-frame" : ""}">
                  <img src="${srv.image}" alt="${srv.title}" loading="lazy" />
-                 <span class="card-visual-pill">${srv.sourceLabel || srv.tag}</span>
                </div>`
             : ""
         }
         <div class="service-top">
           <div class="service-icon">${SERVICE_ICONS[srv.icon] || SERVICE_ICONS.ai}</div>
-          <span class="service-tag">${srv.tag}</span>
+          <span class="service-tier ${srv.tier === "core" ? "service-tier-core" : "service-tier-support"}">${srv.tierLabel || srv.tag}</span>
         </div>
         <h3>${srv.title}</h3>
         <p>${srv.desc}</p>
@@ -139,32 +133,14 @@
       <article class="project-card reveal in-view" data-category="${p.category}">
         <div>
           <div class="card-visual ${p.lightBg ? "is-doc-frame" : ""}">
-            ${
-              p.video
-                ? `<video src="${p.video}" autoplay muted loop playsinline preload="metadata"></video>
-                   <span class="card-visual-pill">▶ ${p.visualSource || "VIDÉO LOYOL"}</span>`
-                : `<img src="${p.image}" alt="${p.title[currentLang]}" loading="lazy" />
-                   <span class="card-visual-pill">${p.visualSource || p.year}</span>`
-            }
+            <img src="${p.image}" alt="${p.title[currentLang]}" loading="lazy" />
           </div>
           <div class="project-meta">
             <span class="project-badge">${p.badge}</span>
-            <span class="project-repo">${p.repoLabel}</span>
+            <span class="project-repo">${p.year}</span>
           </div>
           <h3>${p.title[currentLang]}</h3>
           <p>${p.summary[currentLang]}</p>
-          <div class="project-metrics">
-            ${p.metrics
-              .map(
-                (m) => `
-              <div class="p-metric">
-                <strong>${m.value}</strong>
-                <span>${m.label[currentLang]}</span>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
           <div class="stack-tags">
             ${p.stack.map((t) => `<span class="stack-tag">${t}</span>`).join("")}
           </div>
@@ -579,7 +555,6 @@
     setText("stat-4-lbl", d.hero.stat4Lbl);
     setText("console-header-title", d.hero.cardHeader);
     setText("console-status-text", d.hero.cardStatus);
-    setText("hero-art-caption", d.hero.artCaption);
 
     // Loyol Cinematic Spotlight
     setText("loyol-eyebrow", d.loyol.eyebrow);
@@ -641,12 +616,24 @@
     setText("filter-web", d.projects.filters.web);
     renderProjects(d);
 
+    // Post-Projects CTA Banner
+    if (d.projectsCta) {
+      setText("projects-cta-title", d.projectsCta.title);
+      setText("projects-cta-subtitle", d.projectsCta.subtitle);
+      setText("projects-cta-primary", d.projectsCta.primaryBtn);
+      setText("projects-cta-secondary", d.projectsCta.secondaryBtn);
+    }
+
     // Founder
     setText("founder-eyebrow", d.founder.eyebrow);
     setText("founder-title", d.founder.title);
     setText("founder-role", d.founder.role);
     setText("founder-bio-1", d.founder.bio1);
-    setText("founder-bio-2", d.founder.bio2);
+    const bio2El = document.getElementById("founder-bio-2");
+    if (bio2El) {
+      bio2El.textContent = d.founder.bio2 || "";
+      bio2El.style.display = d.founder.bio2 ? "block" : "none";
+    }
     setText("founder-skills-title", d.founder.highlightsTitle);
     setText("timeline-exp-title", d.founder.timelineExpTitle);
     setText("timeline-edu-title", d.founder.timelineEduTitle);
