@@ -677,6 +677,7 @@
   }
 
   let activeSafariCleanup = null;
+  let pendingTargetLang = null;
 
   const SAFARI_ITEM_SELECTOR = [
     ".hero-tag",
@@ -809,11 +810,12 @@
 
   function runSafariDistractionTransition(lang, toRtl) {
     if (activeSafariCleanup) {
-      activeSafariCleanup(true);
+      activeSafariCleanup(false);
       activeSafariCleanup = null;
     }
 
     if (document.hidden) {
+      pendingTargetLang = null;
       applyLanguage(lang);
       return;
     }
@@ -823,6 +825,7 @@
     const oldItems = collectVisibleSafariItems(vw, vh);
 
     if (!oldItems.length) {
+      pendingTargetLang = null;
       applyLanguage(lang);
       return;
     }
@@ -983,6 +986,9 @@
         swapped = true;
         applyLanguage(lang);
       }
+      if (pendingTargetLang === lang) {
+        pendingTargetLang = null;
+      }
       if (activeSafariCleanup === finishAndClean) {
         activeSafariCleanup = null;
       }
@@ -1010,18 +1016,18 @@
             it.el.style.opacity = "0";
           } else {
             const cut0 = (u * 126 - 24).toFixed(1);
-            const cut1 = (u * 126 - 13).toFixed(1);
-            const cut2 = (u * 126 - 1).toFixed(1);
+            const cut1 = (u * 126 - 12).toFixed(1);
+            const cut2 = (u * 126).toFixed(1);
             const grad =
               "linear-gradient(" +
               maskAngle +
-              "deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) " +
+              "deg, rgba(0,0,0,0) " +
               cut0 +
               "%, rgba(0,0,0,0.38) " +
               cut1 +
               "%, rgba(0,0,0,1) " +
               cut2 +
-              "%, rgba(0,0,0,1) 100%)";
+              "%)";
             it.el.style.webkitMaskImage = grad;
             it.el.style.maskImage = grad;
           }
@@ -1068,19 +1074,19 @@
             clearSafariItemStyle(nit.el);
           } else {
             const ease = 1 - Math.pow(1 - u, 3);
-            const cut0 = (ease * 128 - 26).toFixed(1);
-            const cut1 = (ease * 128 - 10).toFixed(1);
-            const cut2 = (ease * 128 + 4).toFixed(1);
+            const cut0 = (ease * 126 - 26).toFixed(1);
+            const cut1 = (ease * 126 - 13).toFixed(1);
+            const cut2 = (ease * 126).toFixed(1);
             const grad =
               "linear-gradient(" +
               revAngle +
-              "deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) " +
+              "deg, rgba(0,0,0,1) " +
               cut0 +
-              "%, rgba(0,0,0,0.45) " +
+              "%, rgba(0,0,0,0.42) " +
               cut1 +
               "%, rgba(0,0,0,0) " +
               cut2 +
-              "%, rgba(0,0,0,0) 100%)";
+              "%)";
             nit.el.style.opacity = "1";
             nit.el.style.webkitMaskImage = grad;
             nit.el.style.maskImage = grad;
@@ -1130,14 +1136,21 @@
 
   function switchLanguageSmooth(lang) {
     if (!window.YE_I18N || !window.YE_I18N[lang]) return;
-    if (lang === currentLang && document.documentElement.lang === lang) return;
+    const effectiveLang = pendingTargetLang || currentLang;
+    if (lang === effectiveLang && (pendingTargetLang === lang || document.documentElement.lang === lang)) return;
 
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
+      if (activeSafariCleanup) {
+        activeSafariCleanup(false);
+        activeSafariCleanup = null;
+      }
+      pendingTargetLang = null;
       applyLanguage(lang);
       return;
     }
 
+    pendingTargetLang = lang;
     const toRtl = window.YE_I18N[lang].dir === "rtl";
 
     // Immediate glide of the Liquid Glass language pill
@@ -1153,6 +1166,7 @@
     try {
       runSafariDistractionTransition(lang, toRtl);
     } catch (_) {
+      pendingTargetLang = null;
       applyLanguage(lang);
     }
   }
