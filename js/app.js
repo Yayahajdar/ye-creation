@@ -732,15 +732,17 @@
       rootEl.classList.add(prepClass);
       void rootEl.offsetWidth;
       requestAnimationFrame(() => {
-        rootEl.classList.remove(prepClass);
+        requestAnimationFrame(() => {
+          rootEl.classList.remove(prepClass);
+        });
       });
-    }, 145);
+    }, 155);
 
     langWaveTimer = setTimeout(() => {
       langWaveTimer = null;
       if (curtain) curtain.classList.remove("sweep-ltr", "sweep-rtl");
       if (switcher) switcher.classList.remove("is-pulsing");
-    }, 480);
+    }, 620);
   }
 
   window.YE_SET_LANG = switchLanguageSmooth;

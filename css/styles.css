@@ -220,50 +220,53 @@ html[data-theme="light"] .lang-wave-curtain::before {
 }
 
 .lang-wave-curtain.sweep-ltr::before {
-  animation: ye-wave-ltr 0.44s cubic-bezier(0.32, 0.92, 0.42, 1) forwards;
+  animation: ye-wave-ltr 0.58s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
 }
 
 .lang-wave-curtain.sweep-rtl::before {
-  animation: ye-wave-rtl 0.44s cubic-bezier(0.32, 0.92, 0.42, 1) forwards;
+  animation: ye-wave-rtl 0.58s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
 }
 
 main,
 .footer {
   transition:
-    opacity 0.3s var(--spring-smooth),
-    filter 0.3s var(--spring-smooth),
-    transform 0.34s var(--spring-fluid);
+    opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
 }
 
 html.lang-switching-ltr main,
 html.lang-switching-ltr .footer {
-  opacity: 0.1;
-  filter: blur(7px);
-  transform: translate3d(14px, 0, 0) scale(0.99);
-  transition-duration: 0.13s;
+  opacity: 0.22;
+  filter: blur(4px);
+  transform: translate3d(8px, 0, 0) scale(0.996);
+  transition-duration: 0.16s;
+  transition-timing-function: ease-out;
 }
 
 html.lang-switching-rtl main,
 html.lang-switching-rtl .footer {
-  opacity: 0.1;
-  filter: blur(7px);
-  transform: translate3d(-14px, 0, 0) scale(0.99);
-  transition-duration: 0.13s;
+  opacity: 0.22;
+  filter: blur(4px);
+  transform: translate3d(-8px, 0, 0) scale(0.996);
+  transition-duration: 0.16s;
+  transition-timing-function: ease-out;
 }
 
 html.lang-prep-ltr main,
 html.lang-prep-ltr .footer {
-  opacity: 0.12;
-  filter: blur(6px);
-  transform: translate3d(-12px, 0, 0) scale(0.992);
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(-8px, 5px, 0) scale(0.996);
   transition: none;
 }
 
 html.lang-prep-rtl main,
 html.lang-prep-rtl .footer {
-  opacity: 0.12;
-  filter: blur(6px);
-  transform: translate3d(12px, 0, 0) scale(0.992);
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(8px, 5px, 0) scale(0.996);
   transition: none;
 }
 
