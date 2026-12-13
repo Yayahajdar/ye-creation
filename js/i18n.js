@@ -13,8 +13,8 @@ window.YE_I18N = {
     },
     hero: {
       badge: "Studio indépendant • Blois (41000) & à distance",
-      titlePrefix: "Des sites web clairs et des",
-      titleHighlight: "automatisations qui font gagner du temps",
+      titlePrefix: "Des sites web clairs,",
+      titleHighlight: "des outils pour gagner du temps",
       subtitle: "J'accompagne les PME, artisans et indépendants pour attirer plus de demandes clients, réduire les saisies manuelles et structurer leurs données — avec un interlocuteur unique du cadrage à la mise en ligne.",
       ctaPrimary: "Discuter de votre projet",
       ctaSecondary: "Explorer les réalisations",
