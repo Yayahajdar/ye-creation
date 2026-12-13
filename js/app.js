@@ -1128,8 +1128,11 @@
       if (!hoveredLink) positionNavPill(activeLink);
     }
 
+    let clickLockUntil = 0;
+
     function computeActiveFromScroll() {
       if (!trackedSections.length) return;
+      if (Date.now() < clickLockUntil) return;
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const docHeight = document.documentElement.scrollHeight;
       const winHeight = window.innerHeight;
@@ -1155,6 +1158,7 @@
     navItems.forEach((link) => {
       link.addEventListener("click", () => {
         hoveredLink = null;
+        clickLockUntil = Date.now() + 750;
         setActiveSection(link);
         positionNavPill(link);
       });
