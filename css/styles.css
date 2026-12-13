@@ -157,22 +157,98 @@ section,
   overflow-x: clip;
 }
 
-/* Safari 18 "Hide Distracting Items" Per-Item Erosion & Particle-Dust Disintegration */
+/* Safari 18 "Hide Distracting Items" Synchronized Per-Item Erosion & Emergence */
 .ye-safari-item-anim {
   transition: none !important;
 }
 
-html.lang-eroding .hero-ledger,
-html.lang-eroding .section-alt,
-html.lang-eroding .footer {
-  border-color: transparent !important;
-  transition: border-color 0.28s ease !important;
+.ye-safari-old-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 112;
 }
 
-html.lang-swapping main,
-html.lang-swapping .footer {
-  opacity: 0 !important;
-  transition: none !important;
+.ye-safari-old-layer > section,
+.ye-safari-old-layer > footer,
+.ye-safari-old-layer .hero-ledger {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.ye-safari-old-layer .reveal-ready {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.ye-safari-old-layer[dir="ltr"] {
+  direction: ltr;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.72;
+}
+
+.ye-safari-old-layer[dir="ltr"] h1,
+.ye-safari-old-layer[dir="ltr"] h2,
+.ye-safari-old-layer[dir="ltr"] h3,
+.ye-safari-old-layer[dir="ltr"] h4 {
+  font-family: var(--font-display);
+  line-height: 1.24;
+}
+
+.ye-safari-old-layer[dir="ltr"] .hero-title {
+  line-height: 1.16;
+  letter-spacing: -0.02em !important;
+}
+
+.ye-safari-old-layer[dir="ltr"] .section-index,
+.ye-safari-old-layer[dir="ltr"] .info-tile span,
+.ye-safari-old-layer[dir="ltr"] .tl-period,
+.ye-safari-old-layer[dir="ltr"] .cinema-badge,
+.ye-safari-old-layer[dir="ltr"] .bento-num {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.ye-safari-old-layer[dir="ltr"] .section-rule {
+  background: linear-gradient(90deg, var(--border-strong), transparent);
+}
+
+.ye-safari-old-layer[dir="rtl"] {
+  direction: rtl;
+  --font-sans: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.84;
+}
+
+.ye-safari-old-layer[dir="rtl"] h1,
+.ye-safari-old-layer[dir="rtl"] h2,
+.ye-safari-old-layer[dir="rtl"] h3,
+.ye-safari-old-layer[dir="rtl"] h4 {
+  font-family: var(--font-display);
+  line-height: 1.38;
+}
+
+.ye-safari-old-layer[dir="rtl"] .hero-title {
+  line-height: 1.32;
+}
+
+.ye-safari-old-layer[dir="rtl"] .section-index,
+.ye-safari-old-layer[dir="rtl"] .info-tile span,
+.ye-safari-old-layer[dir="rtl"] .tl-period,
+.ye-safari-old-layer[dir="rtl"] .cinema-badge,
+.ye-safari-old-layer[dir="rtl"] .bento-num {
+  font-family: var(--font-sans);
+  text-transform: none;
+}
+
+.ye-safari-old-layer[dir="rtl"] .section-rule {
+  background: linear-gradient(270deg, var(--border-strong), transparent);
 }
 
 .ye-dust-canvas {

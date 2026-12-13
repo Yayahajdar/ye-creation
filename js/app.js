@@ -714,8 +714,18 @@
     el.style.willChange = "";
   }
 
-  function collectVisibleSafariItems(vw, vh) {
-    const raw = Array.prototype.slice.call(document.querySelectorAll(SAFARI_ITEM_SELECTOR));
+  function collectVisibleSafariItems(vw, vh, scopeRoots) {
+    const roots = scopeRoots || [document.querySelector("main"), document.querySelector("footer.footer")];
+    const raw = [];
+    for (let rIdx = 0; rIdx < roots.length; rIdx++) {
+      const root = roots[rIdx];
+      if (!root || !root.querySelectorAll) continue;
+      const found = root.querySelectorAll(SAFARI_ITEM_SELECTOR);
+      for (let k = 0; k < found.length; k++) {
+        raw.push(found[k]);
+      }
+    }
+
     const atomic = [];
     for (let i = 0; i < raw.length; i++) {
       const el = raw[i];
@@ -756,6 +766,75 @@
     });
 
     return visible;
+  }
+
+  function createOldViewportSnapshotLayer(vw, vh, oldDir, oldLang) {
+    const layer = document.createElement("div");
+    layer.className = "ye-safari-old-layer";
+    layer.setAttribute("dir", oldDir || "ltr");
+    layer.setAttribute("lang", oldLang || "fr");
+    layer.setAttribute("aria-hidden", "true");
+
+    const sections = document.querySelectorAll("main > section, footer.footer");
+    let count = 0;
+
+    for (let i = 0; i < sections.length; i++) {
+      const sec = sections[i];
+      const r = sec.getBoundingClientRect();
+      if (r.bottom <= 48 || r.top >= vh + 16 || r.height < 10) continue;
+
+      const clone = sec.cloneNode(true);
+
+      // Copy current form field values if contact section is visible
+      const origInputs = sec.querySelectorAll("input, select, textarea");
+      const cloneInputs = clone.querySelectorAll("input, select, textarea");
+      for (let k = 0; k < origInputs.length && k < cloneInputs.length; k++) {
+        try {
+          cloneInputs[k].value = origInputs[k].value;
+        } catch (_) {}
+      }
+
+      // Replace any live <video> in the snapshot with a static frame canvas so video never duplicates
+      const origVideos = sec.querySelectorAll("video");
+      const cloneVideos = clone.querySelectorAll("video");
+      for (let v = 0; v < origVideos.length && v < cloneVideos.length; v++) {
+        try {
+          const ov = origVideos[v];
+          const cv = cloneVideos[v];
+          const vr = ov.getBoundingClientRect();
+          const snap = document.createElement("canvas");
+          snap.className = cv.className || "";
+          snap.width = Math.max(2, Math.round(vr.width));
+          snap.height = Math.max(2, Math.round(vr.height));
+          snap.style.width = "100%";
+          snap.style.height = "100%";
+          snap.style.display = "block";
+          const sctx = snap.getContext("2d");
+          if (sctx) sctx.drawImage(ov, 0, 0, snap.width, snap.height);
+          if (cv.parentNode) cv.parentNode.replaceChild(snap, cv);
+        } catch (_) {}
+      }
+
+      // Strip IDs so applyLanguage(lang) updates ONLY the real live DOM underneath
+      clone.removeAttribute("id");
+      const withIds = clone.querySelectorAll("[id]");
+      for (let k = 0; k < withIds.length; k++) {
+        withIds[k].removeAttribute("id");
+      }
+
+      clone.style.position = "absolute";
+      clone.style.top = r.top + "px";
+      clone.style.left = r.left + "px";
+      clone.style.width = r.width + "px";
+      clone.style.height = r.height + "px";
+      clone.style.margin = "0";
+      layer.appendChild(clone);
+      count++;
+    }
+
+    if (!count) return null;
+    document.body.appendChild(layer);
+    return layer;
   }
 
   function sampleImageGrid(imgEl) {
@@ -822,15 +901,26 @@
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const oldItems = collectVisibleSafariItems(vw, vh);
+    const rootEl = document.documentElement;
+    const oldDir = rootEl.getAttribute("dir") || "ltr";
+    const oldLang = rootEl.getAttribute("lang") || currentLang || "fr";
 
-    if (!oldItems.length) {
+    // 1. Snapshot currently visible sections into an overlay so old items erode WHILE new items emerge underneath
+    const oldLayer = createOldViewportSnapshotLayer(vw, vh, oldDir, oldLang);
+    if (!oldLayer) {
       pendingTargetLang = null;
       applyLanguage(lang);
       return;
     }
 
-    const rootEl = document.documentElement;
+    const oldItems = collectVisibleSafariItems(vw, vh, [oldLayer]);
+    if (!oldItems.length) {
+      if (oldLayer.parentNode) oldLayer.parentNode.removeChild(oldLayer);
+      pendingTargetLang = null;
+      applyLanguage(lang);
+      return;
+    }
+
     const isLight = rootEl.getAttribute("data-theme") === "light";
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -841,20 +931,23 @@
     canvas.height = Math.round(vh * dpr);
     const ctx = canvas.getContext("2d");
     if (!ctx) {
+      if (oldLayer.parentNode) oldLayer.parentNode.removeChild(oldLayer);
+      pendingTargetLang = null;
       applyLanguage(lang);
       return;
     }
     ctx.scale(dpr, dpr);
     document.body.appendChild(canvas);
 
-    rootEl.classList.add("lang-eroding");
-
     const maskAngle = toRtl ? 194 : 166;
     const dirSign = toRtl ? -1 : 1;
-    const itemDur = 340;
-    let maxErodeEnd = itemDur;
+    const erodeDur = 330;
+    const revealDur = 340;
+    const syncLag = 128; // New items materialize right on the heels of the eroding dust edge!
+    let maxErodeEnd = erodeDur;
+    let maxRevealEnd = syncLag + revealDur;
 
-    // Measure & assign Safari cascade delay + particle weights per visible item
+    // Measure & assign Safari cascade delay + particle weights per old visible item
     let totalWeight = 0;
     for (let i = 0; i < oldItems.length; i++) {
       const it = oldItems[i];
@@ -872,8 +965,9 @@
         ? Math.max(0, Math.min(1, (vw - (it.x + it.w * 0.5)) / Math.max(1, vw)))
         : Math.max(0, Math.min(1, (it.x + it.w * 0.5) / Math.max(1, vw)));
 
-      it.delay = normY * 115 + normX * 38;
-      it.dur = itemDur;
+      it.delay = normY * 125 + normX * 34;
+      it.dur = erodeDur;
+      it.done = false;
       if (it.delay + it.dur > maxErodeEnd) maxErodeEnd = it.delay + it.dur;
 
       it.weight = Math.max(26, Math.sqrt(visW * visH) * 1.15);
@@ -894,7 +988,7 @@
       it.el.style.willChange = "mask-image, -webkit-mask-image, opacity";
     }
 
-    // Generate dense fine Safari micro-sand locked 1:1 to each item's moving erosion line
+    // Generate dense fine Safari micro-sand locked 1:1 to each old item's moving erosion line
     const targetTotalParticles = vw < 640 ? 1050 : 1850;
     const particles = [];
 
@@ -907,7 +1001,6 @@
         let px = it.visX + Math.random() * it.visW;
         let py;
         if (it.isTextLike && it.visH > 26) {
-          // Cluster grains along horizontal text lines so letters visibly crumble into sand
           const lines = Math.max(1, Math.round(it.visH / 24));
           const lineIdx = Math.floor(Math.random() * lines);
           const lineCenterY = it.visY + ((lineIdx + 0.52) / lines) * it.visH;
@@ -916,7 +1009,6 @@
           py = it.visY + Math.random() * it.visH;
         }
 
-        // Normalized position inside the full item rect so particle spawns right on the CSS mask edge
         const rx = Math.max(0, Math.min(1, (px - it.x) / Math.max(1, it.w)));
         const ry = Math.max(0, Math.min(1, (py - it.y) / Math.max(1, it.h)));
         const relPos = toRtl ? ry * 0.84 + (1 - rx) * 0.16 : ry * 0.84 + rx * 0.16;
@@ -947,7 +1039,7 @@
           size: fineRoll < 0.78 ? 1.0 + Math.random() * 0.85 : 1.85 + Math.random() * 0.65,
           alpha: 0.78 + Math.random() * 0.22,
           delay: spawnDelay,
-          life: 380 + Math.random() * 250,
+          life: 390 + Math.random() * 250,
           color: color,
           phase: Math.random() * 6.283,
           curlAmp: 0.16 + Math.random() * 0.34
@@ -955,16 +1047,37 @@
       }
     }
 
+    // 2. Render new language immediately in the live DOM underneath & mask new items at 0% to emerge in sync!
+    applyLanguage(lang);
+    const newItems = collectVisibleSafariItems(vw, vh);
+
+    for (let i = 0; i < newItems.length; i++) {
+      const nit = newItems[i];
+      if (nit.el.classList.contains("reveal-ready")) {
+        nit.el.classList.add("is-visible");
+      }
+      const visTop = Math.max(54, nit.y);
+      const normY = Math.max(0, Math.min(1, (visTop - 54) / Math.max(1, vh - 100)));
+      const normX = toRtl
+        ? Math.max(0, Math.min(1, (vw - (nit.x + nit.w * 0.5)) / Math.max(1, vw)))
+        : Math.max(0, Math.min(1, (nit.x + nit.w * 0.5) / Math.max(1, vw)));
+
+      nit.delay = normY * 125 + normX * 34 + syncLag;
+      nit.dur = revealDur;
+      nit.done = false;
+      if (nit.delay + nit.dur > maxRevealEnd) maxRevealEnd = nit.delay + nit.dur;
+
+      nit.el.classList.add("ye-safari-item-anim");
+      nit.el.style.opacity = "0";
+      nit.el.style.transform = "translate3d(0, 4px, 0)";
+      nit.el.style.willChange = "mask-image, -webkit-mask-image, opacity, transform";
+    }
+
     let rafId = 0;
     let backupTimer = 0;
-    let swapped = false;
-    let swapElapsed = 0;
-    let newItems = [];
-    const swapAt = maxErodeEnd + 14;
-    const revealDur = 265;
-    let maxRevealEnd = revealDur;
+    let oldLayerRemoved = false;
 
-    function finishAndClean(applyIfPending) {
+    function finishAndClean() {
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
@@ -973,19 +1086,11 @@
         clearTimeout(backupTimer);
         backupTimer = 0;
       }
-      for (let i = 0; i < oldItems.length; i++) {
-        clearSafariItemStyle(oldItems[i].el);
-      }
       for (let i = 0; i < newItems.length; i++) {
         clearSafariItemStyle(newItems[i].el);
       }
-      rootEl.classList.remove("lang-eroding");
-      rootEl.classList.remove("lang-swapping");
+      if (oldLayer.parentNode) oldLayer.parentNode.removeChild(oldLayer);
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
-      if (applyIfPending && !swapped) {
-        swapped = true;
-        applyLanguage(lang);
-      }
       if (pendingTargetLang === lang) {
         pendingTargetLang = null;
       }
@@ -995,9 +1100,7 @@
     }
 
     activeSafariCleanup = finishAndClean;
-    backupTimer = setTimeout(function () {
-      finishAndClean(true);
-    }, 1500);
+    backupTimer = setTimeout(finishAndClean, 1500);
 
     const startTime = performance.now ? performance.now() : Date.now();
 
@@ -1005,16 +1108,23 @@
       const current = now || Date.now();
       const elapsed = current - startTime;
 
-      // Phase 1: Erode each visible old item across itself into fine pixel-dust
-      if (!swapped) {
+      // Simultaneous Stream A: Erode old items in snapshot overlay from top to bottom
+      if (!oldLayerRemoved) {
+        let anyOldActive = false;
         for (let i = 0; i < oldItems.length; i++) {
           const it = oldItems[i];
+          if (it.done) continue;
           const local = elapsed - it.delay;
-          if (local <= 0) continue;
+          if (local <= 0) {
+            anyOldActive = true;
+            continue;
+          }
           const u = local / it.dur;
           if (u >= 1) {
+            it.done = true;
             it.el.style.opacity = "0";
           } else {
+            anyOldActive = true;
             const cut0 = (u * 126 - 24).toFixed(1);
             const cut1 = (u * 126 - 12).toFixed(1);
             const cut2 = (u * 126).toFixed(1);
@@ -1032,70 +1142,45 @@
             it.el.style.maskImage = grad;
           }
         }
-
-        if (elapsed >= swapAt) {
-          swapped = true;
-          swapElapsed = elapsed;
-          rootEl.classList.add("lang-swapping");
-          for (let i = 0; i < oldItems.length; i++) {
-            clearSafariItemStyle(oldItems[i].el);
-          }
-          applyLanguage(lang);
-
-          newItems = collectVisibleSafariItems(vw, vh);
-          maxRevealEnd = revealDur;
-          for (let i = 0; i < newItems.length; i++) {
-            const nit = newItems[i];
-            const normY = Math.max(0, Math.min(1, (Math.max(54, nit.y) - 54) / Math.max(1, vh - 100)));
-            nit.delay = normY * 95;
-            nit.dur = revealDur;
-            nit.done = false;
-            if (nit.delay + nit.dur > maxRevealEnd) maxRevealEnd = nit.delay + nit.dur;
-            nit.el.classList.add("ye-safari-item-anim");
-            nit.el.style.opacity = "0";
-            nit.el.style.transform = "translate3d(0, 4px, 0)";
-            nit.el.style.willChange = "mask-image, -webkit-mask-image, opacity, transform";
-          }
-          rootEl.classList.remove("lang-swapping");
-          rootEl.classList.remove("lang-eroding");
-        }
-      } else {
-        // Phase 2: Condense new language items smoothly into view item-by-item
-        const revElapsed = elapsed - swapElapsed;
-        const revAngle = toRtl ? 194 : 166;
-        for (let i = 0; i < newItems.length; i++) {
-          const nit = newItems[i];
-          if (nit.done) continue;
-          const local = revElapsed - nit.delay;
-          if (local <= 0) continue;
-          const u = local / nit.dur;
-          if (u >= 1) {
-            nit.done = true;
-            clearSafariItemStyle(nit.el);
-          } else {
-            const ease = 1 - Math.pow(1 - u, 3);
-            const cut0 = (ease * 126 - 26).toFixed(1);
-            const cut1 = (ease * 126 - 13).toFixed(1);
-            const cut2 = (ease * 126).toFixed(1);
-            const grad =
-              "linear-gradient(" +
-              revAngle +
-              "deg, rgba(0,0,0,1) " +
-              cut0 +
-              "%, rgba(0,0,0,0.42) " +
-              cut1 +
-              "%, rgba(0,0,0,0) " +
-              cut2 +
-              "%)";
-            nit.el.style.opacity = "1";
-            nit.el.style.webkitMaskImage = grad;
-            nit.el.style.maskImage = grad;
-            nit.el.style.transform = "translate3d(0, " + ((1 - ease) * 4).toFixed(2) + "px, 0)";
-          }
+        if (!anyOldActive || elapsed >= maxErodeEnd + 16) {
+          oldLayerRemoved = true;
+          if (oldLayer.parentNode) oldLayer.parentNode.removeChild(oldLayer);
         }
       }
 
-      // Render fine Safari pixel-sand cloud with gentle upward drift & curl turbulence
+      // Simultaneous Stream B: Condense new language items right behind the eroding dust wave!
+      for (let i = 0; i < newItems.length; i++) {
+        const nit = newItems[i];
+        if (nit.done) continue;
+        const local = elapsed - nit.delay;
+        if (local <= 0) continue;
+        const u = local / nit.dur;
+        if (u >= 1) {
+          nit.done = true;
+          clearSafariItemStyle(nit.el);
+        } else {
+          const ease = 1 - Math.pow(1 - u, 3);
+          const cut0 = (ease * 126 - 26).toFixed(1);
+          const cut1 = (ease * 126 - 13).toFixed(1);
+          const cut2 = (ease * 126).toFixed(1);
+          const grad =
+            "linear-gradient(" +
+            maskAngle +
+            "deg, rgba(0,0,0,1) " +
+            cut0 +
+            "%, rgba(0,0,0,0.42) " +
+            cut1 +
+            "%, rgba(0,0,0,0) " +
+            cut2 +
+            "%)";
+          nit.el.style.opacity = "1";
+          nit.el.style.webkitMaskImage = grad;
+          nit.el.style.maskImage = grad;
+          nit.el.style.transform = "translate3d(0, " + ((1 - ease) * 4).toFixed(2) + "px, 0)";
+        }
+      }
+
+      // Simultaneous Stream C: Fine Safari pixel-sand lifting off the eroding wave & evaporating
       ctx.clearRect(0, 0, vw, vh);
       let aliveParticles = 0;
       for (let i = 0; i < particles.length; i++) {
@@ -1109,7 +1194,6 @@
         if (k >= 1) continue;
         aliveParticles++;
 
-        // Ramp detachment velocity smoothly over the first 55ms so sand lifts organically off the edge
         const detachRamp = t < 55 ? t / 55 : 1;
         const curl = Math.sin(t * 0.014 + p.phase) * p.curlAmp;
         p.x += (p.vx + curl) * detachRamp;
@@ -1123,11 +1207,11 @@
         ctx.fillRect(p.x - curSize * 0.5, p.y - curSize * 0.5, curSize, curSize);
       }
 
-      const revealFinished = swapped && elapsed - swapElapsed >= maxRevealEnd + 20;
-      if ((aliveParticles > 0 || !revealFinished) && elapsed < 1350) {
+      const revealFinished = elapsed >= maxRevealEnd + 20;
+      if ((aliveParticles > 0 || !revealFinished || !oldLayerRemoved) && elapsed < 1300) {
         rafId = requestAnimationFrame(tick);
       } else {
-        finishAndClean(true);
+        finishAndClean();
       }
     }
 
