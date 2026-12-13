@@ -908,18 +908,41 @@
       navPill.style.opacity = "1";
     }
 
-    function positionLangPill() {
+    let hoveredLangBtn = null;
+
+    function positionLangPill(targetBtn) {
       if (!langPill || !langSwitcher) return;
-      const activeLangBtn = langSwitcher.querySelector(".lang-btn.active");
-      if (!activeLangBtn) return;
+      const btn = targetBtn || langSwitcher.querySelector(".lang-btn.active");
+      if (!btn) return;
       const swRect = langSwitcher.getBoundingClientRect();
-      const btnRect = activeLangBtn.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
       if (!btnRect.width) return;
 
       const offsetX = btnRect.left - swRect.left;
       langPill.style.width = Math.round(btnRect.width) + "px";
       langPill.style.transform = `translate3d(${Math.round(offsetX)}px, 0, 0)`;
       langPill.style.opacity = "1";
+    }
+
+    if (langSwitcher) {
+      langSwitcher.querySelectorAll(".lang-btn").forEach((lb) => {
+        lb.addEventListener("mouseenter", () => {
+          hoveredLangBtn = lb;
+          positionLangPill(lb);
+        });
+        lb.addEventListener("focus", () => {
+          hoveredLangBtn = lb;
+          positionLangPill(lb);
+        });
+        lb.addEventListener("click", () => {
+          hoveredLangBtn = null;
+          positionLangPill(lb);
+        });
+      });
+      langSwitcher.addEventListener("mouseleave", () => {
+        hoveredLangBtn = null;
+        positionLangPill();
+      });
     }
 
     function setActiveSection(nextLink) {
@@ -997,7 +1020,7 @@
 
     function syncAllPills() {
       positionNavPill(hoveredLink || activeLink);
-      positionLangPill();
+      positionLangPill(hoveredLangBtn);
     }
 
     window.YE_SYNC_NAV_PILLS = syncAllPills;
