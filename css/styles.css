@@ -2974,22 +2974,26 @@ html[dir="rtl"] .ye-chat-panel {
   }
 
   .nav-liquid-pill {
-    display: none;
+    display: block;
+    border-radius: var(--r-md);
   }
 
   .nav-links a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.58rem 0.9rem;
+    padding: 0.62rem 0.95rem;
     text-align: start;
     border-radius: var(--r-md);
+    touch-action: none;
   }
 
-  .nav-links a.active {
-    background: var(--orange-soft);
-    border: 1px solid var(--orange-border);
-    color: var(--heading);
+  .nav-links a.active,
+  .nav-links a.is-touch-focus {
+    background: transparent;
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 700;
   }
 
   .nav-links a.active::after {
@@ -3006,9 +3010,10 @@ html[dir="rtl"] .ye-chat-panel {
     font-weight: 700;
   }
 
-  html[data-theme="light"] .nav-links a.active {
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid rgba(224, 86, 0, 0.36);
+  html[data-theme="light"] .nav-links a.active,
+  html[data-theme="light"] .nav-links a.is-touch-focus {
+    background: transparent;
+    border-color: transparent;
     color: var(--orange);
   }
 

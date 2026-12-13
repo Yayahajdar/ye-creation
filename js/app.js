@@ -959,7 +959,8 @@
 
     function positionNavPill(targetLink) {
       if (!navPill || !navList) return;
-      if (!targetLink || window.innerWidth <= 820) {
+      const isMobile = window.innerWidth <= 820;
+      if (!targetLink || (isMobile && !navList.classList.contains("open"))) {
         navPill.style.opacity = "0";
         return;
       }
@@ -1069,6 +1070,76 @@
         hoveredLink = null;
         positionNavPill(activeLink);
       });
+
+      // iOS 27 Mobile Touch-Scrubbing: Liquid Glass Pill Follows Finger Smoothly
+      let touchTargetLink = null;
+      let touchMoved = false;
+
+      function clearTouchFocus() {
+        navItems.forEach((a) => a.classList.remove("is-touch-focus"));
+      }
+
+      function highlightLinkAtPoint(clientX, clientY) {
+        const el = document.elementFromPoint(clientX, clientY);
+        const link = el && el.closest ? el.closest('#nav-links a[href^="#"]') : null;
+        if (link && link !== touchTargetLink) {
+          clearTouchFocus();
+          touchTargetLink = link;
+          link.classList.add("is-touch-focus");
+          positionNavPill(link);
+        }
+      }
+
+      navList.addEventListener(
+        "touchstart",
+        (e) => {
+          if (window.innerWidth > 820 || !navList.classList.contains("open")) return;
+          const t = e.touches && e.touches[0];
+          if (!t) return;
+          touchMoved = false;
+          touchTargetLink = null;
+          highlightLinkAtPoint(t.clientX, t.clientY);
+        },
+        { passive: true }
+      );
+
+      navList.addEventListener(
+        "touchmove",
+        (e) => {
+          if (window.innerWidth > 820 || !navList.classList.contains("open")) return;
+          const t = e.touches && e.touches[0];
+          if (!t) return;
+          touchMoved = true;
+          e.preventDefault();
+          highlightLinkAtPoint(t.clientX, t.clientY);
+        },
+        { passive: false }
+      );
+
+      navList.addEventListener("touchend", () => {
+        if (window.innerWidth > 820) return;
+        const chosen = touchTargetLink;
+        clearTouchFocus();
+        touchTargetLink = null;
+        if (touchMoved && chosen) {
+          setActiveSection(chosen);
+          positionNavPill(chosen);
+          const href = chosen.getAttribute("href");
+          const sec = href && href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+          setTimeout(() => {
+            navList.classList.remove("open");
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+          }, 120);
+        } else {
+          positionNavPill(activeLink);
+        }
+      });
+
+      navList.addEventListener("touchcancel", () => {
+        clearTouchFocus();
+        touchTargetLink = null;
+        positionNavPill(activeLink);
+      });
     }
 
     let ticking = false;
@@ -1117,7 +1188,12 @@
     const mobileBtn = document.getElementById("mobile-toggle");
     const navLinks = document.getElementById("nav-links");
     if (mobileBtn && navLinks) {
-      mobileBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+      mobileBtn.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        if (isOpen && typeof window.YE_SYNC_NAV_PILLS === "function") {
+          requestAnimationFrame(() => window.YE_SYNC_NAV_PILLS());
+        }
+      });
       navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => navLinks.classList.remove("open"));
       });
