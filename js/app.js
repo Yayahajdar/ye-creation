@@ -531,6 +531,17 @@
     unlockBodyScrollForModal();
   }
 
+  function setGradientWords(id, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const words = String(text || "").trim().split(/\s+/);
+    el.innerHTML = words
+      .map(function (w) {
+        return '<span class="hero-word">' + w + "</span>";
+      })
+      .join(" ");
+  }
+
   /* ==========================================================================
      Language Switcher
      ========================================================================== */
@@ -559,8 +570,8 @@
 
     // Hero
     setText("hero-badge", d.hero.badge);
-    setText("hero-title-prefix", d.hero.titlePrefix);
-    setText("hero-title-highlight", d.hero.titleHighlight);
+    setGradientWords("hero-title-prefix", d.hero.titlePrefix);
+    setGradientWords("hero-title-highlight", d.hero.titleHighlight);
     setText("hero-subtitle", d.hero.subtitle);
     setText("hero-cta-primary", d.hero.ctaPrimary);
     setText("hero-cta-secondary", d.hero.ctaSecondary);
