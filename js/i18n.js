@@ -295,10 +295,12 @@ window.YE_I18N = {
       placeholder: "Votre question...",
       send: "Envoyer",
       suggestions: [
-        "Quelle est votre offre principale ?",
+        "Quels sont vos services ?",
+        "Comment se déroule un projet ?",
+        "Hébergement, domaine & code",
         "Parlez-moi d'AutoML & Webfloox",
-        "Comment obtenir un devis ?",
-        "Informations légales & SIREN"
+        "Télécharger le CV (PDF)",
+        "SIREN & mentions légales"
       ]
     }
   },
@@ -599,10 +601,12 @@ window.YE_I18N = {
       placeholder: "اكتب سؤالك...",
       send: "إرسال",
       suggestions: [
-        "ما هي خدمتك الأساسية؟",
+        "ما هي خدماتك؟",
+        "كم يستغرق المشروع وكيف نعمل؟",
+        "الاستضافة وملكية الكود",
         "حدثني عن AutoML وWebfloox",
-        "كيف أطلب عرض سعر؟",
-        "البيانات القانونية ورقم SIREN"
+        "تحميل السيرة الذاتية (CV)",
+        "البيانات القانونية وSIREN"
       ]
     }
   },
@@ -903,9 +907,11 @@ window.YE_I18N = {
       placeholder: "Ask a question...",
       send: "Send",
       suggestions: [
-        "What is your core service?",
+        "What services do you offer?",
+        "How long does a project take?",
+        "Hosting & code ownership",
         "Tell me about AutoML & Webfloox",
-        "How do I request a quote?",
+        "Download CV (PDF)",
         "Legal details & SIREN"
       ]
     }
