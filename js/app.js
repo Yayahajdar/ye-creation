@@ -676,129 +676,456 @@
     try { localStorage.setItem("ye-lang", lang); } catch (_) {}
   }
 
-  let langSwitchTimer = null;
-  let activeDustRaf = null;
+  let activeSafariCleanup = null;
 
-  function launchSafariDustEffect(toRtl) {
-    try {
-      if (activeDustRaf) {
-        cancelAnimationFrame(activeDustRaf);
-        activeDustRaf = null;
+  const SAFARI_ITEM_SELECTOR = [
+    ".hero-tag",
+    ".hero-title",
+    ".hero-lead",
+    ".hero-actions .btn",
+    ".hero-ledger .ledger-item",
+    ".studio-window",
+    ".section-head",
+    ".bento-card",
+    ".loyol-centered-head",
+    ".atelier-cinema",
+    ".filter-row .filter-btn",
+    ".project-card",
+    ".cta-strip",
+    ".preview-box",
+    ".about-panel",
+    ".ledger-card",
+    ".faq-split > div:first-child",
+    ".faq-item",
+    ".info-tile",
+    ".contact-layout .pill-links",
+    ".form-panel",
+    ".footer-inner > *"
+  ].join(", ");
+
+  function clearSafariItemStyle(el) {
+    if (!el || !el.style) return;
+    el.classList.remove("ye-safari-item-anim");
+    el.style.webkitMaskImage = "";
+    el.style.maskImage = "";
+    el.style.opacity = "";
+    el.style.transform = "";
+    el.style.willChange = "";
+  }
+
+  function collectVisibleSafariItems(vw, vh) {
+    const raw = Array.prototype.slice.call(document.querySelectorAll(SAFARI_ITEM_SELECTOR));
+    const atomic = [];
+    for (let i = 0; i < raw.length; i++) {
+      const el = raw[i];
+      let p = el.parentElement;
+      let hasSelectedAncestor = false;
+      while (p && p !== document.body) {
+        if (raw.indexOf(p) !== -1) {
+          hasSelectedAncestor = true;
+          break;
+        }
+        p = p.parentElement;
       }
-      const oldCanvas = document.getElementById("ye-dust-canvas");
-      if (oldCanvas) oldCanvas.remove();
+      if (!hasSelectedAncestor) atomic.push(el);
+    }
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const visible = [];
+    for (let i = 0; i < atomic.length; i++) {
+      const el = atomic[i];
+      const cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      if (cs && (cs.display === "none" || cs.visibility === "hidden")) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 10 && r.height > 8 && r.bottom > 54 && r.top < vh + 12 && r.right > 0 && r.left < vw) {
+        visible.push({
+          el: el,
+          rect: r,
+          x: r.left,
+          y: r.top,
+          w: r.width,
+          h: r.height
+        });
+      }
+    }
 
-      const canvas = document.createElement("canvas");
-      canvas.id = "ye-dust-canvas";
-      canvas.className = "ye-dust-canvas";
-      canvas.width = Math.round(vw * dpr);
-      canvas.height = Math.round(vh * dpr);
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.scale(dpr, dpr);
-      document.body.appendChild(canvas);
+    visible.sort(function (a, b) {
+      const dy = a.y - b.y;
+      if (Math.abs(dy) > 28) return dy;
+      return a.x - b.x;
+    });
 
-      const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      const palette = isLight
-        ? ["#1e293b", "#475569", "#e05600", "#ff8533", "#94a3b8"]
-        : ["#f5f7fb", "#cbd5e1", "#ff6400", "#ff964f", "#94a3b8"];
+    return visible;
+  }
 
-      // Sample visible content blocks in viewport so dust rises directly from real text & cards
-      const targets = document.querySelectorAll(
-        "main h1, main h2, main h3, main p, main .btn, main .ledger-item, main .bento-card, main .project-card, main .studio-window"
-      );
-      const rects = [];
-      targets.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.width > 20 && r.height > 10 && r.bottom > 70 && r.top < vh) {
-          rects.push({
-            x: Math.max(8, r.left),
-            y: Math.max(70, r.top),
-            w: Math.min(r.width, vw - 16),
-            h: Math.min(r.height, vh - Math.max(70, r.top))
-          });
-        }
-      });
+  function sampleImageGrid(imgEl) {
+    try {
+      if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return null;
+      const gw = 36;
+      const gh = 24;
+      const off = document.createElement("canvas");
+      off.width = gw;
+      off.height = gh;
+      const octx = off.getContext("2d");
+      if (!octx) return null;
+      octx.drawImage(imgEl, 0, 0, gw, gh);
+      const data = octx.getImageData(0, 0, gw, gh).data;
+      const r = imgEl.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return null;
+      return { data: data, gw: gw, gh: gh, rect: r };
+    } catch (_) {
+      return null;
+    }
+  }
 
-      const count = vw < 640 ? 190 : 280;
-      const particles = [];
-      const dirSign = toRtl ? -1 : 1;
+  function buildItemPalette(el, isLight) {
+    const cls = el.className || "";
+    if (cls.indexOf("btn-primary") !== -1) {
+      return ["#ff6400", "#ff7a1f", "#ff984f", "#ffd1b0", "#ffffff"];
+    }
+    if (cls.indexOf("hero-tag") !== -1) {
+      return isLight
+        ? ["#e05600", "#ff7a1f", "#fed7aa", "#334155"]
+        : ["#ff6400", "#ff964f", "#ffb380", "#cbd5e1"];
+    }
+    if (cls.indexOf("hero-title") !== -1) {
+      return isLight
+        ? ["#0f172a", "#1e293b", "#334155", "#e05600", "#ff7a1f"]
+        : ["#ffffff", "#f1f5f9", "#cbd5e1", "#ff6400", "#ff944d"];
+    }
+    const isTextOnly =
+      cls.indexOf("hero-lead") !== -1 ||
+      cls.indexOf("ledger-item") !== -1 ||
+      cls.indexOf("section-head") !== -1 ||
+      cls.indexOf("loyol-centered-head") !== -1;
+    if (isTextOnly) {
+      return isLight
+        ? ["#0f172a", "#334155", "#64748b", "#e05600"]
+        : ["#f8fafc", "#cbd5e1", "#94a3b8", "#ff7a1f"];
+    }
+    return isLight
+      ? ["#1e293b", "#475569", "#94a3b8", "#cbd5e1", "#e2e8f0", "#e05600"]
+      : ["#f8fafc", "#cbd5e1", "#64748b", "#334155", "#ff6400", "#ff944d"];
+  }
 
-      for (let i = 0; i < count; i++) {
-        let px, py;
-        if (rects.length > 0) {
-          const box = rects[i % rects.length];
-          px = box.x + Math.random() * box.w;
-          py = box.y + Math.random() * box.h;
+  function runSafariDistractionTransition(lang, toRtl) {
+    if (activeSafariCleanup) {
+      activeSafariCleanup(true);
+      activeSafariCleanup = null;
+    }
+
+    if (document.hidden) {
+      applyLanguage(lang);
+      return;
+    }
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const oldItems = collectVisibleSafariItems(vw, vh);
+
+    if (!oldItems.length) {
+      applyLanguage(lang);
+      return;
+    }
+
+    const rootEl = document.documentElement;
+    const isLight = rootEl.getAttribute("data-theme") === "light";
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "ye-dust-canvas";
+    canvas.className = "ye-dust-canvas";
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      applyLanguage(lang);
+      return;
+    }
+    ctx.scale(dpr, dpr);
+    document.body.appendChild(canvas);
+
+    rootEl.classList.add("lang-eroding");
+
+    const maskAngle = toRtl ? 194 : 166;
+    const dirSign = toRtl ? -1 : 1;
+    const itemDur = 340;
+    let maxErodeEnd = itemDur;
+
+    // Measure & assign Safari cascade delay + particle weights per visible item
+    let totalWeight = 0;
+    for (let i = 0; i < oldItems.length; i++) {
+      const it = oldItems[i];
+      const visTop = Math.max(54, it.y);
+      const visBottom = Math.min(vh, it.y + it.h);
+      const visH = Math.max(8, visBottom - visTop);
+      const visW = Math.max(10, Math.min(vw, it.x + it.w) - Math.max(0, it.x));
+      it.visX = Math.max(0, it.x);
+      it.visY = visTop;
+      it.visW = visW;
+      it.visH = visH;
+
+      const normY = Math.max(0, Math.min(1, (visTop - 54) / Math.max(1, vh - 100)));
+      const normX = toRtl
+        ? Math.max(0, Math.min(1, (vw - (it.x + it.w * 0.5)) / Math.max(1, vw)))
+        : Math.max(0, Math.min(1, (it.x + it.w * 0.5) / Math.max(1, vw)));
+
+      it.delay = normY * 115 + normX * 38;
+      it.dur = itemDur;
+      if (it.delay + it.dur > maxErodeEnd) maxErodeEnd = it.delay + it.dur;
+
+      it.weight = Math.max(26, Math.sqrt(visW * visH) * 1.15);
+      totalWeight += it.weight;
+
+      it.palette = buildItemPalette(it.el, isLight);
+      const imgEl = it.el.querySelector ? it.el.querySelector("img") : null;
+      it.imgGrid = imgEl ? sampleImageGrid(imgEl) : null;
+      const cls = it.el.className || "";
+      it.isTextLike =
+        cls.indexOf("hero-title") !== -1 ||
+        cls.indexOf("hero-lead") !== -1 ||
+        cls.indexOf("ledger-item") !== -1 ||
+        cls.indexOf("section-head") !== -1 ||
+        cls.indexOf("loyol-centered-head") !== -1;
+
+      it.el.classList.add("ye-safari-item-anim");
+      it.el.style.willChange = "mask-image, -webkit-mask-image, opacity";
+    }
+
+    // Generate dense fine Safari micro-sand locked 1:1 to each item's moving erosion line
+    const targetTotalParticles = vw < 640 ? 1050 : 1850;
+    const particles = [];
+
+    for (let i = 0; i < oldItems.length; i++) {
+      const it = oldItems[i];
+      const itemCount = Math.max(28, Math.round((it.weight / Math.max(1, totalWeight)) * targetTotalParticles));
+      const cx = it.visX + it.visW * 0.5;
+
+      for (let j = 0; j < itemCount; j++) {
+        let px = it.visX + Math.random() * it.visW;
+        let py;
+        if (it.isTextLike && it.visH > 26) {
+          // Cluster grains along horizontal text lines so letters visibly crumble into sand
+          const lines = Math.max(1, Math.round(it.visH / 24));
+          const lineIdx = Math.floor(Math.random() * lines);
+          const lineCenterY = it.visY + ((lineIdx + 0.52) / lines) * it.visH;
+          py = Math.max(it.visY, Math.min(it.visY + it.visH, lineCenterY + (Math.random() - 0.5) * 13));
         } else {
-          px = Math.random() * vw;
-          py = 80 + Math.random() * (vh - 100);
+          py = it.visY + Math.random() * it.visH;
         }
-        // Stagger particle release cleanly across the screen like Safari Distraction Control
-        const progressX = toRtl ? (vw - px) / vw : px / vw;
+
+        // Normalized position inside the full item rect so particle spawns right on the CSS mask edge
+        const rx = Math.max(0, Math.min(1, (px - it.x) / Math.max(1, it.w)));
+        const ry = Math.max(0, Math.min(1, (py - it.y) / Math.max(1, it.h)));
+        const relPos = toRtl ? ry * 0.84 + (1 - rx) * 0.16 : ry * 0.84 + rx * 0.16;
+        const spawnU = (relPos * 100 + 8) / 126;
+        const spawnDelay = Math.max(0, it.delay + spawnU * it.dur + (Math.random() - 0.5) * 18);
+
+        let color = it.palette[j % it.palette.length];
+        if (it.imgGrid) {
+          const ir = it.imgGrid.rect;
+          if (px >= ir.left && px <= ir.right && py >= ir.top && py <= ir.bottom) {
+            const gx = Math.min(it.imgGrid.gw - 1, Math.max(0, Math.floor(((px - ir.left) / ir.width) * it.imgGrid.gw)));
+            const gy = Math.min(it.imgGrid.gh - 1, Math.max(0, Math.floor(((py - ir.top) / ir.height) * it.imgGrid.gh)));
+            const offIdx = (gy * it.imgGrid.gw + gx) * 4;
+            const d = it.imgGrid.data;
+            if (d[offIdx + 3] > 40) {
+              color = "rgb(" + d[offIdx] + "," + d[offIdx + 1] + "," + d[offIdx + 2] + ")";
+            }
+          }
+        }
+
+        const outward = (px - cx) / Math.max(40, it.visW);
+        const fineRoll = Math.random();
         particles.push({
           x: px,
           y: py,
-          vx: dirSign * (0.55 + Math.random() * 1.45) + (Math.random() - 0.5) * 0.9,
-          vy: -(0.7 + Math.random() * 2.1),
-          size: 1.5 + Math.random() * 2.8,
-          alpha: 0.72 + Math.random() * 0.28,
-          delay: progressX * 120 + Math.random() * 45,
-          life: 440 + Math.random() * 260,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          spin: (Math.random() - 0.5) * 0.14,
-          angle: Math.random() * Math.PI
+          vx: dirSign * (0.22 + Math.random() * 0.85) + outward * 0.55 + (Math.random() - 0.5) * 0.45,
+          vy: -(0.52 + Math.random() * 1.58),
+          size: fineRoll < 0.78 ? 1.0 + Math.random() * 0.85 : 1.85 + Math.random() * 0.65,
+          alpha: 0.78 + Math.random() * 0.22,
+          delay: spawnDelay,
+          life: 380 + Math.random() * 250,
+          color: color,
+          phase: Math.random() * 6.283,
+          curlAmp: 0.16 + Math.random() * 0.34
         });
       }
+    }
 
-      const startTime = performance.now();
-      function tick(now) {
-        const elapsed = now - startTime;
-        ctx.clearRect(0, 0, vw, vh);
-        let alive = 0;
+    let rafId = 0;
+    let backupTimer = 0;
+    let swapped = false;
+    let swapElapsed = 0;
+    let newItems = [];
+    const swapAt = maxErodeEnd + 14;
+    const revealDur = 265;
+    let maxRevealEnd = revealDur;
 
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const t = elapsed - p.delay;
-          if (t < 0) {
-            alive++;
-            continue;
+    function finishAndClean(applyIfPending) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (backupTimer) {
+        clearTimeout(backupTimer);
+        backupTimer = 0;
+      }
+      for (let i = 0; i < oldItems.length; i++) {
+        clearSafariItemStyle(oldItems[i].el);
+      }
+      for (let i = 0; i < newItems.length; i++) {
+        clearSafariItemStyle(newItems[i].el);
+      }
+      rootEl.classList.remove("lang-eroding");
+      rootEl.classList.remove("lang-swapping");
+      if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      if (applyIfPending && !swapped) {
+        swapped = true;
+        applyLanguage(lang);
+      }
+      if (activeSafariCleanup === finishAndClean) {
+        activeSafariCleanup = null;
+      }
+    }
+
+    activeSafariCleanup = finishAndClean;
+    backupTimer = setTimeout(function () {
+      finishAndClean(true);
+    }, 1500);
+
+    const startTime = performance.now ? performance.now() : Date.now();
+
+    function tick(now) {
+      const current = now || Date.now();
+      const elapsed = current - startTime;
+
+      // Phase 1: Erode each visible old item across itself into fine pixel-dust
+      if (!swapped) {
+        for (let i = 0; i < oldItems.length; i++) {
+          const it = oldItems[i];
+          const local = elapsed - it.delay;
+          if (local <= 0) continue;
+          const u = local / it.dur;
+          if (u >= 1) {
+            it.el.style.opacity = "0";
+          } else {
+            const cut0 = (u * 126 - 24).toFixed(1);
+            const cut1 = (u * 126 - 13).toFixed(1);
+            const cut2 = (u * 126 - 1).toFixed(1);
+            const grad =
+              "linear-gradient(" +
+              maskAngle +
+              "deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) " +
+              cut0 +
+              "%, rgba(0,0,0,0.38) " +
+              cut1 +
+              "%, rgba(0,0,0,1) " +
+              cut2 +
+              "%, rgba(0,0,0,1) 100%)";
+            it.el.style.webkitMaskImage = grad;
+            it.el.style.maskImage = grad;
           }
-          const k = t / p.life;
-          if (k >= 1) continue;
-          alive++;
-
-          // Smooth swirling upward drift & gentle pixel evaporation
-          p.x += p.vx;
-          p.y += p.vy - k * 0.45;
-          p.vx *= 0.992;
-          p.angle += p.spin;
-
-          const curAlpha = p.alpha * (1 - k) * (1 - k);
-          const curSize = p.size * (1 - k * 0.45);
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, curAlpha);
-          ctx.fillStyle = p.color;
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.fillRect(-curSize / 2, -curSize / 2, curSize, curSize);
-          ctx.restore();
         }
 
-        if (alive > 0 && elapsed < 920) {
-          activeDustRaf = requestAnimationFrame(tick);
-        } else {
-          activeDustRaf = null;
-          canvas.remove();
+        if (elapsed >= swapAt) {
+          swapped = true;
+          swapElapsed = elapsed;
+          rootEl.classList.add("lang-swapping");
+          for (let i = 0; i < oldItems.length; i++) {
+            clearSafariItemStyle(oldItems[i].el);
+          }
+          applyLanguage(lang);
+
+          newItems = collectVisibleSafariItems(vw, vh);
+          maxRevealEnd = revealDur;
+          for (let i = 0; i < newItems.length; i++) {
+            const nit = newItems[i];
+            const normY = Math.max(0, Math.min(1, (Math.max(54, nit.y) - 54) / Math.max(1, vh - 100)));
+            nit.delay = normY * 95;
+            nit.dur = revealDur;
+            nit.done = false;
+            if (nit.delay + nit.dur > maxRevealEnd) maxRevealEnd = nit.delay + nit.dur;
+            nit.el.classList.add("ye-safari-item-anim");
+            nit.el.style.opacity = "0";
+            nit.el.style.transform = "translate3d(0, 4px, 0)";
+            nit.el.style.willChange = "mask-image, -webkit-mask-image, opacity, transform";
+          }
+          rootEl.classList.remove("lang-swapping");
+          rootEl.classList.remove("lang-eroding");
+        }
+      } else {
+        // Phase 2: Condense new language items smoothly into view item-by-item
+        const revElapsed = elapsed - swapElapsed;
+        const revAngle = toRtl ? 194 : 166;
+        for (let i = 0; i < newItems.length; i++) {
+          const nit = newItems[i];
+          if (nit.done) continue;
+          const local = revElapsed - nit.delay;
+          if (local <= 0) continue;
+          const u = local / nit.dur;
+          if (u >= 1) {
+            nit.done = true;
+            clearSafariItemStyle(nit.el);
+          } else {
+            const ease = 1 - Math.pow(1 - u, 3);
+            const cut0 = (ease * 128 - 26).toFixed(1);
+            const cut1 = (ease * 128 - 10).toFixed(1);
+            const cut2 = (ease * 128 + 4).toFixed(1);
+            const grad =
+              "linear-gradient(" +
+              revAngle +
+              "deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) " +
+              cut0 +
+              "%, rgba(0,0,0,0.45) " +
+              cut1 +
+              "%, rgba(0,0,0,0) " +
+              cut2 +
+              "%, rgba(0,0,0,0) 100%)";
+            nit.el.style.opacity = "1";
+            nit.el.style.webkitMaskImage = grad;
+            nit.el.style.maskImage = grad;
+            nit.el.style.transform = "translate3d(0, " + ((1 - ease) * 4).toFixed(2) + "px, 0)";
+          }
         }
       }
 
-      activeDustRaf = requestAnimationFrame(tick);
-    } catch (_) {}
+      // Render fine Safari pixel-sand cloud with gentle upward drift & curl turbulence
+      ctx.clearRect(0, 0, vw, vh);
+      let aliveParticles = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const t = elapsed - p.delay;
+        if (t < 0) {
+          aliveParticles++;
+          continue;
+        }
+        const k = t / p.life;
+        if (k >= 1) continue;
+        aliveParticles++;
+
+        // Ramp detachment velocity smoothly over the first 55ms so sand lifts organically off the edge
+        const detachRamp = t < 55 ? t / 55 : 1;
+        const curl = Math.sin(t * 0.014 + p.phase) * p.curlAmp;
+        p.x += (p.vx + curl) * detachRamp;
+        p.y += (p.vy - k * 0.32) * detachRamp;
+        p.vx *= 0.993;
+
+        const fade = Math.pow(1 - k, 1.55);
+        const curSize = p.size * (1 - k * 0.35);
+        ctx.globalAlpha = Math.max(0, p.alpha * fade);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - curSize * 0.5, p.y - curSize * 0.5, curSize, curSize);
+      }
+
+      const revealFinished = swapped && elapsed - swapElapsed >= maxRevealEnd + 20;
+      if ((aliveParticles > 0 || !revealFinished) && elapsed < 1350) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        finishAndClean(true);
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
   }
 
   function switchLanguageSmooth(lang) {
@@ -814,7 +1141,7 @@
     const toRtl = window.YE_I18N[lang].dir === "rtl";
 
     // Immediate glide of the Liquid Glass language pill
-    document.querySelectorAll(".lang-btn").forEach((b) => {
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-lang") === lang);
     });
     try {
@@ -823,27 +1150,11 @@
       }
     } catch (_) {}
 
-    // Safari 18 "Hide Distracting Items" particle-dust disintegration!
-    launchSafariDustEffect(toRtl);
-
-    const rootEl = document.documentElement;
-    if (langSwitchTimer) clearTimeout(langSwitchTimer);
-
-    rootEl.classList.remove("lang-poof-in");
-    rootEl.classList.add("lang-poof-out");
-
-    langSwitchTimer = setTimeout(() => {
-      langSwitchTimer = null;
+    try {
+      runSafariDistractionTransition(lang, toRtl);
+    } catch (_) {
       applyLanguage(lang);
-      rootEl.classList.remove("lang-poof-out");
-      rootEl.classList.add("lang-poof-in");
-      void rootEl.offsetWidth;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          rootEl.classList.remove("lang-poof-in");
-        });
-      });
-    }, 185);
+    }
   }
 
   window.YE_SET_LANG = switchLanguageSmooth;

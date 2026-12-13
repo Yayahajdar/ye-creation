@@ -157,28 +157,22 @@ section,
   overflow-x: clip;
 }
 
-/* Safari 18 "Hide Distracting Items" Particle-Dust Disintegration Transition */
-main,
-.footer {
-  transition:
-    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+/* Safari 18 "Hide Distracting Items" Per-Item Erosion & Particle-Dust Disintegration */
+.ye-safari-item-anim {
+  transition: none !important;
 }
 
-html.lang-poof-out main,
-html.lang-poof-out .footer {
-  opacity: 0;
-  filter: blur(3px);
-  transition:
-    opacity 0.2s ease-out,
-    filter 0.2s ease-out;
+html.lang-eroding .hero-ledger,
+html.lang-eroding .section-alt,
+html.lang-eroding .footer {
+  border-color: transparent !important;
+  transition: border-color 0.28s ease !important;
 }
 
-html.lang-poof-in main,
-html.lang-poof-in .footer {
-  opacity: 0;
-  filter: blur(2px);
-  transition: none;
+html.lang-swapping main,
+html.lang-swapping .footer {
+  opacity: 0 !important;
+  transition: none !important;
 }
 
 .ye-dust-canvas {
@@ -187,7 +181,7 @@ html.lang-poof-in .footer {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 970;
+  z-index: 115;
 }
 
 /* Prevent any CSS Grid child from pushing viewport wider than 100vw on mobile/RTL */
