@@ -516,7 +516,15 @@ html[data-theme="light"] .nav-liquid-pill {
 }
 
 .nav-links a:hover {
-  color: var(--heading);
+  color: var(--orange);
+}
+
+.nav-links a.active:hover {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .nav-links a.active:hover {
+  color: var(--orange);
 }
 
 .nav-links a:active {

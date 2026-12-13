@@ -1153,14 +1153,6 @@
     }
 
     navItems.forEach((link) => {
-      link.addEventListener("mouseenter", () => {
-        hoveredLink = link;
-        positionNavPill(link);
-      });
-      link.addEventListener("focus", () => {
-        hoveredLink = link;
-        positionNavPill(link);
-      });
       link.addEventListener("click", () => {
         hoveredLink = null;
         setActiveSection(link);
@@ -1169,11 +1161,6 @@
     });
 
     if (navList) {
-      navList.addEventListener("mouseleave", () => {
-        hoveredLink = null;
-        positionNavPill(activeLink);
-      });
-
       // iOS 27 Mobile Touch-Scrubbing: Liquid Glass Pill Follows Finger Smoothly
       let touchTargetLink = null;
       let touchMoved = false;
