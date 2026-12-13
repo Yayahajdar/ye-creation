@@ -2025,9 +2025,10 @@ html[dir="rtl"] .hero-title {
   right: 24px;
   left: auto;
   z-index: 950;
+  touch-action: none;
 }
 
-html[dir="rtl"] .ye-chatbot {
+html[dir="rtl"] .ye-chatbot:not(.is-moved) {
   right: auto;
   left: 24px;
 }
@@ -2035,28 +2036,50 @@ html[dir="rtl"] .ye-chatbot {
 .ye-chat-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   background: linear-gradient(135deg, rgba(255, 138, 56, 0.95) 0%, rgba(255, 100, 0, 0.93) 56%, rgba(208, 76, 0, 0.96) 100%);
   backdrop-filter: blur(18px) saturate(175%);
   -webkit-backdrop-filter: blur(18px) saturate(175%);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: var(--r-pill);
-  padding: 0.78rem 1.28rem;
+  padding: 0.76rem 1.24rem 0.76rem 0.98rem;
   font-weight: 800;
   font-size: 0.88rem;
-  cursor: pointer;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
   position: relative;
   animation: ye-assistant-float 3.4s ease-in-out infinite;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   will-change: transform;
+}
+
+.ye-drag-grip {
+  font-size: 0.92rem;
+  line-height: 1;
+  opacity: 0.72;
+  letter-spacing: -1px;
+  margin-inline-end: 0.1rem;
 }
 
 .ye-chat-toggle:hover,
 .ye-chat-panel.open ~ .ye-chat-toggle {
   animation-play-state: paused;
-  transform: translateY(-4px) scale(1.03);
+  transform: translateY(-3px) scale(1.02);
   filter: brightness(1.05);
+}
+
+.ye-chatbot.is-dragging .ye-chat-toggle {
+  animation: none;
+  cursor: grabbing;
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 8px rgba(255, 100, 0, 0.2),
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  transition: none;
 }
 
 .ye-chat-unread {
@@ -2116,6 +2139,14 @@ html[dir="rtl"] .ye-chat-panel {
   padding: 0.85rem 1rem;
   background: var(--glass-subsurface);
   border-bottom: 1px solid var(--border);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.ye-chatbot.is-dragging .ye-chat-header {
+  cursor: grabbing;
 }
 
 .ye-chat-header-info {
@@ -2391,12 +2422,12 @@ html[dir="rtl"] .ye-chat-panel {
     max-width: none;
   }
 
-  .ye-chatbot {
+  .ye-chatbot:not(.is-moved) {
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     right: 16px;
   }
 
-  html[dir="rtl"] .ye-chatbot {
+  html[dir="rtl"] .ye-chatbot:not(.is-moved) {
     right: auto;
     left: 16px;
   }

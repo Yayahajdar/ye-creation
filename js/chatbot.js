@@ -384,10 +384,153 @@
       }, 340);
     }
 
-    toggleBtn.addEventListener("click", () => {
+    const headerEl = panel.querySelector(".ye-chat-header");
+    let suppressNextClick = false;
+
+    function updatePanelPlacement() {
+      const btnRect = toggleBtn.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const panelWidth = Math.min(385, vw - 24);
+      const margin = 12;
+
+      // Vertical: open downward if button is in the upper half, otherwise upward
+      const centerY = btnRect.top + btnRect.height / 2;
+      if (centerY < vh * 0.5) {
+        panel.style.bottom = "auto";
+        panel.style.top = (btnRect.height + 12) + "px";
+        panel.style.maxHeight = Math.max(240, Math.min(520, vh - btnRect.bottom - 24)) + "px";
+      } else {
+        panel.style.top = "auto";
+        panel.style.bottom = (btnRect.height + 12) + "px";
+        panel.style.maxHeight = Math.max(240, Math.min(520, btnRect.top - 24)) + "px";
+      }
+
+      // Horizontal: compute left offset relative to root so panel always stays inside viewport
+      const centerX = btnRect.left + btnRect.width / 2;
+      let desiredViewportLeft = centerX >= vw / 2
+        ? btnRect.right - panelWidth
+        : btnRect.left;
+      desiredViewportLeft = Math.max(margin, Math.min(vw - panelWidth - margin, desiredViewportLeft));
+
+      panel.style.right = "auto";
+      panel.style.left = Math.round(desiredViewportLeft - btnRect.left) + "px";
+    }
+
+    function clampRootToViewport() {
+      if (!root.classList.contains("is-moved")) return;
+      const rect = toggleBtn.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pad = 10;
+      const curLeft = parseFloat(root.style.left) || rect.left;
+      const curTop = parseFloat(root.style.top) || rect.top;
+      const nextLeft = Math.max(pad, Math.min(vw - rect.width - pad, curLeft));
+      const nextTop = Math.max(pad, Math.min(vh - rect.height - pad, curTop));
+      root.style.left = Math.round(nextLeft) + "px";
+      root.style.top = Math.round(nextTop) + "px";
+      if (panel.classList.contains("open")) updatePanelPlacement();
+    }
+
+    function attachDragHandle(handleEl) {
+      if (!handleEl) return;
+      let activePointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let originLeft = 0;
+      let originTop = 0;
+      let btnW = 0;
+      let btnH = 0;
+      let didDrag = false;
+
+      handleEl.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        if (e.target && e.target.closest("#ye-chat-close")) return;
+
+        const rect = toggleBtn.getBoundingClientRect();
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        originLeft = rect.left;
+        originTop = rect.top;
+        btnW = rect.width;
+        btnH = rect.height;
+        didDrag = false;
+
+        try {
+          handleEl.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      });
+
+      handleEl.addEventListener("pointermove", (e) => {
+        if (activePointerId === null || e.pointerId !== activePointerId) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!didDrag && Math.hypot(dx, dy) > 6) {
+          didDrag = true;
+          root.classList.add("is-moved", "is-dragging");
+        }
+
+        if (!didDrag) return;
+        e.preventDefault();
+
+        const pad = 10;
+        const maxLeft = Math.max(pad, window.innerWidth - btnW - pad);
+        const maxTop = Math.max(pad, window.innerHeight - btnH - pad);
+        const nextLeft = Math.max(pad, Math.min(maxLeft, originLeft + dx));
+        const nextTop = Math.max(pad, Math.min(maxTop, originTop + dy));
+
+        root.style.right = "auto";
+        root.style.bottom = "auto";
+        root.style.left = Math.round(nextLeft) + "px";
+        root.style.top = Math.round(nextTop) + "px";
+
+        if (panel.classList.contains("open")) {
+          updatePanelPlacement();
+        }
+      });
+
+      function finishPointer(e) {
+        if (activePointerId === null || (e && e.pointerId !== activePointerId)) return;
+        try {
+          handleEl.releasePointerCapture(activePointerId);
+        } catch (_) {}
+        activePointerId = null;
+        root.classList.remove("is-dragging");
+
+        if (didDrag) {
+          suppressNextClick = true;
+          setTimeout(() => {
+            suppressNextClick = false;
+          }, 160);
+          if (panel.classList.contains("open")) {
+            updatePanelPlacement();
+          }
+        }
+      }
+
+      handleEl.addEventListener("pointerup", finishPointer);
+      handleEl.addEventListener("pointercancel", finishPointer);
+    }
+
+    attachDragHandle(toggleBtn);
+    attachDragHandle(headerEl);
+    window.addEventListener("resize", () => {
+      clampRootToViewport();
+      if (panel.classList.contains("open")) updatePanelPlacement();
+    });
+
+    toggleBtn.addEventListener("click", (e) => {
+      if (suppressNextClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       const isOpen = panel.classList.toggle("open");
       if (badge) badge.style.display = "none";
       if (isOpen) {
+        updatePanelPlacement();
         setTimeout(() => input.focus(), 120);
       }
     });
