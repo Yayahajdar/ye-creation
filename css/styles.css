@@ -157,126 +157,65 @@ section,
   overflow-x: clip;
 }
 
-/* VisionOS / iOS 27 Liquid-Glass Wave Curtain + Directional Glide on Language Switch */
-.lang-wave-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 980;
-  pointer-events: none;
-  opacity: 0;
-  overflow: hidden;
+/* Apple-Style Spatial Depth Cross-Dissolve (View Transitions API + Graceful Fallback) */
+.nav-wrap {
+  view-transition-name: ye-navbar;
 }
 
-.lang-wave-curtain::before {
-  content: "";
-  position: absolute;
-  top: -15%;
-  bottom: -15%;
-  width: 68vw;
-  min-width: 320px;
-  left: -75vw;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 118, 36, 0.14) 24%,
-    rgba(255, 255, 255, 0.24) 48%,
-    rgba(255, 134, 54, 0.22) 64%,
-    transparent 100%
-  );
-  backdrop-filter: blur(18px) saturate(210%);
-  -webkit-backdrop-filter: blur(18px) saturate(210%);
-  transform: skewX(-12deg) translate3d(0, 0, 0);
-  will-change: transform, opacity;
+.ye-chatbot {
+  view-transition-name: ye-assistant;
 }
 
-html[data-theme="light"] .lang-wave-curtain::before {
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 128, 48, 0.16) 24%,
-    rgba(255, 255, 255, 0.65) 50%,
-    rgba(255, 128, 48, 0.18) 68%,
-    transparent 100%
-  );
+@keyframes ye-apple-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.988);
+  }
 }
 
-@keyframes ye-wave-ltr {
-  0% { transform: skewX(-12deg) translate3d(0, 0, 0); opacity: 0; }
-  22% { opacity: 1; }
-  78% { opacity: 1; }
-  100% { transform: skewX(-12deg) translate3d(190vw, 0, 0); opacity: 0; }
+@keyframes ye-apple-in {
+  from {
+    opacity: 0;
+    transform: scale(1.012);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-@keyframes ye-wave-rtl {
-  0% { transform: skewX(12deg) translate3d(190vw, 0, 0); opacity: 0; }
-  22% { opacity: 1; }
-  78% { opacity: 1; }
-  100% { transform: skewX(12deg) translate3d(0, 0, 0); opacity: 0; }
+::view-transition-old(root) {
+  animation: ye-apple-out 0.3s cubic-bezier(0.28, 0.11, 0.32, 1) both;
 }
 
-.lang-wave-curtain.sweep-ltr,
-.lang-wave-curtain.sweep-rtl {
-  opacity: 1;
+::view-transition-new(root) {
+  animation: ye-apple-in 0.36s cubic-bezier(0.28, 0.11, 0.32, 1) both;
 }
 
-.lang-wave-curtain.sweep-ltr::before {
-  animation: ye-wave-ltr 0.58s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
+::view-transition-old(ye-navbar),
+::view-transition-new(ye-navbar),
+::view-transition-old(ye-assistant),
+::view-transition-new(ye-assistant) {
+  animation: none;
 }
 
-.lang-wave-curtain.sweep-rtl::before {
-  animation: ye-wave-rtl 0.58s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
-}
-
+/* Fallback for browsers without View Transitions API */
 main,
 .footer {
   transition:
-    opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, filter, transform;
+    opacity 0.32s cubic-bezier(0.28, 0.11, 0.32, 1),
+    transform 0.34s cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
-html.lang-switching-ltr main,
-html.lang-switching-ltr .footer {
-  opacity: 0.22;
-  filter: blur(4px);
-  transform: translate3d(8px, 0, 0) scale(0.996);
-  transition-duration: 0.16s;
-  transition-timing-function: ease-out;
-}
-
-html.lang-switching-rtl main,
-html.lang-switching-rtl .footer {
-  opacity: 0.22;
-  filter: blur(4px);
-  transform: translate3d(-8px, 0, 0) scale(0.996);
-  transition-duration: 0.16s;
-  transition-timing-function: ease-out;
-}
-
-html.lang-prep-ltr main,
-html.lang-prep-ltr .footer {
+html.lang-apple-fade main,
+html.lang-apple-fade .footer {
   opacity: 0;
-  filter: blur(8px);
-  transform: translate3d(-8px, 5px, 0) scale(0.996);
-  transition: none;
-}
-
-html.lang-prep-rtl main,
-html.lang-prep-rtl .footer {
-  opacity: 0;
-  filter: blur(8px);
-  transform: translate3d(8px, 5px, 0) scale(0.996);
-  transition: none;
-}
-
-@keyframes ye-switcher-glow {
-  0% { box-shadow: 0 0 0 0 rgba(255, 100, 0, 0.45); }
-  100% { box-shadow: 0 0 0 12px rgba(255, 100, 0, 0); }
-}
-
-.lang-switcher.is-pulsing {
-  animation: ye-switcher-glow 0.46s ease-out;
+  transform: scale(0.992);
+  transition-duration: 0.14s;
 }
 
 /* Prevent any CSS Grid child from pushing viewport wider than 100vw on mobile/RTL */
