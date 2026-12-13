@@ -659,6 +659,9 @@
     if (typeof window.YE_SYNC_CHATBOT_LANG === "function") {
       window.YE_SYNC_CHATBOT_LANG(lang);
     }
+    if (typeof window.YE_SYNC_NAV_PILLS === "function") {
+      requestAnimationFrame(() => window.YE_SYNC_NAV_PILLS());
+    }
   }
 
   /* ==========================================================================
@@ -743,9 +746,164 @@
     });
   }
 
+  function initNavigationFluidSpy() {
+    const navList = document.getElementById("nav-links");
+    const langSwitcher = document.querySelector(".lang-switcher");
+    let navPill = null;
+    let langPill = null;
+    let activeLink = null;
+    let hoveredLink = null;
+
+    if (navList) {
+      navPill = document.createElement("span");
+      navPill.className = "nav-liquid-pill";
+      navPill.setAttribute("aria-hidden", "true");
+      navList.insertBefore(navPill, navList.firstChild);
+    }
+
+    if (langSwitcher) {
+      langPill = document.createElement("span");
+      langPill.className = "lang-liquid-pill";
+      langPill.setAttribute("aria-hidden", "true");
+      langSwitcher.insertBefore(langPill, langSwitcher.firstChild);
+      langSwitcher.classList.add("has-pill");
+    }
+
+    const navItems = navList
+      ? Array.from(navList.querySelectorAll('a[href^="#"]'))
+      : [];
+    const trackedSections = navItems
+      .map((link) => {
+        const id = (link.getAttribute("href") || "").slice(1);
+        const sec = id ? document.getElementById(id) : null;
+        return sec ? { id, link, sec } : null;
+      })
+      .filter(Boolean);
+
+    function positionNavPill(targetLink) {
+      if (!navPill || !navList) return;
+      if (!targetLink || window.innerWidth <= 820) {
+        navPill.style.opacity = "0";
+        return;
+      }
+      const listRect = navList.getBoundingClientRect();
+      const linkRect = targetLink.getBoundingClientRect();
+      if (!linkRect.width || !linkRect.height) return;
+
+      const offsetX = linkRect.left - listRect.left;
+      const offsetY = linkRect.top - listRect.top;
+      navPill.style.width = Math.round(linkRect.width) + "px";
+      navPill.style.height = Math.round(linkRect.height) + "px";
+      navPill.style.transform = `translate3d(${Math.round(offsetX)}px, ${Math.round(offsetY)}px, 0)`;
+      navPill.style.opacity = "1";
+    }
+
+    function positionLangPill() {
+      if (!langPill || !langSwitcher) return;
+      const activeLangBtn = langSwitcher.querySelector(".lang-btn.active");
+      if (!activeLangBtn) return;
+      const swRect = langSwitcher.getBoundingClientRect();
+      const btnRect = activeLangBtn.getBoundingClientRect();
+      if (!btnRect.width) return;
+
+      const offsetX = btnRect.left - swRect.left;
+      langPill.style.width = Math.round(btnRect.width) + "px";
+      langPill.style.transform = `translate3d(${Math.round(offsetX)}px, 0, 0)`;
+      langPill.style.opacity = "1";
+    }
+
+    function setActiveSection(nextLink) {
+      if (activeLink === nextLink) return;
+      navItems.forEach((a) => {
+        const isAct = a === nextLink;
+        a.classList.toggle("active", isAct);
+        if (isAct) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+      activeLink = nextLink;
+      if (!hoveredLink) positionNavPill(activeLink);
+    }
+
+    function computeActiveFromScroll() {
+      if (!trackedSections.length) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+
+      // Near bottom of page -> highlight Contact
+      if (scrollY + winHeight >= docHeight - 60) {
+        setActiveSection(trackedSections[trackedSections.length - 1].link);
+        return;
+      }
+
+      const probeY = scrollY + Math.min(220, winHeight * 0.32);
+      let current = trackedSections[0].link;
+
+      for (const item of trackedSections) {
+        const top = item.sec.getBoundingClientRect().top + scrollY;
+        if (probeY >= top - 24) {
+          current = item.link;
+        }
+      }
+      setActiveSection(current);
+    }
+
+    navItems.forEach((link) => {
+      link.addEventListener("mouseenter", () => {
+        hoveredLink = link;
+        positionNavPill(link);
+      });
+      link.addEventListener("focus", () => {
+        hoveredLink = link;
+        positionNavPill(link);
+      });
+      link.addEventListener("click", () => {
+        hoveredLink = null;
+        setActiveSection(link);
+        positionNavPill(link);
+      });
+    });
+
+    if (navList) {
+      navList.addEventListener("mouseleave", () => {
+        hoveredLink = null;
+        positionNavPill(activeLink);
+      });
+    }
+
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          computeActiveFromScroll();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+
+    function syncAllPills() {
+      positionNavPill(hoveredLink || activeLink);
+      positionLangPill();
+    }
+
+    window.YE_SYNC_NAV_PILLS = syncAllPills;
+    window.addEventListener("resize", syncAllPills);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAllPills).catch(() => {});
+    }
+
+    computeActiveFromScroll();
+    requestAnimationFrame(syncAllPills);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initThemeToggle();
     initLoyolCinemaPlayer();
+    initNavigationFluidSpy();
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
