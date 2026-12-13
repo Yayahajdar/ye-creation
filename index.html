@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YE Creation — Studio indépendant Web &amp; Automatisation IA | Blois</title>
   <meta name="description" content="YE Creation — Ahmed Yahya HAJ DARWISH (Entrepreneur individuel, SIREN 134 124 387, Blois 41000) : création de sites web, applications métier et automatisation AutoML." />
-  <link rel="icon" type="image/svg+xml" href="assets/logo-ye.svg" />
+  <link rel="icon" type="image/png" href="assets/ye-creation-mark.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=15" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
 </head>
 <body>
   <div class="atelier-backdrop" aria-hidden="true"></div>
@@ -22,7 +22,7 @@
   <div class="nav-wrap">
     <header class="navbar">
       <a href="#top" class="brand" aria-label="YE Creation">
-        <img src="assets/logo-ye.svg" alt="YE Creation" class="brand-logo" />
+        <img src="assets/ye-creation-mark.png" alt="YE Creation" class="brand-logo" />
         <span class="brand-title"><span>YE</span> CREATION</span>
       </a>
 
@@ -68,9 +68,18 @@
          Hero — Editorial Split + Hairline Ledger
          ==================================================================== -->
     <section class="hero">
+      <div class="container">
+        <!-- Modern Top Brand Identity Showcase -->
+        <div class="hero-brand-bar">
+          <div class="hero-brand-plaque">
+            <img src="assets/ye-creation-logo-full.png" alt="YE Creation — Digital &amp; AI Solutions" class="hero-brand-img" />
+          </div>
+          <span class="hero-tag" id="hero-badge">Studio indépendant • Blois (41000) &amp; à distance</span>
+        </div>
+      </div>
+
       <div class="container hero-layout">
         <div>
-          <span class="hero-tag" id="hero-badge">Studio indépendant • Blois (41000) &amp; à distance</span>
           <h1 class="hero-title">
             <span id="hero-title-prefix">Des sites web clairs et des</span>
             <span class="accent" id="hero-title-highlight">automatisations qui font gagner du temps</span>
@@ -689,7 +698,7 @@
     <div class="ye-chat-panel" id="ye-chat-panel" role="dialog" aria-label="Assistant YE Creation">
       <div class="ye-chat-header">
         <div class="ye-chat-header-info">
-          <img src="assets/logo-ye.svg" alt="YE Creation" class="ye-chat-avatar" />
+          <img src="assets/ye-creation-mark.png" alt="YE Creation" class="ye-chat-avatar" />
           <div>
             <div class="ye-chat-title" id="ye-chat-title">Assistant YE Creation</div>
             <div class="ye-chat-status" id="ye-chat-status">Studio indépendant • FR / AR / EN</div>
@@ -707,19 +716,38 @@
       </form>
     </div>
 
-    <button type="button" class="ye-chat-toggle" id="ye-chat-toggle" aria-label="Ouvrir ou déplacer l'assistant" title="Cliquer pour ouvrir • Glisser pour déplacer">
-      <span class="ye-drag-grip" aria-hidden="true">⋮⋮</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </svg>
-      <span id="ye-chat-launcher-lbl">Assistant</span>
+    <button type="button" class="ye-chat-toggle" id="ye-chat-toggle" aria-label="Ouvrir ou déplacer l'assistant YE Creation" title="Cliquer pour ouvrir • Glisser pour déplacer">
+      <span class="ye-assistant-shell" aria-hidden="true">
+        <svg class="ye-assistant-headset" viewBox="0 0 80 80" fill="none">
+          <!-- Sculpted AI Assistant Headset Arch & Ear Nodes -->
+          <path d="M13 42C13 24.8 25.1 12 40 12C54.9 12 67 24.8 67 42" stroke="url(#yeHeadsetGrad)" stroke-width="3.6" stroke-linecap="round" />
+          <rect x="6" y="34" width="9" height="17" rx="4.5" fill="url(#yeHeadsetGrad)" />
+          <rect x="65" y="34" width="9" height="17" rx="4.5" fill="url(#yeHeadsetGrad)" />
+          <path d="M67 50C65.5 59.5 58 64.5 47 65.5" stroke="url(#yeHeadsetGrad)" stroke-width="3" stroke-linecap="round" />
+          <circle cx="44" cy="65.5" r="3.4" fill="#ff8533" />
+          <!-- AI Sparkle -->
+          <path d="M62 15L63.8 19.2L68 21L63.8 22.8L62 27L60.2 22.8L56 21L60.2 19.2L62 15Z" fill="#ff9e57" />
+          <defs>
+            <linearGradient id="yeHeadsetGrad" x1="8" y1="12" x2="72" y2="66" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffb06b" />
+              <stop offset="0.52" stop-color="#ff6400" />
+              <stop offset="1" stop-color="#d45000" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="ye-assistant-core">
+          <img src="assets/ye-creation-mark.png" alt="YE Creation Assistant" class="ye-assistant-logo" />
+        </span>
+        <span class="ye-assistant-online"></span>
+      </span>
+      <span id="ye-chat-launcher-lbl" class="ye-assistant-tip">Assistant</span>
       <span class="ye-chat-unread" id="ye-chat-unread">1</span>
     </button>
   </div>
 
-  <script src="js/i18n.js?v=15"></script>
-  <script src="js/projects-data.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
-  <script src="js/chatbot.js?v=15"></script>
+  <script src="js/i18n.js?v=16"></script>
+  <script src="js/projects-data.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+  <script src="js/chatbot.js?v=16"></script>
 </body>
 </html>
