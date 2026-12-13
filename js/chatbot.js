@@ -10,8 +10,8 @@
       .replace(/[\u064B-\u065F\u0670]/g, "")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^\p{L}\p{N}\s+#/-]/gu, " ")
-      .replace(/\bال(?=[\u0600-\u06FF]{3,})/g, "")
+      .replace(/[^a-z0-9\u0600-\u06FF\s+#/-]/g, " ")
+      .replace(/(^|\s)ال(?=[\u0600-\u06FF]{3,})/g, "$1")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -732,7 +732,7 @@
 
     // Expose language sync hook for app.js
     window.YE_SYNC_CHATBOT_LANG = function (lang) {
-      const d = window.YE_I18N?.[lang]?.chatbot;
+      const d = window.YE_I18N && window.YE_I18N[lang] && window.YE_I18N[lang].chatbot;
       if (!d) return;
 
       const titleEl = document.getElementById("ye-chat-title");

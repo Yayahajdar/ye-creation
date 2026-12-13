@@ -467,7 +467,7 @@
     const bodyEl = document.getElementById("legal-modal-body");
     const closeBtn = document.getElementById("legal-close-btn");
     const d = window.YE_I18N[currentLang];
-    if (!modal || !d?.legal) return;
+    if (!modal || !d || !d.legal) return;
 
     if (type === "privacy") {
       if (titleEl) titleEl.textContent = d.legal.privacyTitle;
@@ -656,13 +656,22 @@
     updateEtlSim();
     updateSmartHomeSim();
     updateOcrVocalSim();
-    if (typeof window.YE_SYNC_CHATBOT_LANG === "function") {
-      window.YE_SYNC_CHATBOT_LANG(lang);
-    }
-    if (typeof window.YE_SYNC_NAV_PILLS === "function") {
-      requestAnimationFrame(() => window.YE_SYNC_NAV_PILLS());
-    }
+    try {
+      if (typeof window.YE_SYNC_CHATBOT_LANG === "function") {
+        window.YE_SYNC_CHATBOT_LANG(lang);
+      }
+    } catch (_) {}
+    try {
+      if (typeof window.YE_SYNC_NAV_PILLS === "function") {
+        requestAnimationFrame(function () {
+          try { window.YE_SYNC_NAV_PILLS(); } catch (_) {}
+        });
+      }
+    } catch (_) {}
+    try { localStorage.setItem("ye-lang", lang); } catch (_) {}
   }
+
+  window.YE_SET_LANG = applyLanguage;
 
   /* ==========================================================================
      Video Player & Theme Toggle Init
@@ -685,7 +694,8 @@
       if (fill) fill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
       if (timeEl) timeEl.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
 
-      const chapters = window.YE_I18N[currentLang]?.loyol?.chapters || [];
+      const langDict = window.YE_I18N && window.YE_I18N[currentLang];
+      const chapters = (langDict && langDict.loyol && langDict.loyol.chapters) || [];
       let activeIdx = 0;
       for (let i = 0; i < chapters.length; i++) {
         if (cur >= chapters[i].time - 0.15) activeIdx = i;
@@ -996,13 +1006,17 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initThemeToggle();
-    initLoyolCinemaPlayer();
-    initNavigationFluidSpy();
-    initCraftMicroDetails();
+    try { initThemeToggle(); } catch (_) {}
+    try { initLoyolCinemaPlayer(); } catch (_) {}
+    try { initNavigationFluidSpy(); } catch (_) {}
+    try { initCraftMicroDetails(); } catch (_) {}
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetLang = btn.getAttribute("data-lang");
+        if (targetLang) applyLanguage(targetLang);
+      });
     });
 
     const mobileBtn = document.getElementById("mobile-toggle");
@@ -1112,12 +1126,17 @@
     const copyBtn = document.getElementById("f-copy-btn");
     const feedback = document.getElementById("form-feedback");
 
+    function getVal(id, fallback) {
+      const el = document.getElementById(id);
+      return el && el.value ? el.value : fallback;
+    }
+
     function buildProjectBrief() {
-      const name = (document.getElementById("f-name")?.value || "").trim() || "Client";
-      const email = (document.getElementById("f-email")?.value || "").trim() || "-";
-      const service = document.getElementById("f-service")?.value || "";
-      const timeline = document.getElementById("f-timeline")?.value || "";
-      const msg = (document.getElementById("f-msg")?.value || "").trim() || "-";
+      const name = getVal("f-name", "").trim() || "Client";
+      const email = getVal("f-email", "").trim() || "-";
+      const service = getVal("f-service", "");
+      const timeline = getVal("f-timeline", "");
+      const msg = getVal("f-msg", "").trim() || "-";
 
       return (
         `[YE Creation — Demande de projet]\n` +
@@ -1141,7 +1160,7 @@
           return;
         }
         const brief = buildProjectBrief();
-        const service = document.getElementById("f-service")?.value || "Projet Web / AutoML";
+        const service = getVal("f-service", "Projet Web / AutoML");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(brief).catch(() => {});
         }
@@ -1168,6 +1187,14 @@
       });
     }
 
-    applyLanguage("fr");
+    let initLang = "fr";
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      const qLang = params.get("lang");
+      const savedLang = localStorage.getItem("ye-lang");
+      if (qLang && window.YE_I18N[qLang]) initLang = qLang;
+      else if (savedLang && window.YE_I18N[savedLang]) initLang = savedLang;
+    } catch (_) {}
+    applyLanguage(initLang);
   });
 })();

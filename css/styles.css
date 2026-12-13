@@ -129,6 +129,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -510,9 +511,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   position: relative;
   display: inline-flex;
   align-items: center;
+  direction: ltr;
   background: var(--glass-subsurface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-pill);
   padding: 2px;
@@ -537,15 +537,18 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
 .lang-btn {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   border: none;
   background: transparent;
   color: var(--text-muted);
   font-size: 0.73rem;
   font-weight: 700;
-  padding: 0.3rem 0.58rem;
+  padding: 0.32rem 0.58rem;
+  min-height: 28px;
   border-radius: var(--r-pill);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: color 0.22s ease, transform 0.35s var(--spring-fluid);
 }
 
