@@ -954,10 +954,10 @@ html[dir="rtl"] .section-rule {
 }
 
 .hero-title {
-  font-size: clamp(2.05rem, 3.9vw, 3.35rem);
+  font-size: clamp(1.65rem, 2.85vw, 2.45rem);
   letter-spacing: -0.02em;
-  line-height: 1.16;
-  margin-bottom: 1.25rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
   background: linear-gradient(135deg, #ffffff 0%, #e8edf5 34%, #ff984f 72%, #ff6400 100%);
   -webkit-background-clip: text;
   background-clip: text;
