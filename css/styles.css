@@ -958,15 +958,38 @@ html[dir="rtl"] .section-rule {
   letter-spacing: -0.02em;
   line-height: 1.16;
   margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #e8edf5 34%, #ff984f 72%, #ff6400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .hero-title {
+  background: linear-gradient(135deg, #0b1220 0%, #1e293b 34%, #e05600 72%, #ff6400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 html[dir="rtl"] .hero-title {
   line-height: 1.32;
+  background: linear-gradient(225deg, #ffffff 0%, #e8edf5 34%, #ff984f 72%, #ff6400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+html[dir="rtl"][data-theme="light"] .hero-title {
+  background: linear-gradient(225deg, #0b1220 0%, #1e293b 34%, #e05600 72%, #ff6400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .hero-title .accent {
   display: block;
-  color: var(--orange);
+  color: inherit;
+  -webkit-text-fill-color: inherit;
   margin-top: 0.12em;
 }
 
