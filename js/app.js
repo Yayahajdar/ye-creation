@@ -698,7 +698,7 @@
       }
     } catch (_) {}
 
-    // Pure fade-out -> swap -> fade-in
+    // Ultra-gentle silk dissolve (zero blank flash)
     if (langSwitchTimer) clearTimeout(langSwitchTimer);
     document.documentElement.classList.add("lang-apple-fade");
     langSwitchTimer = setTimeout(() => {
@@ -709,7 +709,7 @@
           document.documentElement.classList.remove("lang-apple-fade");
         });
       });
-    }, 185);
+    }, 155);
   }
 
   window.YE_SET_LANG = switchLanguageSmooth;

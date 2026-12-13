@@ -157,16 +157,21 @@ section,
   overflow-x: clip;
 }
 
-/* Clean Sequential Fade-Out -> Fade-In Language Transition */
+/* Ultra-Gentle Eye-Comforting Silk Dissolve on Language Switch (Zero Blank Flash) */
 main,
 .footer {
-  transition: opacity 0.34s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.lang-apple-fade main,
 html.lang-apple-fade .footer {
-  opacity: 0;
-  transition: opacity 0.18s ease-out;
+  opacity: 0.42;
+  transform: translate3d(0, 4px, 0);
+  transition:
+    opacity 0.16s ease-out,
+    transform 0.16s ease-out;
 }
 
 /* Prevent any CSS Grid child from pushing viewport wider than 100vw on mobile/RTL */
