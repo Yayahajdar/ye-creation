@@ -284,7 +284,6 @@ window.YE_I18N = {
       close: "Fermer"
     },
     footer: {
-      tagline: "YE Creation • Ahmed Yahya HAJ DARWISH — Entrepreneur individuel • SIREN 134 124 387 • Blois (41000), France.",
       rights: "© 2026 YE Creation."
     },
     chatbot: {
@@ -590,7 +589,6 @@ window.YE_I18N = {
       close: "إغلاق"
     },
     footer: {
-      tagline: "YE Creation • Ahmed Yahya HAJ DARWISH — Entrepreneur individuel • SIREN 134 124 387 • Blois (41000), France.",
       rights: "© 2026 YE Creation."
     },
     chatbot: {
@@ -896,7 +894,6 @@ window.YE_I18N = {
       close: "Close"
     },
     footer: {
-      tagline: "YE Creation • Ahmed Yahya HAJ DARWISH — Entrepreneur individuel • SIREN 134 124 387 • Blois (41000), France.",
       rights: "© 2026 YE Creation."
     },
     chatbot: {

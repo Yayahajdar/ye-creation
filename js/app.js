@@ -687,7 +687,6 @@
     renderContactSelects(d);
 
     // Footer & Legal
-    setText("footer-tagline", d.footer.tagline);
     setText("footer-rights", d.footer.rights);
     if (d.legal) {
       setText("open-mentions-btn", d.legal.mentionsLink);
