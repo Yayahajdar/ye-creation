@@ -668,6 +668,11 @@
         });
       }
     } catch (_) {}
+    try {
+      if (window.scrollX !== 0) {
+        window.scrollTo(0, window.scrollY || window.pageYOffset || 0);
+      }
+    } catch (_) {}
     try { localStorage.setItem("ye-lang", lang); } catch (_) {}
   }
 

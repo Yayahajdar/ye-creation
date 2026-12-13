@@ -117,6 +117,10 @@ html {
   scroll-behavior: smooth;
   background: var(--bg-page);
   color: var(--text);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -125,12 +129,36 @@ body {
   color: var(--text);
   line-height: 1.72;
   text-align: start;
+  width: 100%;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main,
+section,
+.footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Prevent any CSS Grid child from pushing viewport wider than 100vw on mobile/RTL */
+.hero-layout > *,
+.bento-services > *,
+.projects-grid > *,
+.lab-panel > *,
+.about-bento > *,
+.ledger-columns > *,
+.faq-split > *,
+.contact-layout > *,
+.form-row-2 > *,
+.tl-item > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 html[dir="rtl"] body {
@@ -1636,8 +1664,17 @@ html[dir="rtl"] .hero-title {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   min-height: 220px;
+  max-width: 100%;
+  overflow-x: auto;
   direction: ltr;
   text-align: left;
+}
+
+.lab-output pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .lab-output-header {
@@ -2848,6 +2885,27 @@ html[dir="rtl"] .ye-chat-panel {
   .ye-assistant-logo {
     width: 28px;
     height: 28px;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .lab-tab {
+    min-width: 0;
+    flex: 1 1 46%;
+    padding: 0.78rem 0.65rem;
+  }
+
+  .lab-panel {
+    padding: 1.15rem;
+  }
+
+  .form-panel,
+  .about-panel,
+  .ledger-card {
+    padding: 1.35rem;
   }
 
   .hero-ledger {
