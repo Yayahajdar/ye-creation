@@ -251,23 +251,68 @@ html[data-theme="light"] .atelier-backdrop {
 }
 
 .navbar {
+  position: relative;
   max-width: 1200px;
   margin-inline: auto;
-  background: var(--bg-nav);
-  backdrop-filter: blur(24px) saturate(175%);
-  -webkit-backdrop-filter: blur(24px) saturate(175%);
-  border: 1px solid var(--glass-border-strong);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(16, 22, 36, 0.34) 48%,
+    rgba(255, 130, 48, 0.08) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%) brightness(1.08);
+  -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: var(--r-pill);
-  padding: 0.55rem 0.85rem 0.55rem 1.15rem;
+  padding: 0.52rem 0.85rem 0.52rem 0.95rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  box-shadow: var(--glass-shadow);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.4),
+    0 2px 12px rgba(255, 100, 0, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+}
+
+.navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 30%,
+    rgba(255, 196, 152, 0.55) 55%,
+    rgba(255, 255, 255, 0.5) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+html[data-theme="light"] .navbar {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(236, 242, 252, 0.34) 52%,
+    rgba(255, 242, 232, 0.46) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 16px 40px rgba(15, 23, 42, 0.09),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.45);
 }
 
 html[dir="rtl"] .navbar {
-  padding: 0.55rem 1.15rem 0.55rem 0.85rem;
+  padding: 0.52rem 0.95rem 0.52rem 0.85rem;
 }
 
 .brand {
@@ -346,13 +391,19 @@ html[data-theme="light"] .brand-logo-light {
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  background: linear-gradient(145deg, rgba(255, 128, 48, 0.26) 0%, rgba(255, 255, 255, 0.1) 100%);
-  border: 1px solid rgba(255, 146, 72, 0.48);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 122, 38, 0.26) 58%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 200, 160, 0.52);
   box-shadow:
     0 6px 20px rgba(255, 100, 0, 0.22),
-    inset 0 1px 1px rgba(255, 255, 255, 0.34);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
   transition:
     transform 0.52s var(--spring-fluid),
     width 0.46s var(--spring-fluid),
@@ -362,11 +413,17 @@ html[data-theme="light"] .brand-logo-light {
 }
 
 html[data-theme="light"] .nav-liquid-pill {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 232, 214, 0.84) 100%);
-  border: 1px solid rgba(224, 86, 0, 0.36);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 224, 202, 0.56) 65%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 6px 16px rgba(224, 86, 0, 0.14),
-    inset 0 1px 1px rgba(255, 255, 255, 1);
+    0 6px 18px rgba(224, 86, 0, 0.14),
+    0 0 0 1px rgba(224, 86, 0, 0.18),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
 }
 
 .nav-links li {
@@ -2671,25 +2728,25 @@ html[dir="rtl"] .ye-chat-panel {
     left: 3%;
     right: 3%;
     z-index: 180;
-    background: rgba(14, 18, 28, 0.94) !important;
-    backdrop-filter: blur(26px) saturate(175%);
-    -webkit-backdrop-filter: blur(26px) saturate(175%);
-    border: 1px solid var(--glass-border-strong);
+    background: linear-gradient(155deg, rgba(22, 28, 44, 0.82) 0%, rgba(12, 16, 26, 0.78) 100%) !important;
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: var(--r-lg);
     padding: 1.25rem 1.4rem;
     flex-direction: column;
     align-items: stretch;
-    gap: 0.95rem;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    gap: 0.75rem;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), inset 0 1.5px 1px rgba(255, 255, 255, 0.3);
   }
 
-  /* High-Opacity Frosted Brushed Metallic Silver Mobile Dropdown in Day Mode */
+  /* High-Clarity Frosted Crystal-Silver Mobile Dropdown in Day Mode */
   html[data-theme="light"] .nav-links {
-    background: linear-gradient(180deg, rgba(232, 237, 246, 0.96) 0%, rgba(212, 220, 234, 0.96) 100%) !important;
-    backdrop-filter: blur(26px) saturate(175%);
-    -webkit-backdrop-filter: blur(26px) saturate(175%);
-    border: 1px solid #b5c0d4;
-    box-shadow: 0 20px 44px rgba(14, 19, 31, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+    background: linear-gradient(180deg, rgba(236, 241, 249, 0.86) 0%, rgba(216, 224, 238, 0.84) 100%) !important;
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 20px 44px rgba(14, 19, 31, 0.16), 0 0 0 1px rgba(14, 19, 31, 0.08), inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
   }
 
   .nav-liquid-pill {
