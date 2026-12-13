@@ -2710,7 +2710,28 @@ html[dir="rtl"] .ye-chat-panel {
 
   .nav-wrap {
     top: 8px;
-    padding-inline: 3%;
+    padding-inline: 12px;
+  }
+
+  .navbar,
+  html[dir="rtl"] .navbar {
+    padding: 0.4rem 0.52rem;
+    gap: 0.45rem;
+  }
+
+  .nav-controls {
+    gap: 0.34rem;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .lang-btn {
+    font-size: 0.68rem;
+    padding: 0.24rem 0.46rem;
   }
 
   .nav-cta-desktop {
@@ -2719,6 +2740,9 @@ html[dir="rtl"] .ye-chat-panel {
 
   .mobile-toggle {
     display: inline-flex;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
   }
 
   .nav-links {
@@ -2793,12 +2817,14 @@ html[dir="rtl"] .ye-chat-panel {
   }
 
   .brand-pill {
-    padding: 0.26rem 0.62rem;
+    padding: 0.22rem 0.52rem;
+    min-width: 0;
+    flex-shrink: 1;
   }
 
   .brand-logo-full {
-    height: 27px;
-    max-width: 132px;
+    height: 23px;
+    max-width: 112px;
   }
 
   .ye-chat-toggle {
@@ -2874,6 +2900,22 @@ html[dir="rtl"] .ye-chat-panel {
   html[dir="rtl"] .ye-chatbot:not(.is-moved) {
     right: auto;
     left: 16px;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-pill {
+    padding: 0.2rem 0.44rem;
+  }
+
+  .brand-logo-full {
+    height: 20px;
+    max-width: 98px;
+  }
+
+  .lang-btn {
+    font-size: 0.65rem;
+    padding: 0.22rem 0.4rem;
   }
 }
 
