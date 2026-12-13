@@ -531,15 +531,91 @@
     unlockBodyScrollForModal();
   }
 
-  function setGradientWords(id, text) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const words = String(text || "").trim().split(/\s+/);
-    el.innerHTML = words
-      .map(function (w) {
-        return '<span class="hero-word">' + w + "</span>";
-      })
-      .join(" ");
+  let heroTypeTimer = 0;
+  let heroCaretFadeTimer = 0;
+
+  function startHeroTypewriter(prefixText, highlightText) {
+    const prefixEl = document.getElementById("hero-title-prefix");
+    const highlightEl = document.getElementById("hero-title-highlight");
+    const titleEl = prefixEl ? prefixEl.closest(".hero-title") : null;
+    if (!prefixEl || !highlightEl) return;
+
+    if (heroTypeTimer) {
+      clearTimeout(heroTypeTimer);
+      heroTypeTimer = 0;
+    }
+    if (heroCaretFadeTimer) {
+      clearTimeout(heroCaretFadeTimer);
+      heroCaretFadeTimer = 0;
+    }
+
+    const pText = String(prefixText || "");
+    const hText = String(highlightText || "");
+
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      prefixEl.textContent = pText;
+      highlightEl.textContent = hText;
+      if (titleEl) titleEl.style.minHeight = "";
+      return;
+    }
+
+    // Measure full height first so typing never causes vertical layout shift
+    prefixEl.textContent = pText;
+    highlightEl.textContent = hText;
+    if (titleEl) {
+      titleEl.style.minHeight = "";
+      const fullH = titleEl.offsetHeight;
+      if (fullH > 0) titleEl.style.minHeight = fullH + "px";
+    }
+
+    prefixEl.textContent = "";
+    highlightEl.textContent = "";
+
+    const prefixNode = document.createTextNode("");
+    const highlightNode = document.createTextNode("");
+    const caret = document.createElement("span");
+    caret.className = "type-caret";
+    caret.setAttribute("aria-hidden", "true");
+
+    prefixEl.appendChild(prefixNode);
+    prefixEl.appendChild(caret);
+    highlightEl.appendChild(highlightNode);
+
+    let phase = 1;
+    let idx = 0;
+
+    function step() {
+      if (phase === 1) {
+        idx++;
+        prefixNode.nodeValue = pText.slice(0, idx);
+        if (idx >= pText.length) {
+          phase = 2;
+          idx = 0;
+          highlightEl.appendChild(caret);
+          heroTypeTimer = setTimeout(step, 95);
+          return;
+        }
+        heroTypeTimer = setTimeout(step, 24);
+      } else {
+        idx++;
+        highlightNode.nodeValue = hText.slice(0, idx);
+        if (idx >= hText.length) {
+          heroTypeTimer = 0;
+          if (titleEl) titleEl.style.minHeight = "";
+          heroCaretFadeTimer = setTimeout(function () {
+            caret.classList.add("is-done");
+            setTimeout(function () {
+              if (caret.parentNode) caret.parentNode.removeChild(caret);
+            }, 460);
+          }, 1500);
+          return;
+        }
+        heroTypeTimer = setTimeout(step, 24);
+      }
+    }
+
+    heroTypeTimer = setTimeout(step, 70);
   }
 
   /* ==========================================================================
@@ -570,8 +646,7 @@
 
     // Hero
     setText("hero-badge", d.hero.badge);
-    setGradientWords("hero-title-prefix", d.hero.titlePrefix);
-    setGradientWords("hero-title-highlight", d.hero.titleHighlight);
+    startHeroTypewriter(d.hero.titlePrefix, d.hero.titleHighlight);
     setText("hero-subtitle", d.hero.subtitle);
     setText("hero-cta-primary", d.hero.ctaPrimary);
     setText("hero-cta-secondary", d.hero.ctaSecondary);
