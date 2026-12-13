@@ -976,35 +976,39 @@ html[dir="rtl"] .hero-title {
 .hero-word {
   display: inline-block;
   padding-block: 0.04em;
-  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 36%, #ff984f 72%, #ff6400 100%);
+  background: linear-gradient(168deg, #ffe7d4 0%, #ffb178 28%, #ff6b00 66%, #e04d00 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(255, 100, 0, 0.28));
 }
 
 html[data-theme="light"] .hero-word {
-  background: linear-gradient(135deg, #0b1220 0%, #1e293b 36%, #e05600 72%, #ff6400 100%);
+  background: linear-gradient(168deg, #ff9f59 0%, #ff6400 50%, #c94400 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(255, 100, 0, 0.16));
 }
 
 html[dir="rtl"] .hero-word {
-  background: linear-gradient(225deg, #ffffff 0%, #f1f5f9 36%, #ff984f 72%, #ff6400 100%);
+  background: linear-gradient(192deg, #ffe7d4 0%, #ffb178 28%, #ff6b00 66%, #e04d00 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(255, 100, 0, 0.28));
 }
 
 html[dir="rtl"][data-theme="light"] .hero-word {
-  background: linear-gradient(225deg, #0b1220 0%, #1e293b 36%, #e05600 72%, #ff6400 100%);
+  background: linear-gradient(192deg, #ff9f59 0%, #ff6400 50%, #c94400 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(255, 100, 0, 0.16));
 }
 
 .hero-lead {
