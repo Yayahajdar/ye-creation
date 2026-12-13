@@ -1129,6 +1129,60 @@
     }
 
     let clickLockUntil = 0;
+    let scrollAnimFrame = 0;
+
+    function cancelSyncedScroll() {
+      if (scrollAnimFrame) {
+        cancelAnimationFrame(scrollAnimFrame);
+        scrollAnimFrame = 0;
+        document.documentElement.style.scrollBehavior = "";
+      }
+    }
+
+    function smoothScrollToSection(sec, durationMs) {
+      if (!sec) return;
+      cancelSyncedScroll();
+      const startY = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = Math.min(maxScroll, Math.max(0, Math.round(sec.getBoundingClientRect().top + startY)));
+      const deltaY = targetY - startY;
+
+      if (Math.abs(deltaY) < 2 || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        window.scrollTo(0, targetY);
+        clickLockUntil = Date.now() + 120;
+        return;
+      }
+
+      const dur = durationMs || 520;
+      clickLockUntil = Date.now() + dur + 80;
+      document.documentElement.style.scrollBehavior = "auto";
+      const startTime = performance.now ? performance.now() : Date.now();
+
+      function step(now) {
+        const current = now || Date.now();
+        const elapsed = current - startTime;
+        const progress = Math.min(1, elapsed / dur);
+        // Ease-out quartic: brisk launch + velvety settle in sync with 0.52s --spring-fluid pill
+        const eased = 1 - Math.pow(1 - progress, 4);
+        window.scrollTo(0, Math.round(startY + deltaY * eased));
+
+        if (progress < 1) {
+          scrollAnimFrame = requestAnimationFrame(step);
+        } else {
+          scrollAnimFrame = 0;
+          document.documentElement.style.scrollBehavior = "";
+        }
+      }
+
+      scrollAnimFrame = requestAnimationFrame(step);
+    }
+
+    window.addEventListener("wheel", function () {
+      if (scrollAnimFrame) {
+        cancelSyncedScroll();
+        clickLockUntil = 0;
+      }
+    }, { passive: true });
 
     function computeActiveFromScroll() {
       if (!trackedSections.length) return;
@@ -1156,11 +1210,23 @@
     }
 
     navItems.forEach((link) => {
-      link.addEventListener("click", () => {
+      link.addEventListener("click", (e) => {
         hoveredLink = null;
-        clickLockUntil = Date.now() + 750;
+        const href = link.getAttribute("href");
+        const sec = href && href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
         setActiveSection(link);
         positionNavPill(link);
+        if (sec) {
+          e.preventDefault();
+          smoothScrollToSection(sec, 520);
+          try {
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", href);
+            }
+          } catch (err) {}
+        } else {
+          clickLockUntil = Date.now() + 600;
+        }
       });
     });
 
@@ -1222,7 +1288,7 @@
           const sec = href && href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
           setTimeout(() => {
             navList.classList.remove("open");
-            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+            if (sec) smoothScrollToSection(sec, 520);
           }, 120);
         } else {
           positionNavPill(activeLink);
