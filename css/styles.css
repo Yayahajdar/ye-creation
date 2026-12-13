@@ -157,21 +157,123 @@ section,
   overflow-x: clip;
 }
 
-/* Smooth Fast Liquid Blur Transition When Switching Languages */
+/* VisionOS / iOS 27 Liquid-Glass Wave Curtain + Directional Glide on Language Switch */
+.lang-wave-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.lang-wave-curtain::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  width: 68vw;
+  min-width: 320px;
+  left: -75vw;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 118, 36, 0.14) 24%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(255, 134, 54, 0.22) 64%,
+    transparent 100%
+  );
+  backdrop-filter: blur(18px) saturate(210%);
+  -webkit-backdrop-filter: blur(18px) saturate(210%);
+  transform: skewX(-12deg) translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+html[data-theme="light"] .lang-wave-curtain::before {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 128, 48, 0.16) 24%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 128, 48, 0.18) 68%,
+    transparent 100%
+  );
+}
+
+@keyframes ye-wave-ltr {
+  0% { transform: skewX(-12deg) translate3d(0, 0, 0); opacity: 0; }
+  22% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { transform: skewX(-12deg) translate3d(190vw, 0, 0); opacity: 0; }
+}
+
+@keyframes ye-wave-rtl {
+  0% { transform: skewX(12deg) translate3d(190vw, 0, 0); opacity: 0; }
+  22% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { transform: skewX(12deg) translate3d(0, 0, 0); opacity: 0; }
+}
+
+.lang-wave-curtain.sweep-ltr,
+.lang-wave-curtain.sweep-rtl {
+  opacity: 1;
+}
+
+.lang-wave-curtain.sweep-ltr::before {
+  animation: ye-wave-ltr 0.44s cubic-bezier(0.32, 0.92, 0.42, 1) forwards;
+}
+
+.lang-wave-curtain.sweep-rtl::before {
+  animation: ye-wave-rtl 0.44s cubic-bezier(0.32, 0.92, 0.42, 1) forwards;
+}
+
 main,
 .footer {
   transition:
-    opacity 0.24s var(--spring-smooth),
-    filter 0.24s var(--spring-smooth),
-    transform 0.26s var(--spring-smooth);
+    opacity 0.3s var(--spring-smooth),
+    filter 0.3s var(--spring-smooth),
+    transform 0.34s var(--spring-fluid);
 }
 
-html.lang-switching main,
-html.lang-switching .footer {
-  opacity: 0.14;
-  filter: blur(5px);
-  transform: scale(0.992);
-  transition-duration: 0.11s;
+html.lang-switching-ltr main,
+html.lang-switching-ltr .footer {
+  opacity: 0.1;
+  filter: blur(7px);
+  transform: translate3d(14px, 0, 0) scale(0.99);
+  transition-duration: 0.13s;
+}
+
+html.lang-switching-rtl main,
+html.lang-switching-rtl .footer {
+  opacity: 0.1;
+  filter: blur(7px);
+  transform: translate3d(-14px, 0, 0) scale(0.99);
+  transition-duration: 0.13s;
+}
+
+html.lang-prep-ltr main,
+html.lang-prep-ltr .footer {
+  opacity: 0.12;
+  filter: blur(6px);
+  transform: translate3d(-12px, 0, 0) scale(0.992);
+  transition: none;
+}
+
+html.lang-prep-rtl main,
+html.lang-prep-rtl .footer {
+  opacity: 0.12;
+  filter: blur(6px);
+  transform: translate3d(12px, 0, 0) scale(0.992);
+  transition: none;
+}
+
+@keyframes ye-switcher-glow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 100, 0, 0.45); }
+  100% { box-shadow: 0 0 0 12px rgba(255, 100, 0, 0); }
+}
+
+.lang-switcher.is-pulsing {
+  animation: ye-switcher-glow 0.46s ease-out;
 }
 
 /* Prevent any CSS Grid child from pushing viewport wider than 100vw on mobile/RTL */

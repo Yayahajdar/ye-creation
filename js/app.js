@@ -677,6 +677,7 @@
   }
 
   let langSwitchTimer = null;
+  let langWaveTimer = null;
 
   function switchLanguageSmooth(lang) {
     if (!window.YE_I18N || !window.YE_I18N[lang]) return;
@@ -688,28 +689,58 @@
       return;
     }
 
-    // Immediate pill feedback on the language switcher
+    const toRtl = window.YE_I18N[lang].dir === "rtl";
+    const outClass = toRtl ? "lang-switching-rtl" : "lang-switching-ltr";
+    const prepClass = toRtl ? "lang-prep-rtl" : "lang-prep-ltr";
+    const waveClass = toRtl ? "sweep-rtl" : "sweep-ltr";
+
+    // Immediate tactile pill glide + glowing pulse ring
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-lang") === lang);
     });
+    const switcher = document.querySelector(".lang-switcher");
+    if (switcher) {
+      switcher.classList.remove("is-pulsing");
+      void switcher.offsetWidth;
+      switcher.classList.add("is-pulsing");
+    }
     try {
       if (typeof window.YE_SYNC_NAV_PILLS === "function") {
         window.YE_SYNC_NAV_PILLS();
       }
     } catch (_) {}
 
+    // Launch Liquid-Glass light wave curtain
+    const curtain = document.getElementById("lang-wave-curtain");
+    if (curtain) {
+      curtain.classList.remove("sweep-ltr", "sweep-rtl");
+      void curtain.offsetWidth;
+      curtain.classList.add(waveClass);
+    }
+
     if (langSwitchTimer) clearTimeout(langSwitchTimer);
-    document.documentElement.classList.add("lang-switching");
+    if (langWaveTimer) clearTimeout(langWaveTimer);
+
+    const rootEl = document.documentElement;
+    rootEl.classList.remove("lang-switching-ltr", "lang-switching-rtl", "lang-prep-ltr", "lang-prep-rtl");
+    rootEl.classList.add(outClass);
 
     langSwitchTimer = setTimeout(() => {
       langSwitchTimer = null;
       applyLanguage(lang);
+      rootEl.classList.remove(outClass);
+      rootEl.classList.add(prepClass);
+      void rootEl.offsetWidth;
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          document.documentElement.classList.remove("lang-switching");
-        });
+        rootEl.classList.remove(prepClass);
       });
-    }, 115);
+    }, 145);
+
+    langWaveTimer = setTimeout(() => {
+      langWaveTimer = null;
+      if (curtain) curtain.classList.remove("sweep-ltr", "sweep-rtl");
+      if (switcher) switcher.classList.remove("is-pulsing");
+    }, 480);
   }
 
   window.YE_SET_LANG = switchLanguageSmooth;
