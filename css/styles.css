@@ -157,65 +157,16 @@ section,
   overflow-x: clip;
 }
 
-/* Apple-Style Spatial Depth Cross-Dissolve (View Transitions API + Graceful Fallback) */
-.nav-wrap {
-  view-transition-name: ye-navbar;
-}
-
-.ye-chatbot {
-  view-transition-name: ye-assistant;
-}
-
-@keyframes ye-apple-out {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.988);
-  }
-}
-
-@keyframes ye-apple-in {
-  from {
-    opacity: 0;
-    transform: scale(1.012);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-::view-transition-old(root) {
-  animation: ye-apple-out 0.3s cubic-bezier(0.28, 0.11, 0.32, 1) both;
-}
-
-::view-transition-new(root) {
-  animation: ye-apple-in 0.36s cubic-bezier(0.28, 0.11, 0.32, 1) both;
-}
-
-::view-transition-old(ye-navbar),
-::view-transition-new(ye-navbar),
-::view-transition-old(ye-assistant),
-::view-transition-new(ye-assistant) {
-  animation: none;
-}
-
-/* Fallback for browsers without View Transitions API */
+/* Clean Sequential Fade-Out -> Fade-In Language Transition */
 main,
 .footer {
-  transition:
-    opacity 0.32s cubic-bezier(0.28, 0.11, 0.32, 1),
-    transform 0.34s cubic-bezier(0.28, 0.11, 0.32, 1);
+  transition: opacity 0.34s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 html.lang-apple-fade main,
 html.lang-apple-fade .footer {
   opacity: 0;
-  transform: scale(0.992);
-  transition-duration: 0.14s;
+  transition: opacity 0.18s ease-out;
 }
 
 /* Prevent any CSS Grid child from pushing viewport wider than 100vw on mobile/RTL */

@@ -688,26 +688,28 @@
       return;
     }
 
-    // Native Apple-like Spatial Cross-Dissolve via View Transitions API
-    if (typeof document.startViewTransition === "function") {
-      try {
-        document.startViewTransition(() => {
-          applyLanguage(lang);
-        });
-        return;
-      } catch (_) {}
-    }
+    // Immediate glide of the Liquid Glass language pill
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+    });
+    try {
+      if (typeof window.YE_SYNC_NAV_PILLS === "function") {
+        window.YE_SYNC_NAV_PILLS();
+      }
+    } catch (_) {}
 
-    // Clean Apple depth-fade fallback for older browsers
+    // Pure fade-out -> swap -> fade-in
     if (langSwitchTimer) clearTimeout(langSwitchTimer);
     document.documentElement.classList.add("lang-apple-fade");
     langSwitchTimer = setTimeout(() => {
       langSwitchTimer = null;
       applyLanguage(lang);
       requestAnimationFrame(() => {
-        document.documentElement.classList.remove("lang-apple-fade");
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove("lang-apple-fade");
+        });
       });
-    }, 145);
+    }, 185);
   }
 
   window.YE_SET_LANG = switchLanguageSmooth;
