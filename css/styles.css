@@ -157,21 +157,81 @@ section,
   overflow-x: clip;
 }
 
-/* Ultra-Gentle Eye-Comforting Silk Dissolve on Language Switch (Zero Blank Flash) */
+/* Apple Safari Poof-Dissolve & Soft Materialize Language Transition */
 main,
 .footer {
+  transform-origin: center top;
   transition:
-    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html.lang-apple-fade main,
-html.lang-apple-fade .footer {
-  opacity: 0.42;
-  transform: translate3d(0, 4px, 0);
+html.lang-poof-out main,
+html.lang-poof-out .footer {
+  opacity: 0;
+  transform: scale(0.945);
+  filter: blur(7px);
   transition:
-    opacity 0.16s ease-out,
-    transform 0.16s ease-out;
+    opacity 0.2s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+    filter 0.2s cubic-bezier(0.4, 0, 1, 1);
+}
+
+html.lang-poof-in main,
+html.lang-poof-in .footer {
+  opacity: 0;
+  transform: scale(0.965);
+  filter: blur(5px);
+  transition: none;
+}
+
+@keyframes ye-safari-poof {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  38% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+.lang-poof-mist {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(360px, 72vw);
+  height: min(360px, 72vw);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 960;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 138, 56, 0.14) 38%,
+    rgba(214, 220, 232, 0.08) 62%,
+    transparent 76%
+  );
+  filter: blur(18px);
+}
+
+html[data-theme="light"] .lang-poof-mist {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 138, 56, 0.16) 42%,
+    rgba(160, 180, 212, 0.14) 65%,
+    transparent 78%
+  );
+}
+
+.lang-poof-mist.active {
+  animation: ye-safari-poof 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Prevent any CSS Grid child from pushing viewport wider than 100vw on mobile/RTL */

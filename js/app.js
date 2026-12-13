@@ -677,6 +677,7 @@
   }
 
   let langSwitchTimer = null;
+  let langPoofTimer = null;
 
   function switchLanguageSmooth(lang) {
     if (!window.YE_I18N || !window.YE_I18N[lang]) return;
@@ -698,18 +699,44 @@
       }
     } catch (_) {}
 
-    // Ultra-gentle silk dissolve (zero blank flash)
+    // Safari Poof-Dissolve out -> soft mist puff -> smooth materialize in
+    const rootEl = document.documentElement;
+    let mist = document.getElementById("lang-poof-mist");
+    if (!mist) {
+      mist = document.createElement("div");
+      mist.id = "lang-poof-mist";
+      mist.className = "lang-poof-mist";
+      mist.setAttribute("aria-hidden", "true");
+      document.body.appendChild(mist);
+    }
+
     if (langSwitchTimer) clearTimeout(langSwitchTimer);
-    document.documentElement.classList.add("lang-apple-fade");
+    if (langPoofTimer) clearTimeout(langPoofTimer);
+
+    mist.classList.remove("active");
+    void mist.offsetWidth;
+    mist.classList.add("active");
+
+    rootEl.classList.remove("lang-poof-in");
+    rootEl.classList.add("lang-poof-out");
+
     langSwitchTimer = setTimeout(() => {
       langSwitchTimer = null;
       applyLanguage(lang);
+      rootEl.classList.remove("lang-poof-out");
+      rootEl.classList.add("lang-poof-in");
+      void rootEl.offsetWidth;
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          document.documentElement.classList.remove("lang-apple-fade");
+          rootEl.classList.remove("lang-poof-in");
         });
       });
-    }, 155);
+    }, 205);
+
+    langPoofTimer = setTimeout(() => {
+      langPoofTimer = null;
+      if (mist) mist.classList.remove("active");
+    }, 520);
   }
 
   window.YE_SET_LANG = switchLanguageSmooth;
