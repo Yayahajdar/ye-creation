@@ -526,7 +526,7 @@ window.YE_I18N = {
       title: "حدّثني عن مشروعك",
       subtitle: "رد خلال 24 ساعة عمل • مكالمة تمهيدية مجانية لمدة 30 دقيقة.",
       locLabel: "العنوان",
-      locValue: "Blois (41000), France — حضوري وعن بُعد",
+      locValue: "بلوا (Blois 41000)، فرنسا — حضوري وعن بُعد",
       legalIdLabel: "البيانات الرسمية",
       legalIdValue: "Ahmed Yahya HAJ DARWISH — EI • SIREN 134 124 387",
       socialLabel: "الحسابات المهنية",

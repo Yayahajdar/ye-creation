@@ -105,6 +105,17 @@ html[dir="rtl"] *,
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }
 
+/* Keep Arabic UI Labels in Connected Arabic Sans (Never Monospace Fallback) */
+html[dir="rtl"] .section-index,
+html[dir="rtl"] .info-tile span,
+html[dir="rtl"] .tl-period,
+html[dir="rtl"] .modal-section-title,
+html[dir="rtl"] .cinema-badge,
+html[dir="rtl"] .bento-num {
+  font-family: var(--font-sans);
+  text-transform: none;
+}
+
 *,
 *::before,
 *::after {
@@ -186,16 +197,14 @@ p, li, dd, summary {
   text-wrap: pretty;
 }
 
-/* Editorial Justified Alignment for Body Paragraphs Across the Site */
+/* Editorial Justified Alignment for Multi-Line Paragraphs Across the Site */
 .hero-lead,
 .section-subtitle,
 .bento-body p,
-.clean-bullets li,
 .project-card p,
 .cta-strip p,
 .lab-controls p,
 .founder-bio,
-.tl-desc,
 .faq-item p,
 .rgpd-consent span,
 .modal-list li,
@@ -211,12 +220,10 @@ p, li, dd, summary {
 html[dir="rtl"] .hero-lead,
 html[dir="rtl"] .section-subtitle,
 html[dir="rtl"] .bento-body p,
-html[dir="rtl"] .clean-bullets li,
 html[dir="rtl"] .project-card p,
 html[dir="rtl"] .cta-strip p,
 html[dir="rtl"] .lab-controls p,
 html[dir="rtl"] .founder-bio,
-html[dir="rtl"] .tl-desc,
 html[dir="rtl"] .faq-item p,
 html[dir="rtl"] .rgpd-consent span,
 html[dir="rtl"] .modal-list li,
@@ -1885,7 +1892,7 @@ html[dir="rtl"] .hero-title {
   font-weight: 700;
   color: var(--orange);
   white-space: nowrap;
-  unicode-bidi: plaintext;
+  text-align: start;
 }
 
 .tl-title {
@@ -1893,6 +1900,7 @@ html[dir="rtl"] .hero-title {
   line-height: 1.42;
   font-weight: 700;
   color: var(--heading);
+  text-align: start;
 }
 
 .tl-desc {
@@ -1900,6 +1908,7 @@ html[dir="rtl"] .hero-title {
   line-height: 1.62;
   color: var(--text-muted);
   margin-top: 0.22rem;
+  text-align: start;
 }
 
 /* Split Sticky FAQ */
