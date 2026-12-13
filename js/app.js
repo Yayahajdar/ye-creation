@@ -676,7 +676,43 @@
     try { localStorage.setItem("ye-lang", lang); } catch (_) {}
   }
 
-  window.YE_SET_LANG = applyLanguage;
+  let langSwitchTimer = null;
+
+  function switchLanguageSmooth(lang) {
+    if (!window.YE_I18N || !window.YE_I18N[lang]) return;
+    if (lang === currentLang && document.documentElement.lang === lang) return;
+
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      applyLanguage(lang);
+      return;
+    }
+
+    // Immediate pill feedback on the language switcher
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+    });
+    try {
+      if (typeof window.YE_SYNC_NAV_PILLS === "function") {
+        window.YE_SYNC_NAV_PILLS();
+      }
+    } catch (_) {}
+
+    if (langSwitchTimer) clearTimeout(langSwitchTimer);
+    document.documentElement.classList.add("lang-switching");
+
+    langSwitchTimer = setTimeout(() => {
+      langSwitchTimer = null;
+      applyLanguage(lang);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove("lang-switching");
+        });
+      });
+    }, 115);
+  }
+
+  window.YE_SET_LANG = switchLanguageSmooth;
 
   /* ==========================================================================
      Video Player & Theme Toggle Init
@@ -1043,7 +1079,7 @@
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         const targetLang = btn.getAttribute("data-lang");
-        if (targetLang) applyLanguage(targetLang);
+        if (targetLang) switchLanguageSmooth(targetLang);
       });
     });
 
