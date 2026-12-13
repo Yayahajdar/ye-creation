@@ -331,7 +331,7 @@ window.YE_I18N = {
       stat2Lbl: "تطبيقات ونماذج أولية مع الكود المصدري",
       stat3Val: "تكوين متخصص في IA",
       stat3Lbl: "École IA Microsoft by Simplon",
-      stat4Val: "Français · English · عربي",
+      stat4Val: "عربي · Français · English",
       stat4Lbl: "مرافقة باللغة التي تناسبك",
       cardHeader: "YE Creation • تطبيق حي على الإنترنت",
       cardStatus: "متاح لمشاريع جديدة"
