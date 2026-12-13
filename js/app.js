@@ -393,10 +393,37 @@
   /* ==========================================================================
      Modals (Project Details & Legal / RGPD)
      ========================================================================== */
+  let modalClearTimer = 0;
+
+  function lockBodyScrollForModal() {
+    const sbw = window.innerWidth - document.documentElement.clientWidth;
+    if (sbw > 0) {
+      document.body.style.paddingInlineEnd = sbw + "px";
+    }
+    document.body.style.overflow = "hidden";
+  }
+
+  function unlockBodyScrollForModal() {
+    const pModal = document.getElementById("project-modal");
+    const lModal = document.getElementById("legal-modal");
+    const anyOpen =
+      (pModal && pModal.classList.contains("open")) ||
+      (lModal && lModal.classList.contains("open"));
+    if (!anyOpen) {
+      document.body.style.overflow = "";
+      document.body.style.paddingInlineEnd = "";
+    }
+  }
+
   function openProjectModal(projectId) {
     const project = window.YE_PROJECTS.find((p) => p.id === projectId);
     const modal = document.getElementById("project-modal");
     if (!project || !modal) return;
+
+    if (modalClearTimer) {
+      clearTimeout(modalClearTimer);
+      modalClearTimer = 0;
+    }
 
     const dict = window.YE_I18N[currentLang];
     setText("modal-badge", project.badge + " • " + project.year);
@@ -449,16 +476,27 @@
       ghLink.textContent = dict.projects.btnGithub + " (" + project.repoLabel + ") ↗";
     }
 
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
+    const dialog = modal.querySelector(".modal-dialog");
+    if (dialog) dialog.scrollTop = 0;
+
+    lockBodyScrollForModal();
+    requestAnimationFrame(() => {
+      modal.classList.add("open");
+    });
   }
 
   function closeProjectModal() {
     const modal = document.getElementById("project-modal");
     const mediaBox = document.getElementById("modal-media-box");
     if (modal) modal.classList.remove("open");
-    if (mediaBox) mediaBox.innerHTML = "";
-    document.body.style.overflow = "";
+    unlockBodyScrollForModal();
+    if (modalClearTimer) clearTimeout(modalClearTimer);
+    modalClearTimer = setTimeout(() => {
+      modalClearTimer = 0;
+      if (mediaBox && (!modal || !modal.classList.contains("open"))) {
+        mediaBox.innerHTML = "";
+      }
+    }, 280);
   }
 
   function openLegalModal(type) {
@@ -477,14 +515,20 @@
       if (bodyEl) bodyEl.innerHTML = d.legal.mentionsHtml;
     }
     if (closeBtn) closeBtn.textContent = d.modal.close;
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
+
+    const dialog = modal.querySelector(".modal-dialog");
+    if (dialog) dialog.scrollTop = 0;
+
+    lockBodyScrollForModal();
+    requestAnimationFrame(() => {
+      modal.classList.add("open");
+    });
   }
 
   function closeLegalModal() {
     const modal = document.getElementById("legal-modal");
     if (modal) modal.classList.remove("open");
-    document.body.style.overflow = "";
+    unlockBodyScrollForModal();
   }
 
   /* ==========================================================================
