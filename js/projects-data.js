@@ -49,7 +49,7 @@ csv_processor/         # Traitement CSV & modèles
   {
     id: "nba-etl",
     category: "data",
-    image: "assets/real-netfloox-schema.png",
+    image: "assets/real-etl-pipeline.jpg",
     lightBg: false,
     repoUrl: "https://github.com/Yayahajdar/nba",
     repoLabel: "Yayahajdar/nba",
@@ -176,8 +176,8 @@ Netfloox/modèle relationnel de données.png # Base SQL à 8 tables`
   {
     id: "azure-ocr",
     category: "data",
-    image: "assets/real-ocr-sales.png",
-    lightBg: true,
+    image: "assets/real-ocr-invoice.jpg",
+    lightBg: false,
     repoUrl: "https://github.com/Yayahajdar/IA_projet/tree/main/ocr",
     repoLabel: "IA_projet/ocr",
     badge: "Prototype • OCR",
