@@ -32,9 +32,9 @@
       weight: 1,
       keywords: ["bonjour", "salut", "bonsoir", "coucou", "hello", "hi", "hey", "مرحبا", "اهلا", "هلا", "السلام", "صباح", "مساء", "سلام"],
       reply: {
-        fr: "Bonjour ! Je suis l'assistant de **YE Creation** (Ahmed Yahya Haj Darwish, studio indépendant à Blois). Posez-moi vos questions sur la **création de sites web**, **AutoML**, les **délais**, le **fonctionnement**, le **CV** ou un **premier échange gratuit**.",
-        ar: "أهلاً بك! أنا مساعد **YE Creation** (أحمد يحيى حاج درويش، استوديو مستقل في بلوا). اسألني عن **تصميم المواقع**، **AutoML**، **المدة وخطوات العمل**، **الاستضافة والملكية**، **السيرة الذاتية** أو حجز **اللقاء الأول المجاني**.",
-        en: "Hello! I'm the assistant for **YE Creation** (Ahmed Yahya Haj Darwish, independent studio in Blois, France). Ask me about **custom websites**, **AutoML**, **timelines**, **hosting & ownership**, **CV**, or booking a **free intro call**."
+        fr: "Bienvenue chez **YE Creation** ! Vous avez un projet personnel, associatif ou professionnel ? Posez-moi une question sur les services, les exemples ou le premier échange gratuit.",
+        ar: "أهلاً بك في **YE Creation**! لديك مشروع شخصي أو مهني أو تعمل مع جمعية؟ اسألني عن الخدمات والأمثلة أو اللقاء الأول المجاني.",
+        en: "Welcome to **YE Creation**! Working on a personal, community or business project? Ask about services, examples or the free introductory call."
       },
       actions: [
         { href: "#services", label: { fr: "⚡ Voir les offres", ar: "⚡ استعراض العروض", en: "⚡ Explore Services" } },
@@ -44,11 +44,11 @@
     {
       id: "services",
       weight: 2,
-      keywords: ["service", "services", "offre", "offres", "domaine", "proposez", "faites", "site", "sites", "vitrine", "web", "application", "outil", "خدمه", "خدمات", "تقدم", "تقدمون", "تعمل", "تشتغل", "مجالات", "تصميم", "تطوير", "موقع", "مواقع", "تطبيق", "ايش بتعمل"],
+      keywords: ["particulier", "particuliers", "association", "assistance", "individual", "nonprofit", "personal", "support", "جمعية", "أفراد", "فرد", "شخصي", "مساعدة", "service", "services", "offre", "offres", "domaine", "proposez", "faites", "site", "sites", "vitrine", "web", "application", "outil", "خدمه", "خدمات", "تقدم", "تقدمون", "تعمل", "تشتغل", "مجالات", "تصميم", "تطوير", "موقع", "مواقع", "تطبيق", "ايش بتعمل"],
       reply: {
-        fr: "Je crée :\n• **Des sites web sur mesure** (vitrine, présentation, outil métier) rapides et lisibles sur mobile.\n• **AutoML** : nettoyer un fichier CSV/Excel et tester plusieurs modèles de prévision sans écrire de code.\n• **Des outils de traitement de données (ETL)** : rassembler plusieurs sources dans une base fiable avec contrôle RGPD.\n• **Des prototypes d'IA** (lecture de factures OCR, requête vocale, prototype maison connectée).",
-        ar: "أصمم وأطور:\n• **مواقع ويب مخصصة** (تعريفية أو تطبيقات أعمال) سريعة ومريحة على الهاتف.\n• **AutoML**: تنظيف ملفات CSV/Excel واختبار عدة نماذج تنبؤية دون كتابة كود.\n• **أدوات معالجة وتجميع البيانات (ETL)** في قاعدة بيانات موثوقة مع توافق RGPD.\n• **نماذج أولية للذكاء الاصطناعي** (قراءة الفواتير OCR، الاستعلام الصوتي، ونموذج المنزل المتصل).",
-        en: "I build:\n• **Custom websites** and business web apps that are fast and mobile-friendly.\n• **AutoML**: clean CSV/Excel files and test multiple forecasting models without writing code.\n• **Data processing pipelines (ETL)**: unify multiple data sources into a reliable database with GDPR checks.\n• **AI prototypes** (invoice OCR, voice queries, connected-home thermal prototype)."
+        fr: "Comment puis-je vous aider ?\n• **Création de sites internet**\n• **Applications sur mesure**\n• **IA et automatisation**\n• **Analyse de données**\n• **Assistance informatique**\n• **Conseil et accompagnement**\nUn portfolio, un fichier à organiser ou une idée à tester suffisent pour commencer. Décrivez votre besoin avec vos mots lors du premier échange gratuit.",
+        ar: "كيف يمكنني مساعدتك؟\n• **إنشاء المواقع**\n• **تطبيقات حسب الطلب**\n• **الذكاء الاصطناعي والأتمتة**\n• **تحليل البيانات**\n• **المساعدة التقنية**\n• **الاستشارة والمرافقة**\nقد يكون مشروعك معرض أعمال أو ملفًا يحتاج إلى تنظيم أو فكرة تريد تجربتها. اشرح حاجتك بكلماتك في اللقاء الأول المجاني.",
+        en: "How can I help?\n• **Website design**\n• **Custom applications**\n• **AI and automation**\n• **Data analysis**\n• **Digital support**\n• **Advice and planning**\nA portfolio, a file to organise or an idea to test is enough to get started. Describe your goal in your own words during the free first call."
       },
       actions: [
         { href: "#services", label: { fr: "Découvrir les offres", ar: "استعراض العروض", en: "Explore Services" } },
@@ -413,9 +413,9 @@
   ];
 
   const FALLBACK_REPLY = {
-    fr: "Bonne question ! Je peux vous renseigner sur mes **offres Web & AutoML**, les **délais**, l'**hébergement & propriété du code**, le **RGPD**, mes **6 projets**, mon **CV** ou un **devis gratuit**. Voulez-vous envoyer votre question directement via le formulaire de contact pour une réponse personnelle sous 24h ?",
-    ar: "سؤال جيد! يمكنني إجابتك حول **تصميم المواقع وAutoML**، **مدة التنفيذ وخطوات العمل**، **الاستضافة وملكية الكود**، **RGPD**، **المشاريع الستة**، **السيرة الذاتية** أو **طلب عرض سعر**. هل تود إرسال سؤالك مباشرة عبر نموذج التواصل ليصلك رد شخصي خلال 24 ساعة؟",
-    en: "Great question! I can help with **websites & AutoML**, **timelines & workflow**, **hosting & code ownership**, **GDPR**, the **6 demo projects**, my **CV**, or a **tailored quote**. Would you like to send your question directly via the contact form for a personal reply within 24 hours?"
+    fr: "Je peux vous renseigner sur les services, les projets et les tarifs. Pour une réponse adaptée à votre situation, transmettez votre question à Ahmed via le formulaire.",
+    ar: "يمكنني شرح الخدمات والمشاريع والأسعار. للحصول على إجابة تناسب حالتك، أرسل سؤالك إلى أحمد عبر نموذج التواصل.",
+    en: "I can help with services, projects and pricing. For advice about your situation, send Ahmed your question through the contact form."
   };
 
   function generateBotAnswer(userQuestion) {

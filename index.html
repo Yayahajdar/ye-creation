@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YE Creation — Studio indépendant Web &amp; Automatisation IA | Blois</title>
-  <meta name="description" content="YE Creation — Ahmed Yahya HAJ DARWISH (Entrepreneur individuel, SIREN 134 124 387, Blois 41000) : création de sites web, applications métier et automatisation AutoML." />
+  <title>YE Creation — Sites web et assistance numérique à Blois</title>
+  <meta name="description" content="Sites web, applications, aide informatique et automatisation pour particuliers, indépendants, associations et entreprises à Blois et à distance." />
   <meta name="theme-color" content="#07090e" id="meta-theme-color" />
   <link rel="icon" type="image/png" href="assets/ye-creation-mark.png" />
 
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=49" />
+  <link rel="stylesheet" href="css/styles.css?v=50" />
 </head>
 <body>
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -29,9 +29,10 @@
       </a>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#services" id="nav-services">Offres</a></li>
+        <li><a href="#top" id="nav-home">Accueil</a></li>
+        <li><a href="#services" id="nav-services">Services</a></li>
         <li><a href="#projects" id="nav-projects">Réalisations</a></li>
-        <li><a href="#lab" id="nav-lab">Aperçu</a></li>
+        <li><a href="#lab" id="nav-lab">Démos</a></li>
         <li><a href="#founder" id="nav-founder">À propos</a></li>
         <li><a href="#faq" id="nav-faq">FAQ</a></li>
         <li><a href="#contact" id="nav-contact">Contact</a></li>
@@ -72,22 +73,14 @@
         <div>
           <span class="hero-tag" id="hero-badge">Studio indépendant • Blois (41000) &amp; à distance</span>
           <h1 class="hero-title">
-            <span id="hero-title-prefix">Des sites web clairs et des</span>
-            <span class="accent" id="hero-title-highlight">automatisations qui font gagner du temps</span>
+            <span id="hero-title-prefix">Des solutions numériques pour vos</span>
+            <span class="accent" id="hero-title-highlight">projets personnels et professionnels</span>
           </h1>
-          <p class="hero-lead" id="hero-subtitle">
-            J'accompagne les PME, artisans et indépendants pour attirer plus de demandes clients, réduire les saisies manuelles et structurer leurs données — avec un interlocuteur unique du cadrage à la mise en ligne.
-          </p>
+          <p class="hero-lead" id="hero-subtitle">Un portfolio à publier, des inscriptions à gérer ou des factures à trier ? J’aide les particuliers, les indépendants, les associations et les entreprises à créer leur site, développer une application ou automatiser une tâche.</p>
 
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary" id="hero-cta-primary">Discuter de votre projet</a>
-            <a href="#projects" class="btn btn-outline" id="hero-cta-secondary">Explorer les réalisations</a>
-            <a href="assets/Ahmed_Yahya_HAJ_DARWISH_CV.pdf" download="Ahmed_Yahya_HAJ_DARWISH_CV.pdf" class="btn btn-outline" id="hero-cta-cv">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-              </svg>
-              <span id="hero-cta-cv-lbl">Télécharger mon CV</span>
-            </a>
+            <a href="#contact" class="btn btn-primary" id="hero-cta-primary">Parler de mon projet</a>
+            <a href="#services" class="btn btn-outline" id="hero-cta-secondary">Découvrir les services</a>
           </div>
 
           <div class="hero-ledger">
@@ -149,15 +142,14 @@
       <div class="container">
         <div class="section-head">
           <div class="section-index-row">
-            <span class="section-index" id="services-index">01 / OFFRES</span>
+            <span class="section-index" id="services-index">01 / SERVICES</span>
             <span class="section-rule"></span>
           </div>
-          <h2 class="section-title" id="services-title">Un cœur de métier ciblé, renforcé par deux expertises d'appui</h2>
-          <p class="section-subtitle" id="services-subtitle">
-            L'objectif est concret : moins de tâches répétitives, moins d'erreurs de saisie et une présence web qui inspire confiance.
-          </p>
+          <h2 class="section-title" id="services-title">Comment puis-je vous aider ?</h2>
+          <p class="section-subtitle" id="services-subtitle">Choisissez un point de départ ou décrivez-moi simplement ce que vous voulez faire.</p>
         </div>
 
+        <div class="guide" id="audience"></div>
         <div class="bento-services" id="services-grid"></div>
       </div>
     </section>
@@ -228,10 +220,8 @@
             <span class="section-index" id="projects-index">03 / RÉALISATIONS</span>
             <span class="section-rule"></span>
           </div>
-          <h2 class="section-title" id="projects-title">Applications en ligne &amp; projets open-source</h2>
-          <p class="section-subtitle" id="projects-subtitle">
-            Six réalisations distinctes ; cliquez sur « Détails &amp; Code » pour examiner l'architecture technique.
-          </p>
+          <h2 class="section-title" id="projects-title">Des exemples à explorer</h2>
+          <p class="section-subtitle" id="projects-subtitle">Découvrez six applications et prototypes. Ouvrez les détails techniques pour voir les outils et le code.</p>
         </div>
 
         <div class="filter-row">
@@ -246,7 +236,7 @@
         <!-- Post-Projects CTA Strip -->
         <div class="cta-strip" id="projects-cta-banner">
           <div>
-            <h3 id="projects-cta-title">Un projet de site web ou d'automatisation à cadrer ?</h3>
+            <h3 id="projects-cta-title">Une idée ou une difficulté à résoudre ?</h3>
             <p id="projects-cta-subtitle">Premier échange gratuit de 30 minutes et proposition chiffrée sur-mesure sous 24h ouvrées.</p>
           </div>
           <div class="cta-strip-btns">
@@ -267,7 +257,7 @@
             <span class="section-index" id="lab-index">04 / APERÇU INTERACTIF SIMPLIFIÉ</span>
             <span class="section-rule"></span>
           </div>
-          <h2 class="section-title" id="lab-title">Démonstration front-end de 4 logiques métier</h2>
+          <h2 class="section-title" id="lab-title">Essayez quatre démonstrations interactives</h2>
           <p class="section-subtitle" id="lab-subtitle">
             Aperçu simplifié exécuté dans le navigateur à titre illustratif ; l'application AutoML réelle et les dépôts sources sont accessibles en un clic.
           </p>
@@ -368,12 +358,8 @@
             <div class="founder-role" id="founder-role">
               Développeur Web &amp; IA, data analyste — Blois (41)
             </div>
-            <p class="founder-bio" id="founder-bio-1">
-              J'ai travaillé 8 ans comme informaticien et data analyste à l'hôpital universitaire Al Kindi (Alep), avant de me reconvertir en France dans le développement : titre de Développeur Web et Web Mobile (CCI Campus Blois, 2023), puis formation Développeur IA (École IA Microsoft by Simplon, Tours, 2024-2025).
-            </p>
-            <p class="founder-bio" id="founder-bio-2">
-              Je crée des sites web sur mesure, des outils de traitement de données et des prototypes d'IA, pour les petites entreprises et les porteurs de projet. Je parle arabe, anglais et français, et je peux vous accompagner dans la langue qui vous convient.
-            </p>
+            <p class="founder-bio" id="founder-bio-1">Je suis le fondateur de YE Creation à Blois. Après huit ans en informatique et analyse de données à l’hôpital universitaire Al Kindi à Alep, je me suis formé au développement web au CCI Campus de Blois, puis à l’IA à l’École IA Microsoft by Simplon à Tours.</p>
+            <p class="founder-bio" id="founder-bio-2">Que vous prépariez votre premier site ou cherchiez à simplifier le travail de votre équipe, je vous aide à choisir vos outils et à les prendre en main. Nous pouvons échanger en français, en arabe ou en anglais.</p>
             <p class="founder-bio-note" id="founder-bio-3">
               Premier échange gratuit, en présentiel à Blois ou à distance.
             </p>
@@ -496,6 +482,7 @@
     <!-- ====================================================================
          06 / FAQ — Split Two-Column Layout (Pre-rendered Static HTML)
          ==================================================================== -->
+    <div class="container guide" id="process"></div>
     <section id="faq">
       <div class="container faq-split">
         <div>
@@ -577,7 +564,7 @@
             <form id="ye-contact-form">
               <div class="form-row-2">
                 <div class="field">
-                  <label for="f-name" id="f-name-lbl">Votre nom / entreprise</label>
+                  <label for="f-name" id="f-name-lbl">Nom ou organisation</label>
                   <input type="text" id="f-name" required />
                 </div>
                 <div class="field">
@@ -586,9 +573,14 @@
                 </div>
               </div>
 
+              <div class="field">
+                <label for="f-profile" id="f-profile-lbl">Vous êtes…</label>
+                <select id="f-profile"></select>
+              </div>
+
               <div class="form-row-2">
                 <div class="field">
-                  <label for="f-service" id="f-service-lbl">Type de projet</label>
+                  <label for="f-service" id="f-service-lbl">De quoi avez-vous besoin ?</label>
                   <select id="f-service"></select>
                 </div>
                 <div class="field">
@@ -668,6 +660,7 @@
         <img src="assets/ye-creation-logo-light.png" alt="YE Creation — Digital &amp; AI Solutions" class="brand-logo-full brand-logo-light" style="height:28px;" />
       </div>
 
+      <span id="motto">Le numérique à la portée de tous.</span>
       <div class="footer-legal">
         <button type="button" class="legal-link-btn" id="open-mentions-btn">Mentions légales</button>
         <span aria-hidden="true">•</span>
@@ -743,9 +736,9 @@
     </svg>
   </button>
 
-  <script src="js/i18n.js?v=29"></script>
-  <script src="js/projects-data.js?v=23"></script>
-  <script src="js/app.js?v=46"></script>
-  <script src="js/chatbot.js?v=23"></script>
+  <script src="js/i18n.js?v=30"></script>
+  <script src="js/projects-data.js?v=24"></script>
+  <script src="js/app.js?v=47"></script>
+  <script src="js/chatbot.js?v=24"></script>
 </body>
 </html>

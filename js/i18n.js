@@ -1,24 +1,25 @@
 window.YE_I18N = {
   fr: {
     dir: "ltr",
-    metaTitle: "YE Creation — Studio indépendant Web & Automatisation IA | Blois",
+    metaTitle: "YE Creation — Sites web et assistance numérique à Blois",
+    metaDescription: "Sites web, applications, aide informatique et automatisation pour particuliers, indépendants, associations et entreprises à Blois et à distance.",
     nav: {
-      services: "Offres",
+      services: "Services",
       projects: "Réalisations",
-      lab: "Aperçu",
+      lab: "Démos",
       founder: "À propos",
       faq: "FAQ",
       contact: "Contact",
-      cta: "Demander un devis"
+      cta: "Demander un devis",
+      home: "Accueil"
     },
     hero: {
       badge: "Studio indépendant • Blois (41000) & à distance",
-      titlePrefix: "Des sites web clairs et des",
-      titleHighlight: "automatisations qui font gagner du temps",
-      subtitle: "J'accompagne les PME, artisans et indépendants pour attirer plus de demandes clients, réduire les saisies manuelles et structurer leurs données — avec un interlocuteur unique du cadrage à la mise en ligne.",
-      ctaPrimary: "Discuter de votre projet",
-      ctaSecondary: "Explorer les réalisations",
-      ctaCv: "Télécharger mon CV",
+      titlePrefix: "Des solutions numériques pour vos",
+      titleHighlight: "projets personnels et professionnels",
+      subtitle: "Un portfolio à publier, des inscriptions à gérer ou des factures à trier ? J’aide les particuliers, les indépendants, les associations et les entreprises à créer leur site, développer une application ou automatiser une tâche.",
+      ctaPrimary: "Parler de mon projet",
+      ctaSecondary: "Découvrir les services",
       stat1Val: "8 ans d'expérience",
       stat1Lbl: "en informatique et analyse de données",
       stat2Val: "6 projets en démonstration",
@@ -28,62 +29,109 @@ window.YE_I18N = {
       stat4Val: "Français · English · عربي",
       stat4Lbl: "accompagnement dans votre langue",
       cardHeader: "YE Creation • Application en ligne",
-      cardStatus: "Disponible"
+      cardStatus: "Disponible",
+      motto: "Le numérique à la portée de tous."
     },
     services: {
-      index: "01 / OFFRES",
-      title: "Un cœur de métier ciblé, renforcé par deux expertises d'appui",
-      subtitle: "L'objectif est concret : moins de tâches répétitives, moins d'erreurs de saisie et une présence web qui inspire confiance.",
+      index: "01 / SERVICES",
+      title: "Comment puis-je vous aider ?",
+      subtitle: "Choisissez un point de départ ou décrivez-moi simplement ce que vous voulez faire.",
       items: [
         {
-          num: "01",
-          icon: "web",
-          tier: "core",
-          tierLabel: "Offre principale",
-          image: "assets/real-webfloox-ui.jpg",
-          lightBg: false,
-          tag: "PME • Artisans • Indépendants",
-          title: "Création de sites web & applications métier",
-          desc: "Un site rapide, lisible sur mobile et pensé pour convertir vos visiteurs en prises de contact, ou un outil web adapté à votre activité.",
-          bullets: ["Design soigné mobile-first & référencement local (Blois / France)", "Formulaires conformes RGPD, administration simple & connexion API"]
+          title: "Création de sites internet",
+          desc: "Présentez vos créations ou votre activité sur un site adapté aux téléphones.",
+          bullets: [
+            "Portfolio et site vitrine",
+            "Formulaire de contact ou de devis"
+          ]
         },
         {
-          num: "02",
-          icon: "ai",
-          tier: "core",
-          tierLabel: "Offre principale",
-          image: "assets/real-automl-ui.jpg",
-          lightBg: false,
-          tag: "Gain de temps • Moins d'erreurs",
-          title: "AutoML",
-          desc: "Automatisation du nettoyage de fichiers Excel/CSV, lecture automatique de factures (OCR) et modèles prédictifs prêts à l'emploi.",
-          bullets: ["Application AutoML déployée (nettoyage CSV & suivi MLflow)", "Extraction documentaire OCR & détection de doublons"]
+          title: "Applications sur mesure",
+          desc: "Remplacez les échanges de fichiers par un espace partagé avec votre équipe.",
+          bullets: [
+            "Inscriptions et réservations",
+            "Suivi des demandes"
+          ]
         },
         {
-          num: "03",
-          icon: "data",
-          tier: "support",
-          tierLabel: "En complément",
-          image: "assets/real-etl-pipeline.jpg",
-          lightBg: false,
-          tag: "Structuration & Pilotage",
-          title: "Consolidation de données & Tableaux de bord",
-          desc: "Centralisation de vos données dispersées (tableurs, bases SQL) dans des indicateurs visuels simples à lire, dans le respect du RGPD.",
-          bullets: ["Flux automatisés (PostgreSQL, MySQL, Oracle, MongoDB)", "Tableaux de bord clairs sous Plotly & Streamlit"]
+          title: "IA et automatisation",
+          desc: "Évitez de recopier les mêmes informations chaque semaine.",
+          bullets: [
+            "Lecture de factures scannées",
+            "Classement d’images"
+          ]
         },
         {
-          num: "04",
-          icon: "iot",
-          tier: "support",
-          tierLabel: "En complément",
-          image: "assets/real-smartlast-arch.png",
-          lightBg: true,
-          tag: "Prototypes & Cloud",
-          title: "Prototypes IoT & mise en ligne Cloud",
-          desc: "Prototypage de tableau de bord connecté aux capteurs (MQTT / Flask) et déploiement de vos outils web sous Docker.",
-          bullets: ["Prototype maison connectée (prévision de température intérieure)", "Déploiement HTTPS (Docker, Render, Azure)"]
+          title: "Analyse de données",
+          desc: "Réunissez vos fichiers pour suivre vos dépenses ou vos ventes.",
+          bullets: [
+            "Nettoyage de tableaux Excel",
+            "Tableaux de bord et prévisions"
+          ]
+        },
+        {
+          title: "Assistance informatique",
+          desc: "Vous bloquez sur un outil ? Nous reprenons ensemble les étapes sur un exemple concret.",
+          bullets: [
+            "Organisation de fichiers",
+            "Prise en main de logiciels"
+          ]
+        },
+        {
+          title: "Conseil et accompagnement",
+          desc: "Avant d’investir, testez votre idée et identifiez les fonctions indispensables.",
+          bullets: [
+            "Choix des outils",
+            "Prototype à essayer"
+          ]
         }
-      ]
+      ],
+      audience: {
+        title: "À qui s’adressent mes services ?",
+        items: [
+          {
+            title: "Particuliers",
+            desc: "Publiez votre portfolio ou apprenez à utiliser un logiciel."
+          },
+          {
+            title: "Artisans et indépendants",
+            desc: "Présentez vos prestations et recevez des demandes de devis."
+          },
+          {
+            title: "Entreprises",
+            desc: "Centralisez vos données et automatisez vos rapports."
+          },
+          {
+            title: "Associations",
+            desc: "Annoncez vos événements et gérez les inscriptions."
+          },
+          {
+            title: "Porteurs de projets",
+            desc: "Testez une première version de votre idée."
+          }
+        ]
+      },
+      process: {
+        title: "Comment ça marche ?",
+        items: [
+          {
+            title: "Premier échange gratuit",
+            desc: "En 30 minutes, nous précisons votre objectif à Blois ou en visio."
+          },
+          {
+            title: "Devis personnalisé",
+            desc: "Vous recevez le détail des prestations, du prix et des délais."
+          },
+          {
+            title: "Réalisation",
+            desc: "Vous essayez la solution et partagez vos retours."
+          },
+          {
+            title: "Prise en main",
+            desc: "Je vous montre comment utiliser votre nouvel outil."
+          }
+        ]
+      }
     },
     loyol: {
       index: "02 / DÉMO INTERFACE",
@@ -106,27 +154,27 @@ window.YE_I18N = {
     },
     projects: {
       index: "03 / RÉALISATIONS",
-      title: "Applications en ligne & projets open-source",
-      subtitle: "Six réalisations distinctes ; cliquez sur « Détails & Code » pour examiner l'architecture technique.",
+      title: "Des exemples à explorer",
+      subtitle: "Découvrez six applications et prototypes. Ouvrez les détails techniques pour voir les outils et le code.",
       filters: {
         all: "Tous (6)",
         ai: "AutoML & IA (2)",
         data: "Data & OCR (2)",
         web: "Web & IoT (2)"
       },
-      btnDetails: "Détails & Code",
+      btnDetails: "Détails techniques",
       btnLive: "App Live",
       btnGithub: "GitHub"
     },
     projectsCta: {
-      title: "Un projet de site web ou d'automatisation à cadrer ?",
+      title: "Une idée ou une difficulté à résoudre ?",
       subtitle: "Premier échange gratuit de 30 minutes et proposition chiffrée sur-mesure sous 24h ouvrées.",
       primaryBtn: "Demander un devis sur-mesure",
       secondaryBtn: "Poser une question"
     },
     lab: {
       index: "04 / APERÇU INTERACTIF SIMPLIFIÉ",
-      title: "Démonstration front-end de 4 logiques métier",
+      title: "Essayez quatre démonstrations interactives",
       subtitle: "Aperçu simplifié exécuté dans le navigateur à titre illustratif ; l'application AutoML réelle et les dépôts sources sont accessibles en un clic.",
       tabs: {
         automl: "AutoML CSV",
@@ -168,8 +216,8 @@ window.YE_I18N = {
       index: "05 / À PROPOS",
       title: "Ahmed Yahya Haj Darwish",
       role: "Développeur Web & IA, data analyste — Blois (41)",
-      bio1: "J'ai travaillé 8 ans comme informaticien et data analyste à l'hôpital universitaire Al Kindi (Alep), avant de me reconvertir en France dans le développement : titre de Développeur Web et Web Mobile (CCI Campus Blois, 2023), puis formation Développeur IA (École IA Microsoft by Simplon, Tours, 2024-2025).",
-      bio2: "Je crée des sites web sur mesure, des outils de traitement de données et des prototypes d'IA, pour les petites entreprises et les porteurs de projet. Je parle arabe, anglais et français, et je peux vous accompagner dans la langue qui vous convient.",
+      bio1: "Je suis le fondateur de YE Creation à Blois. Après huit ans en informatique et analyse de données à l’hôpital universitaire Al Kindi à Alep, je me suis formé au développement web au CCI Campus de Blois, puis à l’IA à l’École IA Microsoft by Simplon à Tours.",
+      bio2: "Que vous prépariez votre premier site ou cherchiez à simplifier le travail de votre équipe, je vous aide à choisir vos outils et à les prendre en main. Nous pouvons échanger en français, en arabe ou en anglais.",
       bio3: "Premier échange gratuit, en présentiel à Blois ou à distance.",
       highlightsTitle: "Compétences",
       downloadCvBtn: "Télécharger mon CV (PDF)",
@@ -193,6 +241,10 @@ window.YE_I18N = {
       title: "Questions fréquentes",
       subtitle: "Tout ce qu'il faut savoir sur mon fonctionnement avant un premier échange.",
       items: [
+        {
+          q: "Puis-je vous contacter pour un projet personnel ?",
+          a: "Oui. Un portfolio, un fichier à organiser ou une idée à tester suffisent pour commencer. Décrivez votre besoin avec vos mots lors du premier échange gratuit."
+        },
         {
           q: "Travaillez-vous seul ou en agence ?",
           a: "YE Creation est une entreprise individuelle : je suis votre unique interlocuteur du premier échange jusqu'à la mise en ligne, sans intermédiaire."
@@ -226,16 +278,23 @@ window.YE_I18N = {
       socialLabel: "Code & Parcours",
       cvShortLink: "CV (PDF) ↓",
       formTitle: "Demander un échange ou un devis sur-mesure",
-      nameLbl: "Votre nom / entreprise",
-      namePh: "Ex : Marie Laurent — LoireTech",
+      briefTitle: "Demande de projet",
+      briefProfile: "Profil",
+      briefService: "Besoin",
+      nameLbl: "Nom ou organisation",
+      namePh: "Ex. Camille Martin",
       emailLbl: "Votre email",
-      emailPh: "contact@entreprise.fr",
-      serviceLbl: "Type de projet",
+      emailPh: "camille@example.com",
+      serviceLbl: "De quoi avez-vous besoin ?",
       serviceOpts: [
-        "Création ou refonte de site web",
-        "Application métier / AutoML / OCR",
-        "Consolidation de données / Tableau de bord",
-        "Autre besoin sur-mesure"
+        "Création de sites internet",
+        "Applications sur mesure",
+        "IA et automatisation",
+        "Analyse de données",
+        "Assistance informatique",
+        "Conseil et accompagnement",
+        "J’ai une idée à développer",
+        "Je ne sais pas encore"
       ],
       budgetLbl: "Échéance souhaitée",
       budgetOpts: [
@@ -250,7 +309,15 @@ window.YE_I18N = {
       rgpdError: "Veuillez cocher la case de consentement RGPD avant d'envoyer.",
       submitBtn: "Envoyer ma demande",
       copyBtn: "Copier le message",
-      successMsg: "Votre message est prêt ! Votre client mail s'ouvre pour l'envoyer (copié dans le presse-papiers)."
+      successMsg: "Votre message est prêt ! Votre client mail s'ouvre pour l'envoyer (copié dans le presse-papiers).",
+      profileLbl: "Vous êtes…",
+      profileOpts: [
+        "Particuliers",
+        "Artisans et indépendants",
+        "Entreprises",
+        "Associations",
+        "Porteurs de projets"
+      ]
     },
     legal: {
       mentionsLink: "Mentions légales",
@@ -290,7 +357,7 @@ window.YE_I18N = {
       launcherLabel: "Assistant",
       title: "Assistant YE Creation",
       status: "Studio indépendant • FR / AR / EN",
-      welcome: "Bonjour ! Je suis l'assistant de **YE Creation** (Blois). Posez-moi vos questions sur les offres **Web & AutoML**, les réalisations ou une demande de devis personnalisé.",
+      welcome: "Bienvenue chez **YE Creation** ! Vous avez un projet personnel, associatif ou professionnel ? Posez-moi une question sur les services, les exemples ou le premier échange gratuit.",
       placeholder: "Votre question...",
       send: "Envoyer",
       suggestions: [
@@ -306,24 +373,25 @@ window.YE_I18N = {
 
   ar: {
     dir: "rtl",
-    metaTitle: "YE Creation — استوديو مستقل لتطوير الويب وAutoML | بلوا، فرنسا",
+    metaTitle: "YE Creation — تصميم مواقع ومساعدة رقمية في بلوا",
+    metaDescription: "مواقع وتطبيقات ومساعدة تقنية وأتمتة للأفراد والمستقلين والجمعيات والشركات في بلوا وعن بُعد.",
     nav: {
-      services: "العروض",
+      services: "الخدمات",
       projects: "الأعمال",
-      lab: "معاينة",
+      lab: "تجارب",
       founder: "عني",
       faq: "الأسئلة",
       contact: "تواصل",
-      cta: "اطلب عرض سعر"
+      cta: "اطلب عرض سعر",
+      home: "الرئيسية"
     },
     hero: {
       badge: "استوديو مستقل • بلوا (41000) فرنسا وعن بُعد",
-      titlePrefix: "مواقع ويب واضحة وحلول",
-      titleHighlight: "أتمتة توفّر وقتك وتزيد طلبات عملائك",
-      subtitle: "أرافق الشركات الصغيرة والمتوسطة والمستقلين لبناء مواقع سريعة تجلب العملاء، وتقليل الإدخال اليدوي عبر أدوات AutoML وأتمتة عملية — بتواصل مباشر مع مطوّر واحد من الفكرة حتى الإطلاق.",
-      ctaPrimary: "ناقش مشروعك معي",
-      ctaSecondary: "استعرض الأعمال",
-      ctaCv: "تحميل السيرة الذاتية (CV)",
+      titlePrefix: "حلول رقمية لمشاريعك",
+      titleHighlight: "الشخصية والمهنية",
+      subtitle: "تريد عرض أعمالك على الإنترنت، أو تنظيم التسجيل في نشاط، أو فرز الفواتير؟ أساعد الأفراد والمستقلين والجمعيات والشركات في إنشاء مواقع وتطبيقات وأتمتة المهام المتكررة.",
+      ctaPrimary: "ناقش مشروعي",
+      ctaSecondary: "استكشف الخدمات",
       stat1Val: "8 سنوات خبرة",
       stat1Lbl: "في المعلوماتية وتحليل البيانات",
       stat2Val: "6 مشاريع معروضة",
@@ -333,62 +401,109 @@ window.YE_I18N = {
       stat4Val: "عربي · Français · English",
       stat4Lbl: "مرافقة باللغة التي تناسبك",
       cardHeader: "YE Creation • تطبيق حي على الإنترنت",
-      cardStatus: "متاح لمشاريع جديدة"
+      cardStatus: "متاح لمشاريع جديدة",
+      motto: "التكنولوجيا في متناول الجميع."
     },
     services: {
       index: "01 / الخدمات",
-      title: "تخصص أساسي واضح، تدعمه خبرتان تقنيتان عند الحاجة",
-      subtitle: "الهدف عملي ومباشر: تقليل المهام اليدوية المتكررة، خفض الأخطاء، وبناء واجهة رقمية تمنح عملاءك الثقة.",
+      title: "كيف يمكنني مساعدتك؟",
+      subtitle: "اختر خدمة أو أخبرني بكلماتك بما تريد إنجازه.",
       items: [
         {
-          num: "01",
-          icon: "web",
-          tier: "core",
-          tierLabel: "الخدمة الأساسية",
-          image: "assets/real-webfloox-ui.jpg",
-          lightBg: false,
-          tag: "للشركات الصغيرة والمستقلين",
-          title: "تصميم مواقع وتطبيقات ويب عملية",
-          desc: "موقع سريع ومريح على الهاتف مصمم لتحويل الزوار إلى طلبات تواصل، أو تطبيق ويب مخصص لإدارة عملك.",
-          bullets: ["تصميم متجاوب وسريع مع تهيئة محركات البحث المحلية (SEO)", "نماذج متوافقة مع RGPD ولوحة إدارة سهلة وربط API"]
+          title: "إنشاء المواقع",
+          desc: "اعرض أعمالك أو خدماتك في موقع يناسب شاشات الهاتف.",
+          bullets: [
+            "معرض أعمال وموقع تعريفي",
+            "نموذج تواصل أو طلب عرض سعر"
+          ]
         },
         {
-          num: "02",
-          icon: "ai",
-          tier: "core",
-          tierLabel: "الخدمة الأساسية",
-          image: "assets/real-automl-ui.jpg",
-          lightBg: false,
-          tag: "توفير الوقت • دقة أعلى",
-          title: "AutoML",
-          desc: "أتمتة تنظيف ملفات Excel وCSV، قراءة الفواتير تلقائياً (OCR)، وبناء نماذج تنبؤية عملية جاهزة للاستخدام.",
-          bullets: ["منصة AutoML حية لمعالجة ملفات CSV وتتبع نماذج MLflow", "استخراج بيانات الفواتير آلياً وكشف التكرار"]
+          title: "تطبيقات حسب الطلب",
+          desc: "اجمع عمل فريقك في تطبيق مشترك لتقليل تبادل الملفات.",
+          bullets: [
+            "التسجيل والحجوزات",
+            "متابعة الطلبات"
+          ]
         },
         {
-          num: "03",
-          icon: "data",
-          tier: "support",
-          tierLabel: "خدمة مساندة",
-          image: "assets/real-etl-pipeline.jpg",
-          lightBg: false,
-          tag: "تنظيم البيانات",
-          title: "توحيد البيانات ولوحات المؤشرات",
-          desc: "تجميع البيانات المبعثرة في لوحات واضحة تساعدك على متابعة مؤشرات نشاطك مع الالتزام بقواعد RGPD.",
-          bullets: ["ربط قواعد PostgreSQL وMySQL وOracle وMongoDB", "لوحات متابعة بصرية عبر Plotly وStreamlit"]
+          title: "الذكاء الاصطناعي والأتمتة",
+          desc: "وفّر وقت إعادة إدخال المعلومات كل أسبوع.",
+          bullets: [
+            "قراءة الفواتير الممسوحة ضوئيًا",
+            "تصنيف الصور"
+          ]
         },
         {
-          num: "04",
-          icon: "iot",
-          tier: "support",
-          tierLabel: "خدمة مساندة",
-          image: "assets/real-smartlast-arch.png",
-          lightBg: true,
-          tag: "نماذج أولية وسحابة",
-          title: "نماذج أولية لإنترنت الأشياء (IoT) والنشر السحابي",
-          desc: "بناء نماذج أولية للوحات مرتبطة بالحساسات (Flask · MQTT) ونشر التطبيقات عبر Docker.",
-          bullets: ["نموذج أولي للمنزل المتصل (توقع درجة الحرارة الداخلية)", "نشر مؤمّن بشهادة HTTPS عبر Docker وRender وAzure"]
+          title: "تحليل البيانات",
+          desc: "اجمع ملفاتك لمتابعة المصروفات أو المبيعات.",
+          bullets: [
+            "تنظيف جداول Excel",
+            "لوحات متابعة وتوقعات"
+          ]
+        },
+        {
+          title: "المساعدة التقنية",
+          desc: "تواجه صعوبة مع أداة رقمية؟ نطبّق الخطوات معًا على مثال من واقعك.",
+          bullets: [
+            "تنظيم الملفات",
+            "تعلّم استخدام البرامج"
+          ]
+        },
+        {
+          title: "الاستشارة والمرافقة",
+          desc: "اختبر فكرتك وحدد أهم الخصائص قبل الاستثمار في التنفيذ.",
+          bullets: [
+            "اختيار الأدوات",
+            "نموذج أولي للتجربة"
+          ]
         }
-      ]
+      ],
+      audience: {
+        title: "لمن أقدّم خدماتي؟",
+        items: [
+          {
+            title: "الأفراد",
+            desc: "انشر معرض أعمالك أو تعلّم استخدام برنامج."
+          },
+          {
+            title: "الحرفيون والمستقلون",
+            desc: "اعرض خدماتك واستقبل طلبات عروض الأسعار."
+          },
+          {
+            title: "الشركات",
+            desc: "اجمع بياناتك وأتمت إعداد التقارير."
+          },
+          {
+            title: "الجمعيات",
+            desc: "أعلن عن فعالياتك ونظّم التسجيل فيها."
+          },
+          {
+            title: "أصحاب الأفكار والمشاريع",
+            desc: "جرّب نسخة أولية من فكرتك."
+          }
+        ]
+      },
+      process: {
+        title: "كيف نعمل معًا؟",
+        items: [
+          {
+            title: "لقاء أول مجاني",
+            desc: "نحدّد هدفك خلال 30 دقيقة في بلوا أو عبر الفيديو."
+          },
+          {
+            title: "عرض سعر مخصّص",
+            desc: "تحصل على تفاصيل العمل والتكلفة والمدة."
+          },
+          {
+            title: "التنفيذ",
+            desc: "تجرّب الحل وتشارك ملاحظاتك."
+          },
+          {
+            title: "التسليم والتدريب",
+            desc: "أشرح لك كيفية استخدام أداتك الجديدة."
+          }
+        ]
+      }
     },
     loyol: {
       index: "02 / عرض واجهة",
@@ -411,27 +526,27 @@ window.YE_I18N = {
     },
     projects: {
       index: "03 / الأعمال",
-      title: "تطبيقات منشورة ومشاريع مفتوحة المصدر",
-      subtitle: "ستة مشاريع متنوعة بدون تكرار؛ اضغط «التفاصيل والكود» للاطلاع على البنية التقنية.",
+      title: "أمثلة من أعمالي",
+      subtitle: "استكشف ستة تطبيقات ونماذج أولية. ستجد الأدوات والكود ضمن التفاصيل التقنية.",
       filters: {
         all: "الكل (6)",
         ai: "AutoML والذكاء (2)",
         data: "البيانات وOCR (2)",
         web: "الويب وIoT (2)"
       },
-      btnDetails: "التفاصيل والكود",
+      btnDetails: "التفاصيل التقنية",
       btnLive: "التطبيق الحي",
       btnGithub: "GitHub"
     },
     projectsCta: {
-      title: "هل لديك فكرة موقع أو مشروع أتمتة تود مناقشته؟",
+      title: "لديك فكرة أو مشكلة تحتاج إلى حل؟",
       subtitle: "مكالمة تمهيدية مجانية (30 دقيقة) وعرض سعر مخصص بحسب احتياجك خلال 24 ساعة عمل.",
       primaryBtn: "اطلب عرض سعر مخصص",
       secondaryBtn: "اطرح سؤالاً"
     },
     lab: {
       index: "04 / عرض توضيحي مبسّط",
-      title: "معاينة تفاعلية مبسّطة في المتصفح",
+      title: "جرّب أربعة أمثلة تفاعلية",
       subtitle: "هذه الألواح هي عرض توضيحي مبسّط لشرح آلية العمل؛ أما التطبيق الحي والكود المصدري الكامل فمتاحان عبر الروابط.",
       tabs: {
         automl: "AutoML CSV",
@@ -473,8 +588,8 @@ window.YE_I18N = {
       index: "05 / عني",
       title: "أحمد يحيى حاج درويش",
       role: "مطور ويب وذكاء اصطناعي، محلل بيانات — بلوا (41)",
-      bio1: "عملت لمدة 8 سنوات كمعلوماتي ومحلل بيانات في مشفى الكندي الجامعي (حلب)، قبل أن أتجه في فرنسا إلى تطوير البرمجيات: شهادة مطور ويب وتطبيقات جوال (CCI Campus Blois، 2023)، ثم تكوين مطور ذكاء اصطناعي (École IA Microsoft by Simplon، تور، 2024-2025).",
-      bio2: "أصمم مواقع ويب مخصصة، وأدوات لمعالجة البيانات، ونماذج أولية للذكاء الاصطناعي للشركات الصغيرة وأصحاب المشاريع. أتحدث العربية والإنجليزية والفرنسية، وأرافقك باللغة التي تناسبك.",
+      bio1: "أنا مؤسس YE Creation في بلوا. عملت ثماني سنوات في المعلوماتية وتحليل البيانات بمستشفى الكندي الجامعي في حلب، ثم درست تطوير الويب في CCI Campus ببلوا والذكاء الاصطناعي في مدرسة Microsoft by Simplon بمدينة تور.",
+      bio2: "سواء كنت تنشئ موقعك الأول أو تبحث عن طريقة لتسهيل عمل فريقك، أساعدك في اختيار الأدوات وتعلّم استخدامها. نتواصل بالعربية أو الفرنسية أو الإنجليزية.",
       bio3: "اللقاء الأول مجاني، حضورياً في بلوا أو عن بُعد.",
       highlightsTitle: "المهارات",
       downloadCvBtn: "تحميل السيرة الذاتية (PDF)",
@@ -498,6 +613,10 @@ window.YE_I18N = {
       title: "إجابات واضحة قبل الانطلاق",
       subtitle: "أهم التفاصيل حول طريقة العمل والملكية والخصوصية.",
       items: [
+        {
+          q: "هل يمكنني التواصل بخصوص مشروع شخصي؟",
+          a: "نعم، قد يكون مشروعك معرض أعمال أو ملفًا يحتاج إلى تنظيم أو فكرة تريد تجربتها. اشرح حاجتك بكلماتك في اللقاء الأول المجاني."
+        },
         {
           q: "هل أتعامل مع وكالة أم معك مباشرة؟",
           a: "YE Creation نشاط فردي مستقل (Entrepreneur individuel): تتعامل معي شخصياً من أول مكالمة وحتى إطلاق المشروع دون وسطاء."
@@ -531,16 +650,23 @@ window.YE_I18N = {
       socialLabel: "الحسابات المهنية",
       cvShortLink: "السيرة الذاتية (PDF) ↓",
       formTitle: "طلب استشارة أو عرض سعر مخصص",
-      nameLbl: "الاسم / اسم النشاط",
-      namePh: "مثال: شركة النور",
+      briefTitle: "طلب مشروع",
+      briefProfile: "الفئة",
+      briefService: "الخدمة",
+      nameLbl: "الاسم أو اسم الجهة",
+      namePh: "مثال، نور أحمد",
       emailLbl: "البريد الإلكتروني",
-      emailPh: "contact@company.com",
-      serviceLbl: "نوع المشروع",
+      emailPh: "nour@example.com",
+      serviceLbl: "ما الذي تحتاجه؟",
       serviceOpts: [
-        "تصميم أو تطوير موقع ويب",
-        "تطبيق أعمال / AutoML / قراءة فواتير OCR",
-        "تنظيم بيانات / لوحة مؤشرات",
-        "مشروع مخصص آخر"
+        "إنشاء المواقع",
+        "تطبيقات حسب الطلب",
+        "الذكاء الاصطناعي والأتمتة",
+        "تحليل البيانات",
+        "المساعدة التقنية",
+        "الاستشارة والمرافقة",
+        "لدي فكرة أريد تطويرها",
+        "لم أحدد بعد"
       ],
       budgetLbl: "الوقت المفضل للبدء",
       budgetOpts: [
@@ -555,7 +681,15 @@ window.YE_I18N = {
       rgpdError: "يرجى تحديد مربع الموافقة على سياسة الخصوصية (RGPD) قبل الإرسال.",
       submitBtn: "إرسال الطلب",
       copyBtn: "نسخ الرسالة",
-      successMsg: "تم تجهيز رسالتك! سيُفتح تطبيق البريد لإرسالها (وتم نسخها إلى الحافظة)."
+      successMsg: "تم تجهيز رسالتك! سيُفتح تطبيق البريد لإرسالها (وتم نسخها إلى الحافظة).",
+      profileLbl: "من يطلب الخدمة؟",
+      profileOpts: [
+        "الأفراد",
+        "الحرفيون والمستقلون",
+        "الشركات",
+        "الجمعيات",
+        "أصحاب الأفكار والمشاريع"
+      ]
     },
     legal: {
       mentionsLink: "البيانات القانونية",
@@ -595,7 +729,7 @@ window.YE_I18N = {
       launcherLabel: "المساعد",
       title: "مساعد YE Creation",
       status: "استوديو مستقل • عربي / FR / EN",
-      welcome: "أهلاً بك في **YE Creation** (بلوا، فرنسا)! اسألني عن خدمات **تطوير الويب وAutoML**، أو المشاريع المنشورة، أو طلب عرض سعر مخصص.",
+      welcome: "أهلاً بك في **YE Creation**! لديك مشروع شخصي أو مهني أو تعمل مع جمعية؟ اسألني عن الخدمات والأمثلة أو اللقاء الأول المجاني.",
       placeholder: "اكتب سؤالك...",
       send: "إرسال",
       suggestions: [
@@ -611,24 +745,25 @@ window.YE_I18N = {
 
   en: {
     dir: "ltr",
-    metaTitle: "YE Creation — Independent Web & AI Automation Studio | Blois, France",
+    metaTitle: "YE Creation — Websites and digital support in Blois",
+    metaDescription: "Websites, apps, digital support and automation for individuals, freelancers, nonprofits and businesses in Blois and online.",
     nav: {
       services: "Services",
       projects: "Work",
-      lab: "Preview",
+      lab: "Demos",
       founder: "About",
       faq: "FAQ",
       contact: "Contact",
-      cta: "Request a Quote"
+      cta: "Request a Quote",
+      home: "Home"
     },
     hero: {
       badge: "Independent Studio • Blois (41000), France & Remote",
-      titlePrefix: "Clear websites and",
-      titleHighlight: "automations that save you hours every week",
-      subtitle: "I help small businesses and independent founders attract more client inquiries, eliminate repetitive data entry, and organize their data — working directly with one engineer from scoping to launch.",
-      ctaPrimary: "Discuss Your Project",
-      ctaSecondary: "Explore Selected Work",
-      ctaCv: "Download CV",
+      titlePrefix: "Digital solutions for your",
+      titleHighlight: "personal and professional projects",
+      subtitle: "Want to share your portfolio, manage registrations or sort invoices? I help individuals, freelancers, nonprofits and businesses build websites, create apps and automate repetitive tasks.",
+      ctaPrimary: "Discuss my project",
+      ctaSecondary: "Explore services",
       stat1Val: "8 years' experience",
       stat1Lbl: "in IT systems and data analysis",
       stat2Val: "6 demo projects",
@@ -638,62 +773,109 @@ window.YE_I18N = {
       stat4Val: "Français · English · عربي",
       stat4Lbl: "guidance in the language that suits you",
       cardHeader: "YE Creation • Live Application",
-      cardStatus: "Available"
+      cardStatus: "Available",
+      motto: "Digital solutions for everyone."
     },
     services: {
       index: "01 / SERVICES",
-      title: "Focused core services, backed by two technical capabilities",
-      subtitle: "Built for measurable business impact: less manual work, fewer spreadsheet errors, and a website that converts visitors.",
+      title: "How can I help?",
+      subtitle: "Pick a service or tell me in your own words what you want to do.",
       items: [
         {
-          num: "01",
-          icon: "web",
-          tier: "core",
-          tierLabel: "Core Service",
-          image: "assets/real-webfloox-ui.jpg",
-          lightBg: false,
-          tag: "SMBs • Local Businesses • Founders",
-          title: "Websites & Custom Business Web Apps",
-          desc: "A fast, mobile-first website designed to generate client inquiries, or a custom internal web tool tailored to your workflow.",
-          bullets: ["Clean responsive UI & local SEO structure", "GDPR-compliant forms, admin dashboards & API integrations"]
+          title: "Website design",
+          desc: "Show your work or services on a mobile-friendly site.",
+          bullets: [
+            "Portfolios and business websites",
+            "Contact and quote forms"
+          ]
         },
         {
-          num: "02",
-          icon: "ai",
-          tier: "core",
-          tierLabel: "Core Service",
-          image: "assets/real-automl-ui.jpg",
-          lightBg: false,
-          tag: "Save Hours • Fewer Errors",
-          title: "AutoML",
-          desc: "Automated Excel/CSV data cleanup, cloud invoice extraction (OCR), and practical predictive models.",
-          bullets: ["Live AutoML app for CSV cleaning & MLflow tracking", "Automated invoice OCR & duplicate detection"]
+          title: "Custom applications",
+          desc: "Give your team a shared workspace to cut down on file exchanges.",
+          bullets: [
+            "Registrations and bookings",
+            "Request tracking"
+          ]
         },
         {
-          num: "03",
-          icon: "data",
-          tier: "support",
-          tierLabel: "Supporting Work",
-          image: "assets/real-etl-pipeline.jpg",
-          lightBg: false,
-          tag: "Data Clarity",
-          title: "Data Consolidation & Dashboards",
-          desc: "Unify scattered spreadsheets and SQL databases into clear visual dashboards aligned with GDPR requirements.",
-          bullets: ["Automated pipelines (PostgreSQL, MySQL, Oracle, MongoDB)", "Clean visual reporting with Plotly & Streamlit"]
+          title: "AI and automation",
+          desc: "Save time on weekly data entry.",
+          bullets: [
+            "Read scanned invoices",
+            "Classify images"
+          ]
         },
         {
-          num: "04",
-          icon: "iot",
-          tier: "support",
-          tierLabel: "Supporting Work",
-          image: "assets/real-smartlast-arch.png",
-          lightBg: true,
-          tag: "Prototypes & Cloud",
-          title: "IoT Prototypes & Cloud Hosting",
-          desc: "Sensor dashboard prototyping (Flask · MQTT) and reliable HTTPS deployment for your web tools.",
-          bullets: ["Connected-home prototype (indoor temperature prediction)", "Containerized hosting on Docker, Render & Azure"]
+          title: "Data analysis",
+          desc: "Bring your files together to track expenses or sales.",
+          bullets: [
+            "Clean up spreadsheets",
+            "Dashboards and forecasts"
+          ]
+        },
+        {
+          title: "Digital support",
+          desc: "Stuck on a digital task? We’ll work through it together using your own example.",
+          bullets: [
+            "Organise files",
+            "Learn to use software"
+          ]
+        },
+        {
+          title: "Advice and planning",
+          desc: "Test your idea and identify the essentials before investing.",
+          bullets: [
+            "Choose tools",
+            "Try a prototype"
+          ]
         }
-      ]
+      ],
+      audience: {
+        title: "Who do I work with?",
+        items: [
+          {
+            title: "Individuals",
+            desc: "Publish a portfolio or learn a new tool."
+          },
+          {
+            title: "Tradespeople and freelancers",
+            desc: "Show your services and receive quote requests."
+          },
+          {
+            title: "Businesses",
+            desc: "Bring data together and automate reporting."
+          },
+          {
+            title: "Nonprofits",
+            desc: "Promote events and manage sign-ups."
+          },
+          {
+            title: "Project founders",
+            desc: "Try out an early version of your idea."
+          }
+        ]
+      },
+      process: {
+        title: "How it works",
+        items: [
+          {
+            title: "Free introduction",
+            desc: "We spend 30 minutes discussing your goal in Blois or online."
+          },
+          {
+            title: "Custom quote",
+            desc: "You receive a scope, price and timeline."
+          },
+          {
+            title: "Development",
+            desc: "You try the solution and share feedback."
+          },
+          {
+            title: "Handover",
+            desc: "I walk you through your new tool."
+          }
+        ]
+      }
     },
     loyol: {
       index: "02 / UI SHOWCASE",
@@ -716,27 +898,27 @@ window.YE_I18N = {
     },
     projects: {
       index: "03 / SELECTED WORK",
-      title: "Live applications & open-source repositories",
-      subtitle: "Six distinct projects; click “Details & Code” to inspect the architecture and code snippets.",
+      title: "Projects to explore",
+      subtitle: "Explore six apps and prototypes. Open the technical details for tools and source code.",
       filters: {
         all: "All (6)",
         ai: "AutoML & AI (2)",
         data: "Data & OCR (2)",
         web: "Web & IoT (2)"
       },
-      btnDetails: "Details & Code",
+      btnDetails: "Technical details",
       btnLive: "Live App",
       btnGithub: "GitHub"
     },
     projectsCta: {
-      title: "Planning a website or workflow automation?",
+      title: "Have an idea or a problem to solve?",
       subtitle: "Free 30-minute discovery call and a tailored fixed-scope quote within 24 business hours.",
       primaryBtn: "Request a Tailored Quote",
       secondaryBtn: "Ask a Question"
     },
     lab: {
       index: "04 / SIMPLIFIED BROWSER PREVIEW",
-      title: "Front-end preview of 4 project workflows",
+      title: "Try four interactive demos",
       subtitle: "Simplified client-side previews illustrating each workflow; open the live AutoML server or GitHub repos for the production code.",
       tabs: {
         automl: "AutoML CSV",
@@ -778,8 +960,8 @@ window.YE_I18N = {
       index: "05 / ABOUT",
       title: "Ahmed Yahya Haj Darwish",
       role: "Web & AI Developer, Data Analyst — Blois (41)",
-      bio1: "I worked for 8 years as an IT specialist and data analyst at Al Kindi University Hospital (Aleppo) before retraining in software development in France: Web & Mobile Web Developer title (CCI Campus Blois, 2023), followed by AI Developer training (École IA Microsoft by Simplon, Tours, 2024-2025).",
-      bio2: "I build custom websites, data-processing tools, and AI prototypes for small businesses and project founders. I speak Arabic, English, and French, and can work with you in whichever language you prefer.",
+      bio1: "I founded YE Creation in Blois. After eight years in IT and data analysis at Al Kindi University Hospital in Aleppo, I trained in web development at CCI Campus Blois and AI at École IA Microsoft by Simplon in Tours.",
+      bio2: "Whether you’re building your first website or simplifying your team’s work, I help you choose tools and learn to use them. We can work in English, French or Arabic.",
       bio3: "Free initial consultation, in person in Blois or remotely.",
       highlightsTitle: "Skills",
       downloadCvBtn: "Download CV (PDF)",
@@ -803,6 +985,10 @@ window.YE_I18N = {
       title: "Frequently asked questions",
       subtitle: "Clear answers on how I work before our first call.",
       items: [
+        {
+          q: "Can I get in touch about a personal project?",
+          a: "Yes. A portfolio, a file to organise or an idea to test is enough to get started. Describe your goal in your own words during the free first call."
+        },
         {
           q: "Are you an agency or an independent developer?",
           a: "YE Creation is a registered French sole proprietorship (Entrepreneur individuel): you work directly with me from our first call to launch."
@@ -836,16 +1022,23 @@ window.YE_I18N = {
       socialLabel: "Code & Profile",
       cvShortLink: "CV (PDF) ↓",
       formTitle: "Request a Tailored Quote or Intro Call",
-      nameLbl: "Name / Business",
-      namePh: "e.g. Jane Doe — Acme SAS",
+      briefTitle: "Project enquiry",
+      briefProfile: "Profile",
+      briefService: "Service",
+      nameLbl: "Name or organisation",
+      namePh: "e.g. Alex Smith",
       emailLbl: "Email",
-      emailPh: "contact@company.com",
-      serviceLbl: "Project Type",
+      emailPh: "alex@example.com",
+      serviceLbl: "What do you need?",
       serviceOpts: [
-        "Business Website Creation or Redesign",
-        "Custom Web App / AutoML / OCR",
-        "Data Consolidation / Dashboard",
-        "Other Custom Project"
+        "Website design",
+        "Custom applications",
+        "AI and automation",
+        "Data analysis",
+        "Digital support",
+        "Advice and planning",
+        "I have an idea",
+        "I’m not sure yet"
       ],
       budgetLbl: "Preferred Timeline",
       budgetOpts: [
@@ -860,7 +1053,15 @@ window.YE_I18N = {
       rgpdError: "Please check the GDPR consent box before submitting.",
       submitBtn: "Send Inquiry",
       copyBtn: "Copy Message",
-      successMsg: "Your message is ready! Opening your email client to send it (also copied to clipboard)."
+      successMsg: "Your message is ready! Opening your email client to send it (also copied to clipboard).",
+      profileLbl: "Who is this for?",
+      profileOpts: [
+        "Individuals",
+        "Tradespeople and freelancers",
+        "Businesses",
+        "Nonprofits",
+        "Project founders"
+      ]
     },
     legal: {
       mentionsLink: "Legal Notice",
@@ -900,7 +1101,7 @@ window.YE_I18N = {
       launcherLabel: "Assistant",
       title: "YE Creation Assistant",
       status: "Independent Studio • FR / AR / EN",
-      welcome: "Hi! I'm the assistant for **YE Creation** (Blois, France). Ask me about **Web & AutoML** services, live projects, or requesting a tailored quote.",
+      welcome: "Welcome to **YE Creation**! Working on a personal, community or business project? Ask about services, examples or the free introductory call.",
       placeholder: "Ask a question...",
       send: "Send",
       suggestions: [

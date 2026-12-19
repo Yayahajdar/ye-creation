@@ -21,23 +21,28 @@
   }
 
   /* ==========================================================================
-     Render Asymmetric Bento Services (2 Core + 2 Compact Supporting)
+     Services and project guidance
      ========================================================================== */
+  function renderGuide(id, group) {
+    const list = id === "process" ? "ol" : "ul";
+    document.getElementById(id).innerHTML = `
+      <h3>${group.title}</h3>
+      <${list}>
+        ${group.items.map(item => `
+          <li><h4>${item.title}</h4><p>${item.desc}</p></li>
+        `).join("")}
+      </${list}>`;
+  }
+
   function renderServices(dict) {
+    renderGuide("audience", dict.services.audience);
+    renderGuide("process", dict.services.process);
     const grid = document.getElementById("services-grid");
-    if (!grid) return;
     grid.innerHTML = dict.services.items
       .map(
         (srv) => `
-      <article class="bento-card ${srv.tier === "core" ? "is-core" : "is-support"}">
-        <div class="bento-media ${srv.lightBg ? "is-doc" : ""}">
-          <img src="${srv.image}" alt="${srv.title}" loading="lazy" />
-        </div>
+      <article class="bento-card">
         <div class="bento-body">
-          <div class="bento-meta">
-            <span class="bento-num">${srv.num} — ${srv.tag}</span>
-            <span class="tier-pill ${srv.tier === "core" ? "is-core" : "is-support"}">${srv.tierLabel}</span>
-          </div>
           <h3>${srv.title}</h3>
           <p>${srv.desc}</p>
           <ul class="clean-bullets">
@@ -105,9 +110,6 @@
             </div>
             <h3>${p.title[currentLang]}</h3>
             <p>${p.summary[currentLang]}</p>
-            <div class="stack-tags">
-              ${p.stack.map((t) => `<span class="stack-tag">${t}</span>`).join("")}
-            </div>
           </div>
         </div>
         <div class="project-footer">
@@ -186,18 +188,18 @@
   }
 
   function renderContactSelects(dict) {
-    const srvSel = document.getElementById("f-service");
-    const bdgSel = document.getElementById("f-timeline");
-    if (srvSel) {
-      srvSel.innerHTML = dict.contact.serviceOpts
-        .map((opt) => `<option value="${opt}">${opt}</option>`)
-        .join("");
+    function setOptions(id, choices, placeholder) {
+      const select = document.getElementById(id);
+      const previous = select.selectedIndex;
+      const options = choices.map(label => new Option(label, label));
+      if (placeholder) options.unshift(new Option(placeholder, ""));
+      select.replaceChildren(...options);
+      if (previous >= 0) select.selectedIndex = previous;
     }
-    if (bdgSel) {
-      bdgSel.innerHTML = dict.contact.budgetOpts
-        .map((opt) => `<option value="${opt}">${opt}</option>`)
-        .join("");
-    }
+
+    setOptions("f-profile", dict.contact.profileOpts, "—");
+    setOptions("f-service", dict.contact.serviceOpts, "—");
+    setOptions("f-timeline", dict.contact.budgetOpts);
   }
 
   /* ==========================================================================
@@ -630,6 +632,9 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = d.dir;
     document.title = d.metaTitle;
+    document.querySelector('meta[name="description"]').content = d.metaDescription;
+    setText("nav-home", d.nav.home);
+    setText("f-profile-lbl", d.contact.profileLbl);
 
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === lang);
@@ -650,7 +655,7 @@
     setText("hero-subtitle", d.hero.subtitle);
     setText("hero-cta-primary", d.hero.ctaPrimary);
     setText("hero-cta-secondary", d.hero.ctaSecondary);
-    setText("hero-cta-cv-lbl", d.hero.ctaCv);
+    setText("motto", d.hero.motto);
     setText("stat-1-val", d.hero.stat1Val);
     setText("stat-1-lbl", d.hero.stat1Lbl);
     setText("stat-2-val", d.hero.stat2Val);
@@ -2001,20 +2006,17 @@
     }
 
     function buildProjectBrief() {
-      const name = getVal("f-name", "").trim() || "Client";
-      const email = getVal("f-email", "").trim() || "-";
-      const service = getVal("f-service", "");
-      const timeline = getVal("f-timeline", "");
-      const msg = getVal("f-msg", "").trim() || "-";
-
-      return (
-        `[YE Creation — Demande de projet]\n` +
-        `Nom / Entreprise : ${name}\n` +
-        `Email : ${email}\n` +
-        `Projet : ${service}\n` +
-        `Échéance : ${timeline}\n\n` +
-        `Message :\n${msg}`
-      );
+      const labels = window.YE_I18N[currentLang].contact;
+      const fields = [
+        [labels.nameLbl, "f-name"],
+        [labels.emailLbl, "f-email"],
+        [labels.briefProfile, "f-profile"],
+        [labels.briefService, "f-service"],
+        [labels.budgetLbl, "f-timeline"],
+        [labels.msgLbl, "f-msg"]
+      ];
+      const lines = fields.map(([label, id]) => `${label}: ${getVal(id, "").trim() || "—"}`);
+      return [`[YE Creation — ${labels.briefTitle}]`, ...lines].join("\n");
     }
 
     if (form) {
@@ -2029,7 +2031,7 @@
           return;
         }
         const brief = buildProjectBrief();
-        const service = getVal("f-service", "Projet Web / AutoML");
+        const service = getVal("f-service", window.YE_I18N[currentLang].contact.briefTitle);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(brief).catch(() => {});
         }
@@ -2037,7 +2039,7 @@
           feedback.textContent = window.YE_I18N[currentLang].contact.successMsg;
           feedback.classList.add("visible");
         }
-        const subject = encodeURIComponent(`YE Creation — Demande : ${service}`);
+        const subject = encodeURIComponent(`YE Creation — ${service}`);
         const body = encodeURIComponent(brief);
         window.location.href = `mailto:ayhdoct@gmail.com?subject=${subject}&body=${body}`;
       });

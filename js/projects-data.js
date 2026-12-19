@@ -12,14 +12,14 @@ window.YE_PROJECTS = [
     year: "2025",
     stack: ["Django", "Scikit-learn", "MLflow", "Docker"],
     title: {
-      fr: "AutoML",
-      ar: "AutoML — تنظيف CSV والنماذج التنبؤية",
-      en: "AutoML"
+      fr: "Prévoir les tendances d’un fichier CSV",
+      ar: "توقّع الاتجاهات من ملف CSV",
+      en: "Forecast trends from a CSV"
     },
     summary: {
-      fr: "Nettoyer un fichier CSV et tester plusieurs modèles de prévision, sans écrire de code.",
-      ar: "تنظيف ملفات CSV واختبار عدة نماذج تنبؤية مباشرة من المتصفح، دون كتابة كود.",
-      en: "Clean a CSV file and benchmark multiple forecasting models without writing code."
+      fr: "Des données incomplètes ? AutoML repère les valeurs manquantes et compare plusieurs modèles pour vous aider à choisir une prévision.",
+      ar: "بيانات ناقصة؟ يكشف AutoML الخانات الفارغة ويقارن النماذج لتسهيل اختيار التوقع الأنسب.",
+      en: "Missing data? AutoML flags gaps and compares models so you can choose a forecast."
     },
     architecture: {
       fr: [
@@ -57,14 +57,14 @@ csv_processor/         # Traitement CSV & modèles
     year: "2025",
     stack: ["FastAPI", "PostgreSQL", "MongoDB"],
     title: {
-      fr: "Pipeline ETL",
-      ar: "خط تجميع البيانات (Pipeline ETL)",
-      en: "ETL Pipeline"
+      fr: "Réunir cinq sources de données",
+      ar: "تجميع خمسة مصادر بيانات",
+      en: "Combine five data sources"
     },
     summary: {
-      fr: "Rassembler 5 sources de données dans une base fiable, avec contrôle RGPD.",
-      ar: "تجميع 5 مصادر بيانات مختلفة في قاعدة بيانات موحدة وموثوقة، مع فحص توافق RGPD.",
-      en: "Consolidate 5 disparate data sources into a reliable database with GDPR checks."
+      fr: "Les chiffres sont dispersés. Un traitement automatique les regroupe et vérifie leur cohérence pour faciliter les analyses.",
+      ar: "تتوزع الأرقام على عدة ملفات. تجمعها الأداة وتتحقق من اتساقها لتسهيل التحليل.",
+      en: "Figures are scattered across files. The tool brings them together and checks consistency for easier analysis."
     },
     architecture: {
       fr: [
@@ -100,14 +100,14 @@ def trigger(background_tasks: BackgroundTasks, _: bool = Depends(verify_api_key)
     year: "2026",
     stack: ["Flask", "MQTT", "Random Forest"],
     title: {
-      fr: "Maison connectée (Prototype)",
-      ar: "المنزل المتصل (نموذج أولي Prototype)",
-      en: "Connected Home (Prototype)"
+      fr: "Anticiper la température à la maison",
+      ar: "توقّع حرارة المنزل",
+      en: "Predict indoor temperature"
     },
     summary: {
-      fr: "Prototype qui prédit la température intérieure à partir des capteurs.",
-      ar: "نموذج أولي (Prototype) يتنبأ بدرجة الحرارة الداخلية انطلاقاً من قراءات الحساسات.",
-      en: "Prototype that predicts indoor temperature from room sensor readings."
+      fr: "Pour prévoir les variations de température, ce prototype utilise les relevés des capteurs et affiche une estimation avant de régler le chauffage.",
+      ar: "يستخدم هذا النموذج الأولي قراءات الحساسات لتقدير حرارة المنزل قبل ضبط التدفئة.",
+      en: "To help plan heating, this prototype uses sensor readings to estimate indoor temperature."
     },
     architecture: {
       fr: [
@@ -136,20 +136,20 @@ from models.ml_model import TemperaturePredictor   # Random Forest
     category: "web",
     image: "assets/real-webfloox-ui.jpg",
     lightBg: false,
-    repoUrl: "https://github.com/Yayahajdar/IA_projet/tree/main/Webfloox",
+    repoUrl: "https://github.com/Yayahajdar/IA_projet/tree/main/webfloox",
     repoLabel: "IA_projet/Webfloox",
     badge: "Application Web",
     year: "2024",
     stack: ["Python", "SQL", "Scikit-learn", "HTML/CSS"],
     title: {
-      fr: "Webfloox — Suggestions de films",
-      ar: "Webfloox — البحث واقتراح الأفلام المتشابهة",
-      en: "Webfloox — Movie Search & Suggestions"
+      fr: "Trouver un film à votre goût",
+      ar: "اعثر على فيلم يناسبك",
+      en: "Find a film you’ll enjoy"
     },
     summary: {
-      fr: "Rechercher un film et obtenir des recommandations similaires avec gestion de favoris.",
-      ar: "البحث عن أي فيلم والحصول على اقتراحات مشابهة مع حساب مستخدم وقائمة مفضلة.",
-      en: "Search movies and get similarity-based suggestions with user login and favorites."
+      fr: "En panne d’inspiration ? Recherchez un film que vous aimez et gardez les suggestions similaires dans vos favoris.",
+      ar: "تحتار ماذا تشاهد؟ ابحث عن فيلم تحبه واحفظ الأفلام المشابهة في المفضلة.",
+      en: "Unsure what to watch? Search for a favourite film and save similar suggestions for later."
     },
     architecture: {
       fr: [
@@ -184,14 +184,14 @@ Netfloox/modèle relationnel de données.png # Base SQL à 8 tables`
     year: "2024",
     stack: ["Python", "Azure Vision", "SQL"],
     title: {
-      fr: "Lecture automatique de factures (OCR)",
-      ar: "قراءة الفواتير تلقائياً (OCR)",
-      en: "Automated Invoice Reader (OCR)"
+      fr: "Lire les factures automatiquement",
+      ar: "قراءة الفواتير تلقائيًا",
+      en: "Read invoices automatically"
     },
     summary: {
-      fr: "Extraire montants et QR codes de factures scannées sans ressaisie manuelle.",
-      ar: "استخراج المبالغ ورموز QR من الفواتير الممسوحة ضوئياً دون إعادة إدخال يدوي.",
-      en: "Extract totals and QR codes from scanned invoices without manual data entry."
+      fr: "La saisie manuelle prend du temps. Ce prototype extrait les montants et les codes QR des factures scannées pour limiter la ressaisie.",
+      ar: "تستغرق كتابة الفواتير وقتًا. يستخرج النموذج المبالغ ورموز QR من الصور لتقليل الإدخال اليدوي.",
+      en: "Manual entry takes time. This prototype reads amounts and QR codes from scanned invoices to reduce retyping."
     },
     architecture: {
       fr: [
@@ -226,14 +226,14 @@ curl -s -H "Ocp-Apim-Subscription-Key: $VISION_KEY" \\
     year: "2024",
     stack: ["Python", "Azure Speech", "XLM-RoBERTa", "Keras"],
     title: {
-      fr: "Requête météo vocale & tri d'images (Prototypes)",
-      ar: "استعلام صوتي وتصنيف صور (نماذج أولية)",
-      en: "Voice Weather Query & Image Sorting (Prototypes)"
+      fr: "Demander la météo ou trier des images",
+      ar: "الاستعلام الصوتي عن الطقس وفرز الصور",
+      en: "Ask about weather or sort images"
     },
     summary: {
-      fr: "Prototypes de formation : dicter une ville à la voix pour afficher la météo et classer des images.",
-      ar: "نماذج تطبيقية: نطق اسم المدينة صوتياً لعرض الطقس، وتصنيف الصور والرسائل النصية.",
-      en: "Training prototypes: speak a city name aloud to fetch weather, plus image and text sorting."
+      fr: "Deux prototypes pour éviter la saisie et le tri manuel. Dictez une ville pour obtenir la météo ou laissez un modèle classer vos images.",
+      ar: "نموذجان لتقليل الكتابة والفرز اليدوي. انطق اسم المدينة لمعرفة الطقس أو استخدم نموذجًا لتصنيف صورك.",
+      en: "Two prototypes save typing and sorting. Say a city name for a forecast or use a model to classify images."
     },
     architecture: {
       fr: [
