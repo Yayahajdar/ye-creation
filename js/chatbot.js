@@ -363,9 +363,9 @@
       weight: 3,
       keywords: ["siren", "siret", "legal", "legales", "mentions", "statut", "entrepreneur", "auto-entrepreneur", "micro-entreprise", "entreprise", "قانوني", "قانونيه", "سجل", "رسمي", "ترخيص", "سيرين"],
       reply: {
-        fr: "Informations légales officielles :\n• **Nom légal** : Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (EI)\n• **Nom commercial** : YE Creation\n• **Siège** : Blois (41000), France\n• **SIREN** : **134 124 387** *(SIRET en cours d'activation)*",
-        ar: "البيانات القانونية الرسمية:\n• **الاسم القانوني**: Ahmed Yahya HAJ DARWISH — Entrepreneur individuel\n• **الاسم التجاري**: YE Creation\n• **العنوان**: Blois (41000), France\n• **رقم SIREN**: **134 124 387** *(ورقم SIRET فور تفعيله)*",
-        en: "Official legal registration:\n• **Legal Name**: Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (Sole Proprietor)\n• **Trade Name**: YE Creation\n• **Location**: Blois (41000), France\n• **SIREN**: **134 124 387** *(SIRET pending activation)*"
+        fr: "Informations légales officielles :\n• **Nom légal** : Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (EI)\n• **Nom commercial** : YE Creation\n• **Siège** : Blois (41000), France\n• **SIREN** : **134 124 387**\n• **SIRET**: **134 124 387 00017**",
+        ar: "البيانات القانونية الرسمية:\n• **الاسم القانوني**: Ahmed Yahya HAJ DARWISH — Entrepreneur individuel\n• **الاسم التجاري**: YE Creation\n• **العنوان**: Blois (41000), France\n• **رقم SIREN**: **134 124 387**\n• **SIRET**: **134 124 387 00017**",
+        en: "Official legal registration:\n• **Legal Name**: Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (Sole Proprietor)\n• **Trade Name**: YE Creation\n• **Location**: Blois (41000), France\n• **SIREN**: **134 124 387**\n• **SIRET**: **134 124 387 00017**"
       },
       actions: [
         { href: "#contact", label: { fr: "📝 Me contacter", ar: "📝 تواصل معي", en: "📝 Contact Me" } }
