@@ -296,7 +296,7 @@ window.YE_I18N = {
       locLabel: "Localisation",
       locValue: "Blois (41000), France — Sur place & à distance",
       legalIdLabel: "Identité légale",
-      legalIdValue: "Ahmed Yahya HAJ DARWISH — EI • SIREN 134 124 387",
+      legalIdValue: "Ahmed Yahya HAJ DARWISH — EI • SIREN 134 124 387 • SIRET 134 124 387 00017",
       socialLabel: "Code & Parcours",
       cvShortLink: "CV (PDF) ↓",
       formTitle: "Demander un échange ou un devis sur-mesure",
@@ -351,7 +351,8 @@ window.YE_I18N = {
         <p><strong>Éditeur / Nom légal :</strong> Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (EI).</p>
         <p><strong>Nom commercial :</strong> YE Creation.</p>
         <p><strong>Siège :</strong> Blois (41000), France.</p>
-        <p><strong>Numéro SIREN :</strong> 134 124 387 <em>(numéro SIRET en cours d'activation)</em>.</p>
+        <p><strong>Numéro SIREN :</strong> 134 124 387.</p>
+        <p><strong>SIRET:</strong> <bdi dir="ltr">134 124 387 00017</bdi>.</p>
         <p><strong>Directeur de la publication :</strong> Ahmed Yahya HAJ DARWISH.</p>
         <p><strong>Contact :</strong> via le formulaire de contact du site.</p>
         <p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) / Netlify, Inc. (512 2nd Street, Suite 200, San Francisco, CA 94107, USA).</p>
@@ -690,7 +691,7 @@ window.YE_I18N = {
       locLabel: "العنوان",
       locValue: "بلوا (Blois 41000)، فرنسا — حضوري وعن بُعد",
       legalIdLabel: "البيانات الرسمية",
-      legalIdValue: "Ahmed Yahya HAJ DARWISH — EI • SIREN 134 124 387",
+      legalIdValue: "Ahmed Yahya HAJ DARWISH — EI • SIREN 134 124 387 • SIRET 134 124 387 00017",
       socialLabel: "الحسابات المهنية",
       cvShortLink: "السيرة الذاتية (PDF) ↓",
       formTitle: "طلب استشارة أو عرض سعر مخصص",
@@ -745,7 +746,8 @@ window.YE_I18N = {
         <p><strong>الاسم القانوني / الناشر:</strong> Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (مؤسسة فردية).</p>
         <p><strong>الاسم التجاري:</strong> YE Creation.</p>
         <p><strong>العنوان:</strong> Blois (41000), France.</p>
-        <p><strong>رقم SIREN:</strong> 134 124 387 <em>(ورقم SIRET يُضاف فور تفعيله)</em>.</p>
+        <p><strong>رقم SIREN:</strong> 134 124 387.</p>
+        <p><strong>SIRET:</strong> <bdi dir="ltr">134 124 387 00017</bdi>.</p>
         <p><strong>مسؤول النشر:</strong> Ahmed Yahya HAJ DARWISH.</p>
         <p><strong>التواصل:</strong> عبر نموذج التواصل في الموقع.</p>
         <p><strong>الاستضافة:</strong> GitHub Pages (GitHub, Inc.) / Netlify, Inc.</p>
@@ -1084,7 +1086,7 @@ window.YE_I18N = {
       locLabel: "Location",
       locValue: "Blois (41000), France — On-site & Remote",
       legalIdLabel: "Legal Registration",
-      legalIdValue: "Ahmed Yahya HAJ DARWISH — EI • SIREN 134 124 387",
+      legalIdValue: "Ahmed Yahya HAJ DARWISH — EI • SIREN 134 124 387 • SIRET 134 124 387 00017",
       socialLabel: "Code & Profile",
       cvShortLink: "CV (PDF) ↓",
       formTitle: "Request a Tailored Quote or Intro Call",
@@ -1139,7 +1141,8 @@ window.YE_I18N = {
         <p><strong>Legal Name / Publisher:</strong> Ahmed Yahya HAJ DARWISH — Entrepreneur individuel (French Sole Proprietorship).</p>
         <p><strong>Trade Name:</strong> YE Creation.</p>
         <p><strong>Registered Location:</strong> Blois (41000), France.</p>
-        <p><strong>SIREN Number:</strong> 134 124 387 <em>(SIRET number pending activation)</em>.</p>
+        <p><strong>SIREN Number:</strong> 134 124 387.</p>
+        <p><strong>SIRET:</strong> <bdi dir="ltr">134 124 387 00017</bdi>.</p>
         <p><strong>Publication Director:</strong> Ahmed Yahya HAJ DARWISH.</p>
         <p><strong>Contact:</strong> via the website contact form.</p>
         <p><strong>Hosting:</strong> GitHub Pages (GitHub, Inc.) / Netlify, Inc.</p>
