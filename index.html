@@ -51,7 +51,7 @@
 
         <div class="lang-switcher notranslate" translate="no" role="group" aria-label="Langue">
           <button type="button" class="lang-btn active" data-lang="fr" onclick="window.YE_SET_LANG && window.YE_SET_LANG('fr')">FR</button>
-          <button type="button" class="lang-btn" data-lang="ar" onclick="window.YE_SET_LANG && window.YE_SET_LANG('ar')">عربي</button>
+          <button type="button" class="lang-btn" data-lang="ar" onclick="window.YE_SET_LANG && window.YE_SET_LANG('ar')">العربية</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="window.YE_SET_LANG && window.YE_SET_LANG('en')">EN</button>
         </div>
 
@@ -118,17 +118,17 @@
           <div class="window-links">
             <a href="https://automl-oakp.onrender.com/" target="_blank" rel="noopener noreferrer" class="window-link">
               <div>
-                <strong>AutoML (CSV &amp; prévision)</strong>
+                <strong data-ui="csvTitle">AutoML (CSV &amp; prévision)</strong>
                 <span>Django · Scikit-learn · MLflow</span>
               </div>
-              <em>LIVE ↗</em>
+              <em id="preview-open">App Live ↗</em>
             </a>
             <a href="#loyol-spotlight" class="window-link">
               <div>
-                <strong>Comparateur de portefeuilles</strong>
-                <span>Stage chez Loyol, Blois</span>
+                <strong data-ui="portfolio">Comparateur de portefeuilles</strong>
+                <span data-ui="internship">Stage chez Loyol, Blois</span>
               </div>
-              <em>VIDÉO ↓</em>
+              <em data-ui="video">VIDÉO ↓</em>
             </a>
           </div>
         </aside>
@@ -673,7 +673,7 @@
 
   <!-- Discreet Zero-Tracker Notice -->
   <div class="privacy-bar" id="privacy-bar" role="region" aria-label="Information confidentialité">
-    <span id="privacy-bar-text">Aucun cookie publicitaire ni traceur tiers sur ce site. Seul le choix du thème (Jour/Nuit) est mémorisé localement.</span>
+    <span id="privacy-bar-text">Vos choix de langue et de thème et la fermeture de cet avis sont enregistrés dans votre navigateur.</span>
     <button type="button" class="btn btn-outline btn-sm" id="privacy-bar-ok">Compris</button>
   </div>
 
@@ -736,9 +736,9 @@
     </svg>
   </button>
 
-  <script src="js/i18n.js?v=30"></script>
-  <script src="js/projects-data.js?v=24"></script>
-  <script src="js/app.js?v=47"></script>
+  <script src="js/i18n.js?v=31"></script>
+  <script src="js/projects-data.js?v=25"></script>
+  <script src="js/app.js?v=48"></script>
   <script src="js/chatbot.js?v=24"></script>
 </body>
 </html>

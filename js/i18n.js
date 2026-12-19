@@ -1,5 +1,27 @@
 window.YE_I18N = {
   fr: {
+    ui: {
+      portfolio: "Comparateur de portefeuilles",
+      internship: "Stage chez Loyol, Blois",
+      csvTitle: "AutoML (CSV et prévisions)",
+      video: "Vidéo",
+      demo: "Aperçu dans le navigateur",
+      file: "Fichier",
+      energyRows: "142 800 lignes et 9 colonnes",
+      moocRows: "48 320 apprenants",
+      fintechRows: "12 450 grilles tarifaires",
+      energyDone: "Valeurs manquantes complétées",
+      moocDone: "Objectifs convertis en vecteurs",
+      fintechDone: "Structure des données vérifiée",
+      sample: "Exemple",
+      theme: "Changer de thème",
+      menu: "Menu",
+      language: "Langue",
+      top: "Retour en haut",
+      copyOK: "Message copié.",
+      copyFail: "Copie impossible. Vous pouvez envoyer votre demande par e-mail.",
+      privacy: "Vos choix de langue et de thème et la fermeture de cet avis sont enregistrés dans votre navigateur."
+    },
     dir: "ltr",
     metaTitle: "YE Creation — Sites web et assistance numérique à Blois",
     metaDescription: "Sites web, applications, aide informatique et automatisation pour particuliers, indépendants, associations et entreprises à Blois et à distance.",
@@ -26,7 +48,7 @@ window.YE_I18N = {
       stat2Lbl: "applications, prototypes & code source",
       stat3Val: "Formé à l'IA",
       stat3Lbl: "par l'École IA Microsoft by Simplon",
-      stat4Val: "Français · English · عربي",
+      stat4Val: "Français · English · العربية",
       stat4Lbl: "accompagnement dans votre langue",
       cardHeader: "YE Creation • Application en ligne",
       cardStatus: "Disponible",
@@ -309,7 +331,7 @@ window.YE_I18N = {
       rgpdError: "Veuillez cocher la case de consentement RGPD avant d'envoyer.",
       submitBtn: "Envoyer ma demande",
       copyBtn: "Copier le message",
-      successMsg: "Votre message est prêt ! Votre client mail s'ouvre pour l'envoyer (copié dans le presse-papiers).",
+      successMsg: "Votre message est prêt. Envoyez-le depuis votre application de messagerie.",
       profileLbl: "Vous êtes…",
       profileOpts: [
         "Particuliers",
@@ -322,7 +344,7 @@ window.YE_I18N = {
     legal: {
       mentionsLink: "Mentions légales",
       privacyLink: "Confidentialité (RGPD)",
-      cookieText: "Aucun cookie publicitaire ni traceur tiers sur ce site. Seul le choix du thème (Jour/Nuit) est mémorisé localement.",
+      cookieText: "Vos choix de langue et de thème et la fermeture de cet avis sont enregistrés dans votre navigateur.",
       cookieBtn: "Compris",
       mentionsTitle: "Mentions légales",
       mentionsHtml: `
@@ -340,7 +362,7 @@ window.YE_I18N = {
         <p><strong>Données collectées :</strong> Uniquement les champs renseignés volontairement dans le formulaire de contact (nom, email, description du besoin).</p>
         <p><strong>Finalité & base légale :</strong> Répondre à votre demande de contact ou de devis, sur la base de votre consentement explicite (art. 6.1.a du RGPD).</p>
         <p><strong>Conservation & destinataires :</strong> Conservation limitée à 3 ans maximum après le dernier échange ; aucune revente ni transmission à des tiers.</p>
-        <p><strong>Cookies :</strong> Aucun cookie publicitaire ni outil de suivi tiers. Seule la préférence d'affichage <code>ye-theme</code> est conservée localement sur votre navigateur.</p>
+        <p><strong>Cookies :</strong> Vos choix de langue et de thème et la fermeture de cet avis sont enregistrés dans votre navigateur.</p>
         <p><strong>Droits :</strong> Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données via le formulaire de contact, ainsi que du droit d'introduire une réclamation auprès de la CNIL (cnil.fr).</p>
       `
     },
@@ -372,6 +394,28 @@ window.YE_I18N = {
   },
 
   ar: {
+    ui: {
+      portfolio: "مقارنة المحافظ الاستثمارية",
+      internship: "مشروع تدريب لدى Loyol في بلوا",
+      csvTitle: "تحليل ملفات CSV والتنبؤ بالنتائج",
+      video: "فيديو",
+      demo: "تجربة توضيحية في المتصفح",
+      file: "الملف",
+      energyRows: "142٬800 صف و9 أعمدة",
+      moocRows: "48٬320 متعلّمًا",
+      fintechRows: "12٬450 جدول أسعار",
+      energyDone: "عُوّضت القيم الناقصة",
+      moocDone: "حُوّلت أهداف التعلّم إلى متجهات عددية",
+      fintechDone: "تم التحقق من بنية البيانات",
+      sample: "مثال",
+      theme: "تبديل المظهر",
+      menu: "القائمة",
+      language: "اللغة",
+      top: "العودة إلى أعلى الصفحة",
+      copyOK: "تم نسخ الرسالة.",
+      copyFail: "تعذّر نسخ الرسالة. يمكنك إرسال طلبك بالبريد الإلكتروني.",
+      privacy: "يحفظ المتصفح اللغة والمظهر اللذين تختارهما، ويتذكّر أنك أغلقت هذا الإشعار."
+    },
     dir: "rtl",
     metaTitle: "YE Creation — تصميم مواقع ومساعدة رقمية في بلوا",
     metaDescription: "مواقع وتطبيقات ومساعدة تقنية وأتمتة للأفراد والمستقلين والجمعيات والشركات في بلوا وعن بُعد.",
@@ -386,22 +430,22 @@ window.YE_I18N = {
       home: "الرئيسية"
     },
     hero: {
-      badge: "استوديو مستقل • بلوا (41000) فرنسا وعن بُعد",
+      badge: "استوديو مستقل في بلوا، فرنسا • خدمات حضورية وعن بُعد",
       titlePrefix: "حلول رقمية لمشاريعك",
       titleHighlight: "الشخصية والمهنية",
       subtitle: "تريد عرض أعمالك على الإنترنت، أو تنظيم التسجيل في نشاط، أو فرز الفواتير؟ أساعد الأفراد والمستقلين والجمعيات والشركات في إنشاء مواقع وتطبيقات وأتمتة المهام المتكررة.",
-      ctaPrimary: "ناقش مشروعي",
+      ctaPrimary: "لنتحدّث عن مشروعي",
       ctaSecondary: "استكشف الخدمات",
-      stat1Val: "8 سنوات خبرة",
+      stat1Val: "ثماني سنوات من الخبرة",
       stat1Lbl: "في المعلوماتية وتحليل البيانات",
       stat2Val: "6 مشاريع معروضة",
       stat2Lbl: "تطبيقات ونماذج أولية مع الكود المصدري",
-      stat3Val: "تكوين متخصص في IA",
+      stat3Val: "تدريب متخصص في الذكاء الاصطناعي",
       stat3Lbl: "École IA Microsoft by Simplon",
-      stat4Val: "عربي · Français · English",
-      stat4Lbl: "مرافقة باللغة التي تناسبك",
-      cardHeader: "YE Creation • تطبيق حي على الإنترنت",
-      cardStatus: "متاح لمشاريع جديدة",
+      stat4Val: "العربية · Français · English",
+      stat4Lbl: "نتواصل باللغة التي تناسبك",
+      cardHeader: "YE Creation • تطبيق متاح عبر الإنترنت",
+      cardStatus: "متاح الآن",
       motto: "التكنولوجيا في متناول الجميع."
     },
     services: {
@@ -471,7 +515,7 @@ window.YE_I18N = {
           },
           {
             title: "الشركات",
-            desc: "اجمع بياناتك وأتمت إعداد التقارير."
+            desc: "اجمع بياناتك وأنشئ تقاريرك تلقائيًا."
           },
           {
             title: "الجمعيات",
@@ -507,7 +551,7 @@ window.YE_I18N = {
     },
     loyol: {
       index: "02 / عرض واجهة",
-      title: "مقارن المحافظ الاستثمارية الرقمية",
+      title: "أداة لمقارنة المحافظ الاستثمارية",
       subtitle: "مقارنة 8 معايير مالية في لمحة واحدة (تدريب في شركة Loyol، بلوا). JavaScript · API JSON",
       chaptersTitle: "مشاهد الفيديو:",
       playPause: "تشغيل / إيقاف",
@@ -530,12 +574,12 @@ window.YE_I18N = {
       subtitle: "استكشف ستة تطبيقات ونماذج أولية. ستجد الأدوات والكود ضمن التفاصيل التقنية.",
       filters: {
         all: "الكل (6)",
-        ai: "AutoML والذكاء (2)",
-        data: "البيانات وOCR (2)",
-        web: "الويب وIoT (2)"
+        ai: "الذكاء الاصطناعي (2)",
+        data: "البيانات وقراءة المستندات (2)",
+        web: "الويب وإنترنت الأشياء (2)"
       },
       btnDetails: "التفاصيل التقنية",
-      btnLive: "التطبيق الحي",
+      btnLive: "فتح التطبيق",
       btnGithub: "GitHub"
     },
     projectsCta: {
@@ -547,7 +591,7 @@ window.YE_I18N = {
     lab: {
       index: "04 / عرض توضيحي مبسّط",
       title: "جرّب أربعة أمثلة تفاعلية",
-      subtitle: "هذه الألواح هي عرض توضيحي مبسّط لشرح آلية العمل؛ أما التطبيق الحي والكود المصدري الكامل فمتاحان عبر الروابط.",
+      subtitle: "جرّب هذه الأمثلة في متصفحك. يمكنك أيضًا فتح تطبيق AutoML أو الاطلاع على الشيفرة المصدرية لكل مشروع.",
       tabs: {
         automl: "AutoML CSV",
         etl: "تدفق البيانات",
@@ -556,9 +600,9 @@ window.YE_I18N = {
       },
       automl: {
         title: "عرض توضيحي مبسّط — AutoML CSV",
-        desc: "مثال توضيحي لتنظيف ملفات CSV ومقارنة النماذج؛ لتجربة الخادم الحقيقي اضغط «التطبيق الحي»:",
+        desc: "اختر مجموعة بيانات لترى مثالًا على تنظيف الملفات ومقارنة النماذج. لتجربة ملفاتك، اختر «فتح التطبيق».",
         ds1: "طاقة المباني",
-        ds2: "متعلمي MOOC",
+        ds2: "بيانات متعلّمي الدورات المفتوحة",
         ds3: "المحافظ المالية",
         runBtn: "تحديث العرض"
       },
@@ -568,7 +612,7 @@ window.YE_I18N = {
         runBtn: "عرض المثال"
       },
       smarthome: {
-        title: "عرض توضيحي مبسّط — المنزل المتصل (Prototype)",
+        title: "عرض توضيحي مبسّط — نموذج المنزل الذكي",
         desc: "محاكاة في المتصفح مستلهمة من النموذج الأولي Flask · MQTT · Random Forest:",
         roomsLbl: "عدد الغرف",
         extTempLbl: "الحرارة الخارجية (°C)",
@@ -594,15 +638,15 @@ window.YE_I18N = {
       highlightsTitle: "المهارات",
       downloadCvBtn: "تحميل السيرة الذاتية (PDF)",
       timelineExpTitle: "المسيرة المهنية",
-      timelineEduTitle: "التكوين",
+      timelineEduTitle: "التعليم والتدريب",
       exp: [
         { period: "2026 — الآن", title: "YE Creation — مؤسسة فردية مستقلة (بلوا)", desc: "مواقع مخصصة، أدوات معالجة بيانات ونماذج أولية للذكاء الاصطناعي." },
-        { period: "2023", title: "مصمم ومطور UI/UX — شركة Loyol (تدريب، بلوا)", desc: "مقارن المحافظ الاستثمارية الرقمية (JavaScript · API JSON)." },
+        { period: "2023", title: "مصمم ومطور UI/UX — شركة Loyol (تدريب، بلوا)", desc: "أداة لمقارنة المحافظ الاستثمارية (JavaScript · API JSON)." },
         { period: "2019 — 2020", title: "مطور ويب — Maison de Bégon (بلوا)", desc: "إنشاء موقع المتحف الرقمي Les Micro-Folies." },
-        { period: "2005 — 2013", title: "معلوماتي ومحلل بيانات — مشفى الكندي الجامعي (حلب)", desc: "8 سنوات في إدارة قواعد بيانات Oracle وتحليل البيانات والشبكات." }
+        { period: "2005 — 2013", title: "اختصاصي تقنية معلومات ومحلل بيانات — مستشفى الكندي الجامعي (حلب)", desc: "8 سنوات في إدارة قواعد بيانات Oracle وتحليل البيانات والشبكات." }
       ],
       edu: [
-        { period: "2024 — 2025", title: "تكوين مطور ذكاء اصطناعي — École IA Microsoft by Simplon (تور)", desc: "التعلم الآلي، التعلم العميق، معالجة اللغات والرؤية الحاسوبية." },
+        { period: "2024 — 2025", title: "تدريب في تطوير تطبيقات الذكاء الاصطناعي — École IA Microsoft by Simplon (تور)", desc: "التعلم الآلي، التعلم العميق، معالجة اللغات والرؤية الحاسوبية." },
         { period: "2023", title: "شهادة مطور ويب وتطبيقات جوال — CCI Campus Blois", desc: "تطوير الواجهات والخلفية (JavaScript، PHP، MySQL، UI/UX)." },
         { period: "2013", title: "نظم المعلومات (التجارة والإدارة)", desc: "جامعة حلب." },
         { period: "2003 — 2005", title: "هندسة النظم المعلوماتية", desc: "هندسة البرمجيات، قواعد البيانات والشبكات — جامعة حلب." }
@@ -654,7 +698,7 @@ window.YE_I18N = {
       briefProfile: "الفئة",
       briefService: "الخدمة",
       nameLbl: "الاسم أو اسم الجهة",
-      namePh: "مثال، نور أحمد",
+      namePh: "مثال: نور أحمد",
       emailLbl: "البريد الإلكتروني",
       emailPh: "nour@example.com",
       serviceLbl: "ما الذي تحتاجه؟",
@@ -668,11 +712,11 @@ window.YE_I18N = {
         "لدي فكرة أريد تطويرها",
         "لم أحدد بعد"
       ],
-      budgetLbl: "الوقت المفضل للبدء",
+      budgetLbl: "الموعد المطلوب لإنجاز المشروع",
       budgetOpts: [
         "خلال أسبوعين",
         "خلال هذا الشهر",
-        "خلال 1 إلى 3 أشهر",
+        "خلال شهر إلى ثلاثة أشهر",
         "استفسار أولي"
       ],
       msgLbl: "تفاصيل مختصرة عن احتياجك",
@@ -681,7 +725,7 @@ window.YE_I18N = {
       rgpdError: "يرجى تحديد مربع الموافقة على سياسة الخصوصية (RGPD) قبل الإرسال.",
       submitBtn: "إرسال الطلب",
       copyBtn: "نسخ الرسالة",
-      successMsg: "تم تجهيز رسالتك! سيُفتح تطبيق البريد لإرسالها (وتم نسخها إلى الحافظة).",
+      successMsg: "رسالتك جاهزة. أكمل إرسالها من تطبيق البريد الإلكتروني.",
       profileLbl: "من يطلب الخدمة؟",
       profileOpts: [
         "الأفراد",
@@ -694,7 +738,7 @@ window.YE_I18N = {
     legal: {
       mentionsLink: "البيانات القانونية",
       privacyLink: "الخصوصية (RGPD)",
-      cookieText: "لا يستخدم هذا الموقع أي كوكيز إعلانية أو تتبع خارجي؛ يُحفظ فقط تفضيل المظهر (نهاري/ليلي) محلياً.",
+      cookieText: "يحفظ المتصفح اللغة والمظهر اللذين تختارهما، ويتذكّر أنك أغلقت هذا الإشعار.",
       cookieBtn: "حسناً",
       mentionsTitle: "البيانات القانونية (Mentions légales)",
       mentionsHtml: `
@@ -712,7 +756,7 @@ window.YE_I18N = {
         <p><strong>البيانات المجمّعة:</strong> فقط البيانات التي تدخلها طوعاً في نموذج التواصل (الاسم، البريد الإلكتروني، ووصف المشروع).</p>
         <p><strong>الغرض والأساس القانوني:</strong> الرد على استفسارك أو إعداد عرض السعر بناءً على موافقتك الصريحة (المادة 6.1.a من RGPD).</p>
         <p><strong>الاحتفاظ والمشاركة:</strong> تُحفظ لمدة أقصاها 3 سنوات من آخر تواصل، ولا تُباع أو تُشارك مع أطراف ثالثة.</p>
-        <p><strong>الكوكيز:</strong> لا يضع الموقع أي ملفات تتبع إعلانية؛ يُخزن فقط الإعداد التقني <code>ye-theme</code> محلياً.</p>
+        <p><strong>الكوكيز:</strong> يحفظ المتصفح اللغة والمظهر اللذين تختارهما، ويتذكّر أنك أغلقت هذا الإشعار.</p>
         <p><strong>حقوقك:</strong> يحق لك طلب الوصول إلى بياناتك أو تعديلها أو حذفها في أي وقت عبر نموذج التواصل.</p>
       `
     },
@@ -744,6 +788,28 @@ window.YE_I18N = {
   },
 
   en: {
+    ui: {
+      portfolio: "Portfolio comparison",
+      internship: "Internship at Loyol in Blois",
+      csvTitle: "AutoML (CSV and forecasting)",
+      video: "Video",
+      demo: "Browser preview",
+      file: "File",
+      energyRows: "142,800 rows and 9 columns",
+      moocRows: "48,320 learners",
+      fintechRows: "12,450 pricing tables",
+      energyDone: "Missing values filled in",
+      moocDone: "Learning objectives converted to vectors",
+      fintechDone: "Data structure validated",
+      sample: "Example",
+      theme: "Switch theme",
+      menu: "Menu",
+      language: "Language",
+      top: "Back to top",
+      copyOK: "Message copied.",
+      copyFail: "Unable to copy. You can send your request by email.",
+      privacy: "Your browser remembers your language, theme and dismissal of this notice."
+    },
     dir: "ltr",
     metaTitle: "YE Creation — Websites and digital support in Blois",
     metaDescription: "Websites, apps, digital support and automation for individuals, freelancers, nonprofits and businesses in Blois and online.",
@@ -770,7 +836,7 @@ window.YE_I18N = {
       stat2Lbl: "live apps, prototypes & source code",
       stat3Val: "Trained in AI",
       stat3Lbl: "by École IA Microsoft by Simplon",
-      stat4Val: "Français · English · عربي",
+      stat4Val: "Français · English · العربية",
       stat4Lbl: "guidance in the language that suits you",
       cardHeader: "YE Creation • Live Application",
       cardStatus: "Available",
@@ -1053,7 +1119,7 @@ window.YE_I18N = {
       rgpdError: "Please check the GDPR consent box before submitting.",
       submitBtn: "Send Inquiry",
       copyBtn: "Copy Message",
-      successMsg: "Your message is ready! Opening your email client to send it (also copied to clipboard).",
+      successMsg: "Your message is ready. Send it from your email app.",
       profileLbl: "Who is this for?",
       profileOpts: [
         "Individuals",
@@ -1066,7 +1132,7 @@ window.YE_I18N = {
     legal: {
       mentionsLink: "Legal Notice",
       privacyLink: "Privacy (GDPR)",
-      cookieText: "Zero advertising cookies or third-party trackers are used on this site. Only your Day/Night theme choice is stored locally.",
+      cookieText: "Your browser remembers your language, theme and dismissal of this notice.",
       cookieBtn: "Got it",
       mentionsTitle: "Legal Notice (Mentions légales)",
       mentionsHtml: `
@@ -1084,7 +1150,7 @@ window.YE_I18N = {
         <p><strong>Data Collected:</strong> Only the details voluntarily submitted in the contact form (name, email, project description).</p>
         <p><strong>Purpose & Legal Basis:</strong> Responding to your inquiry or quote request based on your explicit consent (GDPR Art. 6.1.a).</p>
         <p><strong>Retention & Recipients:</strong> Retained for a maximum of 3 years after last contact; never sold or shared with third parties.</p>
-        <p><strong>Cookies:</strong> Zero ad or analytics cookies; only the local <code>ye-theme</code> preference is saved in your browser.</p>
+        <p><strong>Cookies:</strong> Your browser remembers your language, theme and dismissal of this notice.</p>
         <p><strong>Your Rights:</strong> Request access, correction, or deletion at any time via the contact form.</p>
       `
     },

@@ -105,7 +105,7 @@
           </div>
           <div class="project-body">
             <div class="project-top-meta">
-              <span class="project-badge">${p.badge}</span>
+              <span class="project-badge">${p.badge[currentLang]}</span>
               <span class="project-year">${p.year}</span>
             </div>
             <h3>${p.title[currentLang]}</h3>
@@ -209,11 +209,12 @@
     const out = document.getElementById("automl-output");
     if (!out) return;
 
+    const { ui, projects } = window.YE_I18N[currentLang];
     const configs = {
       energy: {
         file: "simulation_donnees_batiments.csv",
-        rows: "142 800 lignes • 9 colonnes",
-        cleaned: "Valeurs manquantes imputées (data_cleaning_model.pkl)",
+        rows: ui.energyRows,
+        cleaned: ui.energyDone,
         models: [
           { name: "RandomForestRegressor", score: 94.6 },
           { name: "GradientBoostingRegressor", score: 92.1 },
@@ -222,8 +223,8 @@
       },
       mooc: {
         file: "mooc.data1.json + user.csv",
-        rows: "48 320 apprenants • TF-IDF",
-        cleaned: "Vectorisation objectifs (vectorizer_goals.pkl)",
+        rows: ui.moocRows,
+        cleaned: ui.moocDone,
         models: [
           { name: "RandomForest Completion", score: 91.8 },
           { name: "LogisticRegression + TF-IDF", score: 87.4 },
@@ -232,8 +233,8 @@
       },
       fintech: {
         file: "digital_wallets_feed.csv",
-        rows: "12 450 grilles tarifaires",
-        cleaned: "Schéma validé via DRF Serializer",
+        rows: ui.fintechRows,
+        cleaned: ui.fintechDone,
         models: [
           { name: "ExtraTrees Optimizer", score: 96.2 },
           { name: "RandomForest Classifier", score: 93.5 },
@@ -245,13 +246,13 @@
     const c = configs[activeAutoMLDataset] || configs.energy;
     out.innerHTML = `
       <div class="lab-output-header">
-        <span>Aperçu navigateur • csv_processor</span>
+        <span>${ui.demo} • csv_processor</span>
         <span>
-          <a href="https://automl-oakp.onrender.com/" target="_blank" rel="noopener" style="margin-inline-end:8px;">App Live ↗</a>
+          <a href="https://automl-oakp.onrender.com/" target="_blank" rel="noopener" style="margin-inline-end:8px;">${projects.btnLive} ↗</a>
           <a href="https://github.com/Yayahajdar/automl" target="_blank" rel="noopener">GitHub ↗</a>
         </span>
       </div>
-      <div><span style="color:#ff8533">$</span> fichier : <strong>${c.file}</strong> (${c.rows})</div>
+      <div><span style="color:#ff8533">$</span> ${ui.file}: <bdi>${c.file}</bdi> (${c.rows})</div>
       <div style="color:#94a3b8;margin-top:3px;">✔ ${c.cleaned}</div>
       <div class="metric-bars">
         ${c.models
@@ -299,10 +300,10 @@
 
     out.innerHTML = `
       <div class="lab-output-header">
-        <span>Exemple JSON • FastAPI</span>
+        <span>${window.YE_I18N[currentLang].ui.sample} JSON • FastAPI</span>
         <a href="https://github.com/Yayahajdar/nba" target="_blank" rel="noopener">Yayahajdar/nba ↗</a>
       </div>
-      <pre style="white-space:pre-wrap;line-height:1.55;">${responses[activeEtlEndpoint]}</pre>
+      <pre dir="ltr" style="text-align:left;white-space:pre-wrap;line-height:1.55;">${responses[activeEtlEndpoint]}</pre>
     `;
   }
 
@@ -317,9 +318,9 @@
     const ext = parseFloat(extEl.value);
     const occ = parseInt(occEl.value, 10);
 
-    setText("sh-rooms-val", rooms + " pcs");
+    setText("sh-rooms-val", rooms);
     setText("sh-ext-val", ext + " °C");
-    setText("sh-occ-val", occ + " capteurs");
+    setText("sh-occ-val", occ);
 
     const predictedTemp = (18.4 + ext * 0.11 + occ * 0.24 - rooms * 0.14).toFixed(1);
     const savingPct = Math.min(29, Math.max(11, Math.round(14 + rooms * 1.4 - Math.abs(ext - 12) * 0.25)));
@@ -327,7 +328,7 @@
 
     out.innerHTML = `
       <div class="lab-output-header">
-        <span>Simulation navigateur • SmartHome</span>
+        <span>${dict.ui.demo} • SmartHome</span>
         <a href="https://github.com/Yayahajdar/smartlast" target="_blank" rel="noopener">Yayahajdar/smartlast ↗</a>
       </div>
       <div class="kpi-pair">
@@ -336,7 +337,7 @@
           <div class="cap">${dict.lab.smarthome.predTitle}</div>
         </div>
         <div class="kpi-box">
-          <div class="num">-${savingPct}% kWh</div>
+          <div class="num">${savingPct}%</div>
           <div class="cap">${dict.lab.smarthome.savingTitle}</div>
         </div>
       </div>
@@ -349,7 +350,7 @@
 
     const payloads = {
       invoice: {
-        header: "Exemple OCR • Azure Vision",
+        header: "OCR • Azure Vision",
         link: "https://github.com/Yayahajdar/IA_projet/tree/main/ocr",
         body: `{
   "document": "FAC_2024_0002.pdf",
@@ -363,7 +364,7 @@
 }`
       },
       blois: {
-        header: "Exemple NLP • Azure Speech + XLM-RoBERTa",
+        header: "NLP • Azure Speech + XLM-RoBERTa",
         link: "https://github.com/Yayahajdar/IA_projet/tree/main/Vocal-weather",
         body: `{
   "transcript": "Quel temps fera-t-il à Blois ce week-end ?",
@@ -372,7 +373,7 @@
 }`
       },
       tours: {
-        header: "Exemple NLP • Azure Speech + XLM-RoBERTa",
+        header: "NLP • Azure Speech + XLM-RoBERTa",
         link: "https://github.com/Yayahajdar/IA_projet/tree/main/Vocal-weather",
         body: `{
   "transcript": "Prévisions météo pour Tours demain matin",
@@ -385,10 +386,10 @@
     const p = payloads[activeOcrSample] || payloads.invoice;
     out.innerHTML = `
       <div class="lab-output-header">
-        <span>${p.header}</span>
+        <span>${window.YE_I18N[currentLang].ui.sample} • ${p.header}</span>
         <a href="${p.link}" target="_blank" rel="noopener">IA_projet ↗</a>
       </div>
-      <pre style="white-space:pre-wrap;line-height:1.55;">${p.body}</pre>
+      <pre dir="ltr" style="text-align:left;white-space:pre-wrap;line-height:1.55;">${p.body}</pre>
     `;
   }
 
@@ -428,7 +429,7 @@
     }
 
     const dict = window.YE_I18N[currentLang];
-    setText("modal-badge", project.badge + " • " + project.year);
+    setText("modal-badge", project.badge[currentLang] + " • " + project.year);
     setText("modal-title", project.title[currentLang]);
     setText("modal-summary", project.summary[currentLang]);
     setText("modal-arch-heading", dict.modal.archTitle);
@@ -632,6 +633,19 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = d.dir;
     document.title = d.metaTitle;
+    document.querySelectorAll("[data-ui]").forEach(el => { el.textContent = d.ui[el.dataset.ui]; });
+    for (const [selector, label] of [
+      ["#theme-toggle", d.ui.theme], ["#mobile-toggle", d.ui.menu],
+      [".lang-switcher", d.ui.language], ["#ye-back-top", d.ui.top],
+      ["#ye-chat-panel", d.chatbot.title], ["#ye-chat-toggle", d.chatbot.title],
+      ["#ye-chat-close", d.modal.close], [".studio-window", d.ui.csvTitle],
+      ["#privacy-bar", d.legal.privacyTitle]
+    ]) {
+      const el = document.querySelector(selector);
+      el.setAttribute("aria-label", label);
+      if (el.hasAttribute("title")) el.title = label;
+    }
+    document.querySelector(".window-preview img").alt = d.ui.csvTitle;
     document.querySelector('meta[name="description"]').content = d.metaDescription;
     setText("nav-home", d.nav.home);
     setText("f-profile-lbl", d.contact.profileLbl);
@@ -650,6 +664,7 @@
     setText("nav-cta", d.nav.cta);
 
     // Hero
+    setText("preview-open", d.projects.btnLive + " ↗");
     setText("hero-badge", d.hero.badge);
     startHeroTypewriter(d.hero.titlePrefix, d.hero.titleHighlight);
     setText("hero-subtitle", d.hero.subtitle);
@@ -2046,13 +2061,17 @@
     }
 
     if (copyBtn) {
-      copyBtn.addEventListener("click", () => {
+      copyBtn.addEventListener("click", async () => {
         const brief = buildProjectBrief();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(brief).catch(() => {});
+        const { ui } = window.YE_I18N[currentLang];
+        let message = ui.copyOK;
+        try {
+          await navigator.clipboard.writeText(brief);
+        } catch {
+          message = ui.copyFail;
         }
         if (feedback) {
-          feedback.textContent = window.YE_I18N[currentLang].contact.successMsg;
+          feedback.textContent = message;
           feedback.classList.add("visible");
         }
       });

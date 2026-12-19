@@ -8,7 +8,7 @@ window.YE_PROJECTS = [
     liveUrl: "https://automl-oakp.onrender.com/",
     repoUrl: "https://github.com/Yayahajdar/automl",
     repoLabel: "Yayahajdar/automl",
-    badge: "AutoML • Live App",
+    badge: {"fr": "AutoML • Live App", "ar": "تطبيق للتنبؤ بالبيانات", "en": "AutoML • Live app"},
     year: "2025",
     stack: ["Django", "Scikit-learn", "MLflow", "Docker"],
     title: {
@@ -53,7 +53,7 @@ csv_processor/         # Traitement CSV & modèles
     lightBg: false,
     repoUrl: "https://github.com/Yayahajdar/nba",
     repoLabel: "Yayahajdar/nba",
-    badge: "Data • RGPD",
+    badge: {"fr": "Data • RGPD", "ar": "بيانات وحماية الخصوصية", "en": "Data • GDPR"},
     year: "2025",
     stack: ["FastAPI", "PostgreSQL", "MongoDB"],
     title: {
@@ -96,7 +96,7 @@ def trigger(background_tasks: BackgroundTasks, _: bool = Depends(verify_api_key)
     lightBg: true,
     repoUrl: "https://github.com/Yayahajdar/smartlast",
     repoLabel: "Yayahajdar/smartlast",
-    badge: "Prototype • IoT",
+    badge: {"fr": "Prototype • IoT", "ar": "نموذج أولي لإنترنت الأشياء", "en": "Prototype • IoT"},
     year: "2026",
     stack: ["Flask", "MQTT", "Random Forest"],
     title: {
@@ -126,7 +126,7 @@ def trigger(background_tasks: BackgroundTasks, _: bool = Depends(verify_api_key)
         "Experimental Random Forest model estimating indoor temperature shifts."
       ]
     },
-    codeTitle: "Prototype Maison connectée — Flask · MQTT · Random Forest",
+    codeTitle: "SmartHome — Flask · MQTT · Random Forest",
     codeSnippet: `# Prototype expérimental (Yayahajdar/smartlast)
 from models.ml_model import TemperaturePredictor   # Random Forest
 # Collecte des mesures capteurs & estimation thermique sous Flask`
@@ -137,8 +137,8 @@ from models.ml_model import TemperaturePredictor   # Random Forest
     image: "assets/real-webfloox-ui.jpg",
     lightBg: false,
     repoUrl: "https://github.com/Yayahajdar/IA_projet/tree/main/webfloox",
-    repoLabel: "IA_projet/Webfloox",
-    badge: "Application Web",
+    repoLabel: "IA_projet/webfloox",
+    badge: {"fr": "Application Web", "ar": "تطبيق ويب", "en": "Web application"},
     year: "2024",
     stack: ["Python", "SQL", "Scikit-learn", "HTML/CSS"],
     title: {
@@ -168,7 +168,7 @@ from models.ml_model import TemperaturePredictor   # Random Forest
         "Relational SQL database structured across 8 normalized tables."
       ]
     },
-    codeTitle: "Webfloox (Yayahajdar/IA_projet/Webfloox)",
+    codeTitle: "Webfloox (Yayahajdar/IA_projet/webfloox)",
     codeSnippet: `Webfloox/recommendations.ipynb             # Calcul de similarité entre films
 Webfloox/test3.py                          # Application web & favoris
 Netfloox/modèle relationnel de données.png # Base SQL à 8 tables`
@@ -180,7 +180,7 @@ Netfloox/modèle relationnel de données.png # Base SQL à 8 tables`
     lightBg: false,
     repoUrl: "https://github.com/Yayahajdar/IA_projet/tree/main/ocr",
     repoLabel: "IA_projet/ocr",
-    badge: "Prototype • OCR",
+    badge: {"fr": "Prototype • OCR", "ar": "نموذج أولي لقراءة المستندات", "en": "Prototype • OCR"},
     year: "2024",
     stack: ["Python", "Azure Vision", "SQL"],
     title: {
@@ -190,7 +190,7 @@ Netfloox/modèle relationnel de données.png # Base SQL à 8 tables`
     },
     summary: {
       fr: "La saisie manuelle prend du temps. Ce prototype extrait les montants et les codes QR des factures scannées pour limiter la ressaisie.",
-      ar: "تستغرق كتابة الفواتير وقتًا. يستخرج النموذج المبالغ ورموز QR من الصور لتقليل الإدخال اليدوي.",
+      ar: "يستغرق إدخال بيانات الفواتير يدويًا وقتًا. يستخرج النموذج المبالغ ورموز QR من الصور لتقليل الإدخال اليدوي.",
       en: "Manual entry takes time. This prototype reads amounts and QR codes from scanned invoices to reduce retyping."
     },
     architecture: {
@@ -222,7 +222,7 @@ curl -s -H "Ocp-Apim-Subscription-Key: $VISION_KEY" \\
     lightBg: false,
     repoUrl: "https://github.com/Yayahajdar/IA_projet",
     repoLabel: "IA_projet (Vocal • CNN)",
-    badge: "Prototypes IA",
+    badge: {"fr": "Prototypes IA", "ar": "نماذج أولية للذكاء الاصطناعي", "en": "AI prototypes"},
     year: "2024",
     stack: ["Python", "Azure Speech", "XLM-RoBERTa", "Keras"],
     title: {
@@ -252,7 +252,7 @@ curl -s -H "Ocp-Apim-Subscription-Key: $VISION_KEY" \\
         "Text prototype: spam detection model evaluated on 5,572 messages."
       ]
     },
-    codeTitle: "Prototypes IA — Azure Speech · XLM-RoBERTa · Keras",
+    codeTitle: "NLP / CNN — Azure Speech · XLM-RoBERTa · Keras",
     codeSnippet: `ner = pipeline("ner", model="xlm-roberta-large-finetuned-conll03-english")
 # + Interface Streamlit de comparaison de 3 modèles CNN Keras (CNN/web.py)`
   }
