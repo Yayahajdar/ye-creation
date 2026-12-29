@@ -27,6 +27,7 @@ window.YE_I18N = {
     metaDescription: "Sites web, applications, aide informatique et automatisation pour particuliers, indépendants, associations et entreprises à Blois et à distance.",
     nav: {
       services: "Services",
+      demo: "Démo",
       projects: "Réalisations",
       lab: "Démos",
       founder: "À propos",
@@ -52,10 +53,11 @@ window.YE_I18N = {
       stat4Lbl: "accompagnement dans votre langue",
       cardHeader: "YE Creation • Application en ligne",
       cardStatus: "Disponible",
-      motto: "Le numérique à la portée de tous."
+      motto: "Le numérique à la portée de tous.",
+      scrollHint: "Défiler pour découvrir"
     },
     services: {
-      index: "01 / SERVICES",
+      index: "SERVICES",
       title: "Comment puis-je vous aider ?",
       subtitle: "Choisissez un point de départ ou décrivez-moi simplement ce que vous voulez faire.",
       items: [
@@ -156,7 +158,7 @@ window.YE_I18N = {
       }
     },
     loyol: {
-      index: "02 / DÉMO INTERFACE",
+      index: "DÉMO INTERFACE",
       title: "Comparateur de portefeuilles numériques",
       subtitle: "Comparer 8 critères financiers en un coup d'œil (stage chez Loyol, Blois). JavaScript · API JSON",
       chaptersTitle: "Séquences clés de la vidéo :",
@@ -175,7 +177,7 @@ window.YE_I18N = {
       ]
     },
     projects: {
-      index: "03 / RÉALISATIONS",
+      index: "RÉALISATIONS",
       title: "Des exemples à explorer",
       subtitle: "Découvrez six applications et prototypes. Ouvrez les détails techniques pour voir les outils et le code.",
       filters: {
@@ -195,7 +197,7 @@ window.YE_I18N = {
       secondaryBtn: "Poser une question"
     },
     lab: {
-      index: "04 / APERÇU INTERACTIF SIMPLIFIÉ",
+      index: "APERÇU INTERACTIF SIMPLIFIÉ",
       title: "Essayez quatre démonstrations interactives",
       subtitle: "Aperçu simplifié exécuté dans le navigateur à titre illustratif ; l'application AutoML réelle et les dépôts sources sont accessibles en un clic.",
       tabs: {
@@ -235,7 +237,7 @@ window.YE_I18N = {
       }
     },
     founder: {
-      index: "05 / À PROPOS",
+      index: "À PROPOS",
       title: "Ahmed Yahya Haj Darwish",
       role: "Développeur Web & IA, data analyste — Blois (41)",
       bio1: "Je suis le fondateur de YE Creation à Blois. Après huit ans en informatique et analyse de données à l’hôpital universitaire Al Kindi à Alep, je me suis formé au développement web au CCI Campus de Blois, puis à l’IA à l’École IA Microsoft by Simplon à Tours.",
@@ -259,7 +261,7 @@ window.YE_I18N = {
       ]
     },
     faq: {
-      index: "06 / FAQ",
+      index: "FAQ",
       title: "Questions fréquentes",
       subtitle: "Tout ce qu'il faut savoir sur mon fonctionnement avant un premier échange.",
       items: [
@@ -290,7 +292,7 @@ window.YE_I18N = {
       ]
     },
     contact: {
-      index: "07 / CONTACT",
+      index: "CONTACT",
       title: "Parlez-moi de votre projet",
       subtitle: "Réponse sous 24h ouvrées • Premier échange de 30 min offert (Blois ou visio).",
       locLabel: "Localisation",
@@ -422,6 +424,7 @@ window.YE_I18N = {
     metaDescription: "مواقع وتطبيقات ومساعدة تقنية وأتمتة للأفراد والمستقلين والجمعيات والشركات في بلوا وعن بُعد.",
     nav: {
       services: "الخدمات",
+      demo: "عرض الواجهة",
       projects: "الأعمال",
       lab: "تجارب",
       founder: "عني",
@@ -447,10 +450,11 @@ window.YE_I18N = {
       stat4Lbl: "نتواصل باللغة التي تناسبك",
       cardHeader: "YE Creation • تطبيق متاح عبر الإنترنت",
       cardStatus: "متاح الآن",
-      motto: "التكنولوجيا في متناول الجميع."
+      motto: "التكنولوجيا في متناول الجميع.",
+      scrollHint: "مرّر للأسفل للاستكشاف"
     },
     services: {
-      index: "01 / الخدمات",
+      index: "الخدمات",
       title: "كيف يمكنني مساعدتك؟",
       subtitle: "اختر خدمة أو أخبرني بكلماتك بما تريد إنجازه.",
       items: [
@@ -551,7 +555,7 @@ window.YE_I18N = {
       }
     },
     loyol: {
-      index: "02 / عرض واجهة",
+      index: "عرض واجهة",
       title: "أداة لمقارنة المحافظ الاستثمارية",
       subtitle: "مقارنة 8 معايير مالية في لمحة واحدة (تدريب في شركة Loyol، بلوا). JavaScript · API JSON",
       chaptersTitle: "مشاهد الفيديو:",
@@ -570,7 +574,7 @@ window.YE_I18N = {
       ]
     },
     projects: {
-      index: "03 / الأعمال",
+      index: "الأعمال",
       title: "أمثلة من أعمالي",
       subtitle: "استكشف ستة تطبيقات ونماذج أولية. ستجد الأدوات والكود ضمن التفاصيل التقنية.",
       filters: {
@@ -590,7 +594,7 @@ window.YE_I18N = {
       secondaryBtn: "اطرح سؤالاً"
     },
     lab: {
-      index: "04 / عرض توضيحي مبسّط",
+      index: "عرض توضيحي مبسّط",
       title: "جرّب أربعة أمثلة تفاعلية",
       subtitle: "جرّب هذه الأمثلة في متصفحك. يمكنك أيضًا فتح تطبيق AutoML أو الاطلاع على الشيفرة المصدرية لكل مشروع.",
       tabs: {
@@ -630,7 +634,7 @@ window.YE_I18N = {
       }
     },
     founder: {
-      index: "05 / عني",
+      index: "عني",
       title: "أحمد يحيى حاج درويش",
       role: "مطور ويب وذكاء اصطناعي، محلل بيانات — بلوا (41)",
       bio1: "أنا مؤسس YE Creation في بلوا. عملت ثماني سنوات في المعلوماتية وتحليل البيانات بمستشفى الكندي الجامعي في حلب، ثم درست تطوير الويب في CCI Campus ببلوا والذكاء الاصطناعي في مدرسة Microsoft by Simplon بمدينة تور.",
@@ -654,7 +658,7 @@ window.YE_I18N = {
       ]
     },
     faq: {
-      index: "06 / أسئلة شائعة",
+      index: "أسئلة شائعة",
       title: "إجابات واضحة قبل الانطلاق",
       subtitle: "أهم التفاصيل حول طريقة العمل والملكية والخصوصية.",
       items: [
@@ -685,7 +689,7 @@ window.YE_I18N = {
       ]
     },
     contact: {
-      index: "07 / تواصل",
+      index: "تواصل",
       title: "حدّثني عن مشروعك",
       subtitle: "رد خلال 24 ساعة عمل • مكالمة تمهيدية مجانية لمدة 30 دقيقة.",
       locLabel: "العنوان",
@@ -817,6 +821,7 @@ window.YE_I18N = {
     metaDescription: "Websites, apps, digital support and automation for individuals, freelancers, nonprofits and businesses in Blois and online.",
     nav: {
       services: "Services",
+      demo: "UI Demo",
       projects: "Work",
       lab: "Demos",
       founder: "About",
@@ -842,10 +847,11 @@ window.YE_I18N = {
       stat4Lbl: "guidance in the language that suits you",
       cardHeader: "YE Creation • Live Application",
       cardStatus: "Available",
-      motto: "Digital solutions for everyone."
+      motto: "Digital solutions for everyone.",
+      scrollHint: "Scroll to explore"
     },
     services: {
-      index: "01 / SERVICES",
+      index: "SERVICES",
       title: "How can I help?",
       subtitle: "Pick a service or tell me in your own words what you want to do.",
       items: [
@@ -946,7 +952,7 @@ window.YE_I18N = {
       }
     },
     loyol: {
-      index: "02 / UI SHOWCASE",
+      index: "UI SHOWCASE",
       title: "Digital Portfolio Comparator",
       subtitle: "Compare 8 financial criteria at a glance (internship at Loyol, Blois). JavaScript · API JSON",
       chaptersTitle: "Video chapters:",
@@ -965,7 +971,7 @@ window.YE_I18N = {
       ]
     },
     projects: {
-      index: "03 / SELECTED WORK",
+      index: "SELECTED WORK",
       title: "Projects to explore",
       subtitle: "Explore six apps and prototypes. Open the technical details for tools and source code.",
       filters: {
@@ -985,7 +991,7 @@ window.YE_I18N = {
       secondaryBtn: "Ask a Question"
     },
     lab: {
-      index: "04 / SIMPLIFIED BROWSER PREVIEW",
+      index: "SIMPLIFIED BROWSER PREVIEW",
       title: "Try four interactive demos",
       subtitle: "Simplified client-side previews illustrating each workflow; open the live AutoML server or GitHub repos for the production code.",
       tabs: {
@@ -1025,7 +1031,7 @@ window.YE_I18N = {
       }
     },
     founder: {
-      index: "05 / ABOUT",
+      index: "ABOUT",
       title: "Ahmed Yahya Haj Darwish",
       role: "Web & AI Developer, Data Analyst — Blois (41)",
       bio1: "I founded YE Creation in Blois. After eight years in IT and data analysis at Al Kindi University Hospital in Aleppo, I trained in web development at CCI Campus Blois and AI at École IA Microsoft by Simplon in Tours.",
@@ -1049,7 +1055,7 @@ window.YE_I18N = {
       ]
     },
     faq: {
-      index: "06 / FAQ",
+      index: "FAQ",
       title: "Frequently asked questions",
       subtitle: "Clear answers on how I work before our first call.",
       items: [
@@ -1080,7 +1086,7 @@ window.YE_I18N = {
       ]
     },
     contact: {
-      index: "07 / CONTACT",
+      index: "CONTACT",
       title: "Tell me about your project",
       subtitle: "Reply within 24 business hours • Free 30-min intro call (Blois or video).",
       locLabel: "Location",

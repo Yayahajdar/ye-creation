@@ -642,19 +642,23 @@
       ["#privacy-bar", d.legal.privacyTitle]
     ]) {
       const el = document.querySelector(selector);
+      if (!el) continue;
       el.setAttribute("aria-label", label);
       if (el.hasAttribute("title")) el.title = label;
     }
-    document.querySelector(".window-preview img").alt = d.ui.csvTitle;
-    document.querySelector('meta[name="description"]').content = d.metaDescription;
+    const winPrevImg = document.querySelector(".window-preview img");
+    if (winPrevImg) winPrevImg.alt = d.ui.csvTitle;
+    const metaDescEl = document.querySelector('meta[name="description"]');
+    if (metaDescEl) metaDescEl.content = d.metaDescription;
     setText("nav-home", d.nav.home);
+    setText("nav-demo", d.nav.demo);
     setText("f-profile-lbl", d.contact.profileLbl);
 
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
 
-    // Navbar
+    // Navbar & Side Icon Dock Labels + Accessible Aria Labels
     setText("nav-services", d.nav.services);
     setText("nav-projects", d.nav.projects);
     setText("nav-lab", d.nav.lab);
@@ -662,6 +666,23 @@
     setText("nav-faq", d.nav.faq);
     setText("nav-contact", d.nav.contact);
     setText("nav-cta", d.nav.cta);
+
+    const ariaNavMap = [
+      ["nav-link-home", d.nav.home],
+      ["nav-link-services", d.nav.services],
+      ["nav-link-demo", d.nav.demo],
+      ["nav-link-projects", d.nav.projects],
+      ["nav-link-lab", d.nav.lab],
+      ["nav-link-founder", d.nav.founder],
+      ["nav-link-faq", d.nav.faq],
+      ["nav-link-contact", d.nav.contact]
+    ];
+    for (let i = 0; i < ariaNavMap.length; i++) {
+      const linkEl = document.getElementById(ariaNavMap[i][0]);
+      if (linkEl && ariaNavMap[i][1]) {
+        linkEl.setAttribute("aria-label", ariaNavMap[i][1]);
+      }
+    }
 
     // Hero
     setText("preview-open", d.projects.btnLive + " ↗");
@@ -671,6 +692,11 @@
     setText("hero-cta-primary", d.hero.ctaPrimary);
     setText("hero-cta-secondary", d.hero.ctaSecondary);
     setText("motto", d.hero.motto);
+    setText("hero-scroll-lbl", d.hero.scrollHint);
+    const scrollCueEl = document.getElementById("hero-scroll-cue");
+    if (scrollCueEl && d.hero.scrollHint) {
+      scrollCueEl.setAttribute("aria-label", d.hero.scrollHint);
+    }
     setText("stat-1-val", d.hero.stat1Val);
     setText("stat-1-lbl", d.hero.stat1Lbl);
     setText("stat-2-val", d.hero.stat2Val);
@@ -814,6 +840,11 @@
       if (typeof window.YE_SYNC_NAV_PILLS === "function") {
         requestAnimationFrame(function () {
           try { window.YE_SYNC_NAV_PILLS(); } catch (_) {}
+          try {
+            if (typeof window.YE_UPDATE_BRAND_MORPH === "function") {
+              window.YE_UPDATE_BRAND_MORPH();
+            }
+          } catch (_) {}
         });
       }
     } catch (_) {}
@@ -834,8 +865,10 @@
     ".hero-lead",
     ".hero-actions .btn",
     ".hero-ledger .ledger-item",
+    ".hero-scroll-cue",
     ".studio-window",
     ".section-head",
+    ".guide",
     ".bento-card",
     ".loyol-centered-head",
     ".atelier-cinema",
@@ -864,7 +897,7 @@
   }
 
   function collectVisibleSafariItems(vw, vh, scopeRoots) {
-    const roots = scopeRoots || [document.querySelector("main"), document.querySelector("footer.footer")];
+    const roots = scopeRoots || [document.querySelector("main")];
     const raw = [];
     for (let rIdx = 0; rIdx < roots.length; rIdx++) {
       const root = roots[rIdx];
@@ -924,7 +957,7 @@
     layer.setAttribute("lang", oldLang || "fr");
     layer.setAttribute("aria-hidden", "true");
 
-    const sections = document.querySelectorAll("main > section, footer.footer");
+    const sections = document.querySelectorAll("main > section");
     let count = 0;
 
     for (let i = 0; i < sections.length; i++) {
@@ -1503,9 +1536,85 @@
 
   function initCraftMicroDetails() {
     const progressBar = document.getElementById("scroll-progress-bar");
-    const navbar = document.querySelector(".navbar");
     const backTopBtn = document.getElementById("ye-back-top");
     const privacyBar = document.getElementById("privacy-bar");
+    const flyingBrand = document.getElementById("flying-brand");
+    const heroSlot = document.getElementById("hero-logo-slot");
+    const navDock = document.getElementById("nav-dock");
+    let wasScrolledDock = false;
+    let dockSyncTimers = [];
+
+    function scheduleDockPillResync() {
+      for (let i = 0; i < dockSyncTimers.length; i++) {
+        clearTimeout(dockSyncTimers[i]);
+      }
+      dockSyncTimers = [];
+      const delays = [16, 120, 260, 420, 580];
+      for (let i = 0; i < delays.length; i++) {
+        dockSyncTimers.push(
+          setTimeout(function () {
+            if (typeof window.YE_SYNC_NAV_PILLS === "function") {
+              window.YE_SYNC_NAV_PILLS();
+            }
+          }, delays[i])
+        );
+      }
+    }
+
+    if (navDock) {
+      navDock.addEventListener("transitionend", function () {
+        if (typeof window.YE_SYNC_NAV_PILLS === "function") {
+          window.YE_SYNC_NAV_PILLS();
+        }
+      });
+    }
+
+    function updateBrandMorph() {
+      if (!flyingBrand || !heroSlot) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const vh = Math.max(360, window.innerHeight || 720);
+      const vw = Math.max(300, document.documentElement.clientWidth || window.innerWidth || 390);
+      const isMobile = vw <= 820;
+      const isRtl = document.documentElement.getAttribute("dir") === "rtl";
+
+      const slotRect = heroSlot.getBoundingClientRect();
+      const slotW = Math.max(160, slotRect.width || (isMobile ? 280 : 420));
+      const restX = slotRect.left;
+      const restY = slotRect.top + scrollY;
+
+      const dockW = isMobile ? 124 : 162;
+      const dockScale = dockW / slotW;
+      const padEdge = isMobile ? 10 : 18;
+      const dockY = isMobile ? 10 : 14;
+      const dockX = isRtl ? vw - dockW - padEdge : padEdge;
+
+      const morphRange = vh * 0.62;
+      const p = Math.min(1, Math.max(0, scrollY / morphRange));
+      const eased = 1 - Math.pow(1 - p, 2.5);
+
+      const curX = restX + (dockX - restX) * eased;
+      const curY = restY + (dockY - restY) * eased;
+      const curScale = 1 + (dockScale - 1) * eased;
+
+      flyingBrand.style.transform =
+        "translate3d(" +
+        curX.toFixed(1) +
+        "px, " +
+        curY.toFixed(1) +
+        "px, 0) scale(" +
+        curScale.toFixed(4) +
+        ")";
+      flyingBrand.classList.toggle("is-docked", p > 0.72);
+
+      const nowScrolledDock = scrollY > vh * 0.28;
+      if (nowScrolledDock !== wasScrolledDock) {
+        wasScrolledDock = nowScrolledDock;
+        document.body.classList.toggle("is-scrolled", nowScrolledDock);
+        scheduleDockPillResync();
+      }
+    }
+
+    window.YE_UPDATE_BRAND_MORPH = updateBrandMorph;
 
     let scrollRaf = false;
     function updateScrollEffects() {
@@ -1513,11 +1622,9 @@
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       if (progressBar) {
-        progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / maxScroll))})`;
+        progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / maxScroll)) + ")";
       }
-      if (navbar) {
-        navbar.classList.toggle("is-scrolled", scrollY > 36);
-      }
+      updateBrandMorph();
       if (backTopBtn) {
         const privacyVisible = privacyBar && !privacyBar.classList.contains("hidden");
         backTopBtn.classList.toggle("visible", scrollY > 520 && !privacyVisible);
@@ -1526,7 +1633,7 @@
 
     window.addEventListener(
       "scroll",
-      () => {
+      function () {
         if (!scrollRaf) {
           scrollRaf = true;
           requestAnimationFrame(updateScrollEffects);
@@ -1534,12 +1641,51 @@
       },
       { passive: true }
     );
+    window.addEventListener("resize", updateBrandMorph);
     updateScrollEffects();
 
     if (backTopBtn) {
-      backTopBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      backTopBtn.addEventListener("click", function () {
+        const topSec = document.getElementById("top");
+        if (topSec && typeof window.YE_SMOOTH_SCROLL_TO === "function") {
+          window.YE_SMOOTH_SCROLL_TO(topSec, 520);
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       });
+    }
+
+    if (flyingBrand) {
+      flyingBrand.addEventListener("click", function (e) {
+        const topSec = document.getElementById("top");
+        if (topSec && typeof window.YE_SMOOTH_SCROLL_TO === "function") {
+          e.preventDefault();
+          window.YE_SMOOTH_SCROLL_TO(topSec, 520);
+        }
+      });
+    }
+
+    // Active Standalone Page Stage Observer (.deck-page)
+    const deckPages = Array.prototype.slice.call(document.querySelectorAll(".deck-page"));
+    if ("IntersectionObserver" in window && deckPages.length) {
+      const pageObserver = new IntersectionObserver(
+        function (entries) {
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-active-page");
+            }
+          }
+        },
+        { threshold: 0.22 }
+      );
+      for (let i = 0; i < deckPages.length; i++) {
+        pageObserver.observe(deckPages[i]);
+      }
+    } else {
+      for (let i = 0; i < deckPages.length; i++) {
+        deckPages[i].classList.add("is-active-page");
+      }
     }
 
     // Desktop glass cursor-spotlight reflection
@@ -1547,7 +1693,7 @@
     if (supportsHover) {
       document.addEventListener(
         "pointermove",
-        (e) => {
+        function (e) {
           const card = e.target && e.target.closest
             ? e.target.closest(".bento-card, .project-card, .about-panel, .ledger-card, .form-panel, .info-tile, .cta-strip")
             : null;
@@ -1560,28 +1706,48 @@
       );
     }
 
-    // Whisper-subtle IntersectionObserver reveal (never hides above-the-fold Hero)
-    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reducedMotion && "IntersectionObserver" in window) {
-      const revealEls = document.querySelectorAll(
-        "section:not(.hero) .section-head, .loyol-centered-head, .atelier-cinema, .cta-strip, .preview-box, .about-panel, .ledger-card, .faq-item, .info-tile, .form-panel"
-      );
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-      );
-      revealEls.forEach((el) => {
-        el.classList.add("reveal-ready");
-        observer.observe(el);
-      });
-    }
+    // Keyboard Page-by-Page Navigation (ArrowDown / PageDown / ArrowUp / PageUp)
+    document.addEventListener("keydown", function (e) {
+      if (!deckPages.length || typeof window.YE_SMOOTH_SCROLL_TO !== "function") return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable)) {
+        return;
+      }
+      const pModal = document.getElementById("project-modal");
+      const lModal = document.getElementById("legal-modal");
+      if ((pModal && pModal.classList.contains("open")) || (lModal && lModal.classList.contains("open"))) {
+        return;
+      }
+      if (e.key !== "PageDown" && e.key !== "PageUp" && e.key !== "ArrowDown" && e.key !== "ArrowUp") {
+        return;
+      }
+
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const vh = window.innerHeight || 720;
+      let curIdx = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < deckPages.length; i++) {
+        const top = deckPages[i].getBoundingClientRect().top + scrollY;
+        const dist = Math.abs(top - scrollY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          curIdx = i;
+        }
+      }
+
+      const curSec = deckPages[curIdx];
+      const curRect = curSec.getBoundingClientRect();
+      if ((e.key === "ArrowDown" && curRect.bottom > vh + 24) || (e.key === "ArrowUp" && curRect.top < -24)) {
+        return;
+      }
+
+      const dir = e.key === "PageDown" || e.key === "ArrowDown" ? 1 : -1;
+      const nextIdx = Math.max(0, Math.min(deckPages.length - 1, curIdx + dir));
+      if (nextIdx !== curIdx) {
+        e.preventDefault();
+        window.YE_SMOOTH_SCROLL_TO(deckPages[nextIdx], 520);
+      }
+    });
   }
 
   function initNavigationFluidSpy() {
@@ -1620,8 +1786,7 @@
 
     function positionNavPill(targetLink) {
       if (!navPill || !navList) return;
-      const isMobile = window.innerWidth <= 820;
-      if (!targetLink || (isMobile && !navList.classList.contains("open"))) {
+      if (!targetLink) {
         navPill.style.opacity = "0";
         return;
       }
@@ -1633,7 +1798,7 @@
       const offsetY = linkRect.top - listRect.top;
       navPill.style.width = Math.round(linkRect.width) + "px";
       navPill.style.height = Math.round(linkRect.height) + "px";
-      navPill.style.transform = `translate3d(${Math.round(offsetX)}px, ${Math.round(offsetY)}px, 0)`;
+      navPill.style.transform = "translate3d(" + Math.round(offsetX) + "px, " + Math.round(offsetY) + "px, 0)";
       navPill.style.opacity = "1";
     }
 
@@ -1694,6 +1859,7 @@
         cancelAnimationFrame(scrollAnimFrame);
         scrollAnimFrame = 0;
         document.documentElement.style.scrollBehavior = "";
+        document.documentElement.style.scrollSnapType = "";
       }
     }
 
@@ -1706,21 +1872,25 @@
       const deltaY = targetY - startY;
 
       if (Math.abs(deltaY) < 2 || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        document.documentElement.style.scrollSnapType = "none";
         window.scrollTo(0, targetY);
+        requestAnimationFrame(function () {
+          document.documentElement.style.scrollSnapType = "";
+        });
         clickLockUntil = Date.now() + 120;
         return;
       }
 
       const dur = durationMs || 520;
-      clickLockUntil = Date.now() + dur + 80;
+      clickLockUntil = Date.now() + dur + 90;
       document.documentElement.style.scrollBehavior = "auto";
+      document.documentElement.style.scrollSnapType = "none";
       const startTime = performance.now ? performance.now() : Date.now();
 
       function step(now) {
         const current = now || Date.now();
         const elapsed = current - startTime;
         const progress = Math.min(1, elapsed / dur);
-        // Ease-out quartic: brisk launch + velvety settle in sync with 0.52s --spring-fluid pill
         const eased = 1 - Math.pow(1 - progress, 4);
         window.scrollTo(0, Math.round(startY + deltaY * eased));
 
@@ -1728,12 +1898,17 @@
           scrollAnimFrame = requestAnimationFrame(step);
         } else {
           scrollAnimFrame = 0;
+          window.scrollTo(0, targetY);
           document.documentElement.style.scrollBehavior = "";
+          document.documentElement.style.scrollSnapType = "";
+          computeActiveFromScroll();
         }
       }
 
       scrollAnimFrame = requestAnimationFrame(step);
     }
+
+    window.YE_SMOOTH_SCROLL_TO = smoothScrollToSection;
 
     window.addEventListener("wheel", function () {
       if (scrollAnimFrame) {
@@ -1788,8 +1963,24 @@
       });
     });
 
+    document.querySelectorAll('main a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener("click", function (e) {
+        const href = anchor.getAttribute("href");
+        if (!href || href.length < 2) return;
+        const sec = document.getElementById(href.slice(1));
+        if (!sec) return;
+        e.preventDefault();
+        const matchingNav = navList ? navList.querySelector('a[href="' + href + '"]') : null;
+        if (matchingNav) {
+          hoveredLink = null;
+          setActiveSection(matchingNav);
+          positionNavPill(matchingNav);
+        }
+        smoothScrollToSection(sec, 520);
+      });
+    });
+
     if (navList) {
-      // iOS 27 Mobile Touch-Scrubbing: Liquid Glass Pill Follows Finger Smoothly
       let touchTargetLink = null;
       let touchMoved = false;
 
@@ -1811,7 +2002,6 @@
       navList.addEventListener(
         "touchstart",
         (e) => {
-          if (window.innerWidth > 820 || !navList.classList.contains("open")) return;
           const t = e.touches && e.touches[0];
           if (!t) return;
           touchMoved = false;
@@ -1824,7 +2014,6 @@
       navList.addEventListener(
         "touchmove",
         (e) => {
-          if (window.innerWidth > 820 || !navList.classList.contains("open")) return;
           const t = e.touches && e.touches[0];
           if (!t) return;
           touchMoved = true;
@@ -1835,7 +2024,6 @@
       );
 
       navList.addEventListener("touchend", () => {
-        if (window.innerWidth > 820) return;
         const chosen = touchTargetLink;
         clearTouchFocus();
         touchTargetLink = null;
@@ -1844,10 +2032,7 @@
           positionNavPill(chosen);
           const href = chosen.getAttribute("href");
           const sec = href && href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
-          setTimeout(() => {
-            navList.classList.remove("open");
-            if (sec) smoothScrollToSection(sec, 520);
-          }, 120);
+          if (sec) smoothScrollToSection(sec, 520);
         } else {
           positionNavPill(activeLink);
         }
