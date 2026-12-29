@@ -1599,19 +1599,19 @@
         return;
       }
 
-      // Phase 1: Softly exit from current edge (Top lifts up; Right slides out right)
+      // Phase 1: Silky glass dissolve out toward current edge
       const exitTransform = nextScrolled
-        ? "translate3d(0, -14px, 0) scale(0.96)"
-        : "translate3d(22px, 0, 0) scale(0.96)";
+        ? "translate3d(0, -10px, 0) scale(0.95)"
+        : "translate3d(16px, 0, 0) scale(0.95)";
 
       dockAnim = navDock.animate(
         [
-          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-          { opacity: 0, transform: exitTransform }
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)", filter: "blur(0px)" },
+          { opacity: 0, transform: exitTransform, filter: "blur(6px)" }
         ],
         {
-          duration: 150,
-          easing: "cubic-bezier(0.4, 0, 1, 1)",
+          duration: 240,
+          easing: "cubic-bezier(0.32, 0, 0.2, 1)",
           fill: "forwards"
         }
       );
@@ -1624,19 +1624,19 @@
         document.body.classList.toggle("is-scrolled", nextScrolled);
         syncDockPillInstant();
 
-        // Phase 2: Softly glide into new edge (Right slides in from right; Top drops gently from top)
+        // Phase 2: Ultra-smooth Apple-style materialize from new edge
         const enterTransform = nextScrolled
-          ? "translate3d(24px, 0, 0) scale(0.96)"
-          : "translate3d(0, -14px, 0) scale(0.96)";
+          ? "translate3d(18px, 0, 0) scale(0.94)"
+          : "translate3d(0, -10px, 0) scale(0.94)";
 
         dockAnim = navDock.animate(
           [
-            { opacity: 0, transform: enterTransform },
-            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
+            { opacity: 0, transform: enterTransform, filter: "blur(6px)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)", filter: "blur(0px)" }
           ],
           {
-            duration: 270,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: 420,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
             fill: "none"
           }
         );
