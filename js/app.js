@@ -2040,6 +2040,16 @@
     function smoothScrollToSection(sec, durationMs) {
       if (!sec) return;
       cancelSyncedScroll();
+
+      // Immediately move active nav pill in sync (covers keyboard arrows, PageUp/PageDown, Back-to-Top & logo clicks)
+      if (sec.id && navList) {
+        const targetNav = navList.querySelector('a[href="#' + sec.id + '"]');
+        if (targetNav) {
+          hoveredLink = null;
+          setActiveSection(targetNav);
+        }
+      }
+
       const startY = window.scrollY || window.pageYOffset || 0;
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const targetY = Math.min(maxScroll, Math.max(0, Math.round(sec.getBoundingClientRect().top + startY)));
@@ -2050,8 +2060,9 @@
         window.scrollTo(0, targetY);
         requestAnimationFrame(function () {
           document.documentElement.style.scrollSnapType = "";
+          clickLockUntil = 0;
+          computeActiveFromScroll();
         });
-        clickLockUntil = Date.now() + 120;
         return;
       }
 
@@ -2081,6 +2092,7 @@
           requestAnimationFrame(function () {
             document.documentElement.style.scrollBehavior = "";
             document.documentElement.style.scrollSnapType = "";
+            clickLockUntil = 0;
             computeActiveFromScroll();
           });
         }
