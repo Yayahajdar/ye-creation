@@ -1863,6 +1863,23 @@
         return;
       }
 
+      // If this page has internal vertical scroll remaining, scroll inside the page first before flipping
+      const hasInnerScroll = curSec.scrollHeight > curSec.clientHeight + 8;
+      if (hasInnerScroll) {
+        const atBottom = curSec.scrollTop + curSec.clientHeight >= curSec.scrollHeight - 8;
+        const atTop = curSec.scrollTop <= 8;
+        if ((e.key === "ArrowDown" || e.key === "PageDown") && !atBottom) {
+          e.preventDefault();
+          curSec.scrollBy({ top: Math.round(curSec.clientHeight * 0.65), behavior: "smooth" });
+          return;
+        }
+        if ((e.key === "ArrowUp" || e.key === "PageUp") && !atTop) {
+          e.preventDefault();
+          curSec.scrollBy({ top: -Math.round(curSec.clientHeight * 0.65), behavior: "smooth" });
+          return;
+        }
+      }
+
       const dir = e.key === "PageDown" || e.key === "ArrowDown" ? 1 : -1;
       const nextIdx = Math.max(0, Math.min(deckPages.length - 1, curIdx + dir));
       if (nextIdx !== curIdx) {

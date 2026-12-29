@@ -997,10 +997,27 @@ section {
   position: relative;
 }
 
+/* Standalone pages (Pages 2..7): stay locked to 100dvh and scroll inside the page
+   until its content reaches the end, then naturally flip to the next page */
+.deck-page:not(.hero) {
+  height: 100vh;
+  height: 100dvh;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.deck-page:not(.hero)::-webkit-scrollbar {
+  display: none;
+}
+
 .deck-page:not(.hero) .container {
   width: min(1160px, calc(100% - 140px));
   margin-left: auto;
   margin-right: max(84px, calc((100% - 1160px) / 2));
+  margin-block: auto;
 }
 
 .deck-page:not(.hero) .page-stage {
