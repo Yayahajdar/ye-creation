@@ -1676,7 +1676,7 @@
       }
 
       // Always dock logo cleanly to Top-Left corner
-      const dockW = isMobile ? 118 : 162;
+      const dockW = isMobile ? 136 : 162;
       const dockScale = dockW / slotCache.w;
       const dockX = isMobile ? 10 : 18;
       const dockY = isMobile ? 10 : 14;

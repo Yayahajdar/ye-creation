@@ -3410,27 +3410,9 @@ html[dir="rtl"] .ye-chat-panel {
   .projects-grid,
   .ledger-columns {
     display: grid;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(86%, 305px);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    gap: 0.85rem;
-    padding-bottom: 0.45rem;
-    scrollbar-width: none;
-  }
-
-  .bento-services::-webkit-scrollbar,
-  .projects-grid::-webkit-scrollbar,
-  .ledger-columns::-webkit-scrollbar {
-    display: none;
-  }
-
-  .bento-card,
-  .project-card,
-  .ledger-card {
-    scroll-snap-align: start;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    overflow-x: visible;
   }
 
   .form-row-2 {
@@ -3458,6 +3440,15 @@ html[dir="rtl"] .ye-chat-panel {
   html[dir="rtl"] .ye-chatbot:not(.is-moved) {
     right: auto;
     left: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bento-services,
+  .projects-grid,
+  .ledger-columns {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
 }
 
