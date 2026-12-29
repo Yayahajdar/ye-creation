@@ -2565,6 +2565,8 @@ html[data-theme="light"] .hero-title .type-caret {
 }
 
 .footer-inner {
+  width: min(1120px, calc(100% - 184px));
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3391,12 +3393,13 @@ html[dir="rtl"] .ye-chat-panel {
   }
 
   .footer-inner {
+    width: 100%;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
     gap: 0.42rem;
-    padding-inline: 2.8rem;
+    padding-inline: 3.6rem;
   }
 
   .footer .brand-logo-full {
