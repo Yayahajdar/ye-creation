@@ -638,7 +638,7 @@ html[data-theme="light"] .nav-liquid-pill {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  font-size: 0.81rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text);
   padding: 0.42rem 0.74rem;
@@ -673,9 +673,9 @@ body.is-scrolled .nav-lbl {
   border: 1px solid var(--glass-border-strong);
   box-shadow: var(--glass-shadow);
   color: var(--heading);
-  font-size: 0.76rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 0.3rem 0.68rem;
+  padding: 0.34rem 0.76rem;
   border-radius: var(--r-pill);
   opacity: 0;
   visibility: hidden;
@@ -1033,18 +1033,24 @@ section {
 .section-index-row {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 0.45rem;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
 }
 
 .section-index {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.5vw, 1.34rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--orange);
   white-space: nowrap;
+  line-height: 1.2;
+}
+
+html[dir="rtl"] .section-index {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .section-rule {
@@ -1058,7 +1064,7 @@ html[dir="rtl"] .section-rule {
 }
 
 .section-title {
-  font-size: clamp(1.36rem, 2.2vw, 1.92rem);
+  font-size: clamp(1.42rem, 2.35vw, 2.04rem);
   max-width: 28ch;
   margin-bottom: 0.35rem;
 }
@@ -2439,7 +2445,7 @@ html[data-theme="light"] .hero-title .type-caret {
 }
 
 .field label {
-  font-size: 0.81rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--heading);
 }
