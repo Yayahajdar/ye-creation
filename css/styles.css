@@ -389,24 +389,33 @@ html[data-theme="light"] .atelier-backdrop {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--glass-surface-strong);
-  backdrop-filter: blur(22px) saturate(190%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
-  border: 1px solid var(--glass-border-strong);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(16, 22, 36, 0.48) 55%,
+    rgba(255, 130, 48, 0.08) 100%
+  );
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.36),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
+    0 14px 36px rgba(0, 0, 0, 0.36),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34);
   opacity: var(--dock-glass, 0);
   pointer-events: none;
   transition: border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 html[data-theme="light"] .flying-brand::before {
-  background: rgba(255, 255, 255, 0.84);
-  border-color: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(236, 242, 252, 0.68) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
-    0 12px 28px rgba(15, 23, 42, 0.09),
-    0 0 0 1px rgba(15, 23, 42, 0.07),
+    0 12px 30px rgba(15, 23, 42, 0.09),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
     inset 0 1.5px 2px rgba(255, 255, 255, 1);
 }
 
@@ -3216,6 +3225,15 @@ html[dir="rtl"] .ye-chat-panel {
 /* ==========================================================================
    Responsive Design (Tablet & Airy Mobile with Silver Day-Mode Menu)
    ========================================================================== */
+@media (max-width: 1260px) and (min-width: 821px) {
+  /* Tablet & compact laptop: anchor top nav cleanly to the left away from the top-right language pill */
+  body:not(.is-scrolled) .nav-dock {
+    left: 18px;
+    right: auto;
+    margin-inline: 0;
+  }
+}
+
 @media (max-width: 1120px) {
   body:not(.is-scrolled) .nav-dock .nav-lbl {
     display: none;
