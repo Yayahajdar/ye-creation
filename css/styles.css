@@ -1089,7 +1089,7 @@ html[dir="rtl"] .section-rule {
    PAGE 1 — Grand Centered Company Logo & Studio Introduction
    ========================================================================== */
 .hero {
-  padding-block: clamp(4.8rem, 8.2vh, 5.8rem) clamp(1.4rem, 2.6vh, 2.2rem);
+  padding-block: clamp(5.8rem, 11vh, 7rem) clamp(1.2rem, 2.2vh, 2rem);
 }
 
 .hero-centered-stage {

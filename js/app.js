@@ -1681,11 +1681,12 @@
       const dockX = isMobile ? 10 : 18;
       const dockY = isMobile ? 10 : 14;
 
-      // Vertical position tracks the slot 1:1 until it touches dockY so hero text NEVER scrolls over the logo!
+      // Vertical position tracks the slot 1:1 until it touches dockY
       const curY = Math.max(dockY, slotCache.y - scrollY);
 
-      // Horizontal glide & scale smoothly over 52% of viewport height (100% symmetric forward & reverse)
-      const morphRange = vh * 0.52;
+      // Compact, symmetric morph range so the logo shrinks & shifts to the top-left corner
+      // BEFORE hero text scrolls up past it — zero overlap in both forward & reverse scroll
+      const morphRange = Math.max(160, Math.min(260, vh * 0.3));
       const p = Math.min(1, Math.max(0, scrollY / morphRange));
       const eased = p * p * (3 - 2 * p);
 
@@ -1707,8 +1708,9 @@
       flyingBrand.style.setProperty("--dock-glass", curGlass.toFixed(3));
       flyingBrand.classList.toggle("is-docked", curGlass > 0.65);
 
-      // Hysteresis prevents dock chatter near the threshold
-      const nowScrolledDock = wasScrolledDock ? scrollY > vh * 0.18 : scrollY > vh * 0.28;
+      // Move top navbar out to the right-side dock immediately when scrolling starts
+      // so the shrinking logo NEVER overlaps the top navbar
+      const nowScrolledDock = wasScrolledDock ? scrollY > 18 : scrollY > 38;
       if (nowScrolledDock !== wasScrolledDock) {
         wasScrolledDock = nowScrolledDock;
         animateDockMorphFlip(nowScrolledDock);
