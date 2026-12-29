@@ -1566,7 +1566,8 @@
     const heroSlot = document.getElementById("hero-logo-slot");
     const navDock = document.getElementById("nav-dock");
     let wasScrolledDock = false;
-    let dockMorphAnim = null;
+    let dockSwapToken = 0;
+    let dockAnim = null;
 
     function syncDockPillInstant() {
       if (typeof window.YE_SYNC_NAV_PILLS === "function") {
@@ -1574,75 +1575,82 @@
       }
     }
 
+    // Clean 2-phase Apple-style cross-glide: fades softly out at old edge, glides softly in at new edge
+    // (Never flies a deformed vertical bar diagonally across the hero or content)
     function animateDockMorphFlip(nextScrolled) {
+      dockSwapToken += 1;
+      const token = dockSwapToken;
+
+      if (dockAnim) {
+        try { dockAnim.cancel(); } catch (_) {}
+        dockAnim = null;
+      }
+
       if (!navDock || window.innerWidth <= 820) {
         document.body.classList.toggle("is-scrolled", nextScrolled);
         syncDockPillInstant();
         return;
       }
+
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) {
+      if (reduced || typeof navDock.animate !== "function") {
         document.body.classList.toggle("is-scrolled", nextScrolled);
         syncDockPillInstant();
         return;
       }
 
-      // Capture exact live visual center (even if a previous morph is still mid-flight)
-      const first = navDock.getBoundingClientRect();
-      if (dockMorphAnim) {
-        try { dockMorphAnim.cancel(); } catch (_) {}
-        dockMorphAnim = null;
-      }
+      // Phase 1: Softly exit from current edge (Top lifts up; Right slides out right)
+      const exitTransform = nextScrolled
+        ? "translate3d(0, -14px, 0) scale(0.96)"
+        : "translate3d(22px, 0, 0) scale(0.96)";
 
-      document.body.classList.toggle("is-scrolled", nextScrolled);
-      // Snap active pill immediately in layout-space so it never flies diagonally during dock orientation change
-      syncDockPillInstant();
+      dockAnim = navDock.animate(
+        [
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+          { opacity: 0, transform: exitTransform }
+        ],
+        {
+          duration: 150,
+          easing: "cubic-bezier(0.4, 0, 1, 1)",
+          fill: "forwards"
+        }
+      );
 
-      const last = navDock.getBoundingClientRect();
-      const dx = first.left + first.width * 0.5 - (last.left + last.width * 0.5);
-      const dy = first.top + first.height * 0.5 - (last.top + last.height * 0.5);
+      dockAnim.onfinish = function () {
+        if (token !== dockSwapToken) return;
+        dockAnim.cancel();
+        dockAnim = null;
 
-      if (typeof navDock.animate === "function") {
-        dockMorphAnim = navDock.animate(
+        document.body.classList.toggle("is-scrolled", nextScrolled);
+        syncDockPillInstant();
+
+        // Phase 2: Softly glide into new edge (Right slides in from right; Top drops gently from top)
+        const enterTransform = nextScrolled
+          ? "translate3d(24px, 0, 0) scale(0.96)"
+          : "translate3d(0, -14px, 0) scale(0.96)";
+
+        dockAnim = navDock.animate(
           [
-            {
-              transform: "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0) scale(0.94)",
-              opacity: 0.86
-            },
-            {
-              transform: "translate3d(0, 0, 0) scale(1)",
-              opacity: 1
-            }
+            { opacity: 0, transform: enterTransform },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
           ],
           {
-            duration: 480,
+            duration: 270,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "none"
           }
         );
-        dockMorphAnim.onfinish = function () {
-          dockMorphAnim = null;
+
+        dockAnim.onfinish = function () {
+          if (token !== dockSwapToken) return;
+          dockAnim = null;
           syncDockPillInstant();
         };
-      } else {
-        navDock.style.transition = "none";
-        navDock.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0) scale(0.94)";
-        navDock.style.opacity = "0.86";
-        void navDock.offsetWidth;
-        navDock.style.transition = "transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease";
-        navDock.style.transform = "translate3d(0, 0, 0) scale(1)";
-        navDock.style.opacity = "1";
-      }
+      };
     }
 
-    // Cached resting geometry of #hero-logo-slot (avoids layout thrashing mid-scroll)
+    // Live-synced resting geometry of #hero-logo-slot (kept fresh via ResizeObserver so text NEVER overlaps logo)
     let slotCache = { ready: false, w: 420, x: 0, y: 120 };
-    // Smooth damped state for #flying-brand so both forward & reverse scroll glide like silk
-    let brandInit = false;
-    let brandRafId = 0;
-    let lastBrandTs = 0;
-    const brandCur = { x: 0, y: 0, scale: 1, glass: 0 };
-    const brandTarget = { x: 0, y: 0, scale: 1, glass: 0 };
 
     function measureHeroSlot() {
       if (!heroSlot) return;
@@ -1656,52 +1664,6 @@
       slotCache.ready = true;
     }
 
-    function applyBrandTransform(x, y, scale, glass) {
-      if (!flyingBrand) return;
-      flyingBrand.style.transform =
-        "translate3d(" +
-        x.toFixed(2) +
-        "px, " +
-        y.toFixed(2) +
-        "px, 0) scale(" +
-        scale.toFixed(4) +
-        ")";
-      flyingBrand.style.setProperty("--dock-glass", glass.toFixed(3));
-      flyingBrand.classList.toggle("is-docked", glass > 0.65);
-    }
-
-    function stepBrandLoop(now) {
-      brandRafId = 0;
-      const dt = lastBrandTs ? Math.min(0.05, Math.max(0.001, (now - lastBrandTs) / 1000)) : 0.016;
-      lastBrandTs = now;
-
-      // Frame-rate-independent exponential damping (symmetric in both scroll directions)
-      const alpha = 1 - Math.exp(-dt * 15);
-      brandCur.x += (brandTarget.x - brandCur.x) * alpha;
-      brandCur.y += (brandTarget.y - brandCur.y) * alpha;
-      brandCur.scale += (brandTarget.scale - brandCur.scale) * alpha;
-      brandCur.glass += (brandTarget.glass - brandCur.glass) * alpha;
-
-      const settled =
-        Math.abs(brandTarget.x - brandCur.x) < 0.08 &&
-        Math.abs(brandTarget.y - brandCur.y) < 0.08 &&
-        Math.abs(brandTarget.scale - brandCur.scale) < 0.0004 &&
-        Math.abs(brandTarget.glass - brandCur.glass) < 0.005;
-
-      if (settled) {
-        brandCur.x = brandTarget.x;
-        brandCur.y = brandTarget.y;
-        brandCur.scale = brandTarget.scale;
-        brandCur.glass = brandTarget.glass;
-        applyBrandTransform(brandCur.x, brandCur.y, brandCur.scale, brandCur.glass);
-        lastBrandTs = 0;
-        return;
-      }
-
-      applyBrandTransform(brandCur.x, brandCur.y, brandCur.scale, brandCur.glass);
-      brandRafId = requestAnimationFrame(stepBrandLoop);
-    }
-
     function updateBrandMorph(forceRemeasure) {
       if (!flyingBrand || !heroSlot) return;
       const scrollY = window.scrollY || window.pageYOffset || 0;
@@ -1709,48 +1671,44 @@
       const vw = Math.max(300, document.documentElement.clientWidth || window.innerWidth || 390);
       const isMobile = vw <= 820;
 
-      if (!slotCache.ready || forceRemeasure === true) {
+      if (!slotCache.ready || forceRemeasure === true || scrollY < 4) {
         measureHeroSlot();
       }
 
-      // Always dock logo cleanly to Top-Left corner so Top-Right holds utility pill & Right holds Side Icon Dock
+      // Always dock logo cleanly to Top-Left corner
       const dockW = isMobile ? 118 : 162;
       const dockScale = dockW / slotCache.w;
       const dockX = isMobile ? 10 : 18;
       const dockY = isMobile ? 10 : 14;
 
-      // Full symmetric S-curve (smoothstep) over 78% of viewport height so reverse scroll glides immediately & evenly
-      const morphRange = vh * 0.78;
+      // Vertical position tracks the slot 1:1 until it touches dockY so hero text NEVER scrolls over the logo!
+      const curY = Math.max(dockY, slotCache.y - scrollY);
+
+      // Horizontal glide & scale smoothly over 52% of viewport height (100% symmetric forward & reverse)
+      const morphRange = vh * 0.52;
       const p = Math.min(1, Math.max(0, scrollY / morphRange));
       const eased = p * p * (3 - 2 * p);
 
-      brandTarget.x = slotCache.x + (dockX - slotCache.x) * eased;
-      brandTarget.y = slotCache.y + (dockY - slotCache.y) * eased;
-      brandTarget.scale = 1 + (dockScale - 1) * eased;
-      // Glass pill fades in smoothly over the second half of the glide (and fades out identically on reverse)
-      const gRaw = Math.min(1, Math.max(0, (eased - 0.35) / 0.55));
-      brandTarget.glass = gRaw * gRaw * (3 - 2 * gRaw);
+      const curX = slotCache.x + (dockX - slotCache.x) * eased;
+      const curScale = 1 + (dockScale - 1) * eased;
 
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!brandInit || reduced || forceRemeasure === true) {
-        brandInit = true;
-        brandCur.x = brandTarget.x;
-        brandCur.y = brandTarget.y;
-        brandCur.scale = brandTarget.scale;
-        brandCur.glass = brandTarget.glass;
-        applyBrandTransform(brandCur.x, brandCur.y, brandCur.scale, brandCur.glass);
-        if (brandRafId) {
-          cancelAnimationFrame(brandRafId);
-          brandRafId = 0;
-        }
-        lastBrandTs = 0;
-      } else if (!brandRafId) {
-        lastBrandTs = 0;
-        brandRafId = requestAnimationFrame(stepBrandLoop);
-      }
+      // Glass capsule fades in smoothly as the logo settles into the top-left corner
+      const gRaw = Math.min(1, Math.max(0, (eased - 0.35) / 0.55));
+      const curGlass = gRaw * gRaw * (3 - 2 * gRaw);
+
+      flyingBrand.style.transform =
+        "translate3d(" +
+        curX.toFixed(2) +
+        "px, " +
+        curY.toFixed(2) +
+        "px, 0) scale(" +
+        curScale.toFixed(4) +
+        ")";
+      flyingBrand.style.setProperty("--dock-glass", curGlass.toFixed(3));
+      flyingBrand.classList.toggle("is-docked", curGlass > 0.65);
 
       // Hysteresis prevents dock chatter near the threshold
-      const nowScrolledDock = wasScrolledDock ? scrollY > vh * 0.18 : scrollY > vh * 0.26;
+      const nowScrolledDock = wasScrolledDock ? scrollY > vh * 0.18 : scrollY > vh * 0.28;
       if (nowScrolledDock !== wasScrolledDock) {
         wasScrolledDock = nowScrolledDock;
         animateDockMorphFlip(nowScrolledDock);
@@ -1760,6 +1718,15 @@
     window.YE_UPDATE_BRAND_MORPH = function () {
       updateBrandMorph(true);
     };
+
+    // Keep #hero-logo-slot measurements automatically synced if hero height changes (typewriter, fonts, lang)
+    const heroStageEl = document.querySelector(".hero-centered-stage");
+    if (typeof ResizeObserver === "function" && heroStageEl) {
+      const ro = new ResizeObserver(function () {
+        updateBrandMorph(true);
+      });
+      ro.observe(heroStageEl);
+    }
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
