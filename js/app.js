@@ -1564,6 +1564,7 @@
     const privacyBar = document.getElementById("privacy-bar");
     const flyingBrand = document.getElementById("flying-brand");
     const heroSlot = document.getElementById("hero-logo-slot");
+    const heroBadge = document.getElementById("hero-badge");
     const navDock = document.getElementById("nav-dock");
     let wasScrolledDock = false;
     let dockSwapToken = 0;
@@ -1675,11 +1676,17 @@
         measureHeroSlot();
       }
 
-      // Always dock logo cleanly to Top-Left corner
-      const dockW = isMobile ? 136 : 162;
+      // Always dock logo cleanly to Top-Left corner (leaves wide gap before top-right language pill on phones)
+      const dockW = vw <= 480 ? 122 : isMobile ? 138 : 162;
       const dockScale = dockW / slotCache.w;
       const dockX = isMobile ? 10 : 18;
       const dockY = isMobile ? 10 : 14;
+
+      // Gently fade hero badge on early scroll so it never drifts behind the fixed top bar on short phones
+      if (heroBadge) {
+        const badgeOpacity = Math.max(0, Math.min(1, 1 - (scrollY - 12) / 56));
+        heroBadge.style.opacity = badgeOpacity.toFixed(3);
+      }
 
       // Vertical position tracks the slot 1:1 until it touches dockY
       const curY = Math.max(dockY, slotCache.y - scrollY);
