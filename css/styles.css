@@ -601,11 +601,11 @@ body.is-scrolled .nav-links {
   backdrop-filter: blur(18px) saturate(200%);
   -webkit-backdrop-filter: blur(18px) saturate(200%);
   transition:
-    transform 0.52s var(--spring-fluid),
-    width 0.46s var(--spring-fluid),
-    height 0.4s var(--spring-fluid),
-    border-radius 0.35s ease,
-    opacity 0.24s ease;
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.32s ease,
+    opacity 0.22s ease;
   will-change: transform, width, height;
 }
 

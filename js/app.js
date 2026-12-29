@@ -1566,64 +1566,73 @@
     const heroSlot = document.getElementById("hero-logo-slot");
     const navDock = document.getElementById("nav-dock");
     let wasScrolledDock = false;
-    let dockSyncTimers = [];
+    let dockMorphAnim = null;
 
-    function scheduleDockPillResync() {
-      for (let i = 0; i < dockSyncTimers.length; i++) {
-        clearTimeout(dockSyncTimers[i]);
+    function syncDockPillInstant() {
+      if (typeof window.YE_SYNC_NAV_PILLS === "function") {
+        window.YE_SYNC_NAV_PILLS(true);
       }
-      dockSyncTimers = [];
-      const delays = [16, 120, 260, 420, 580];
-      for (let i = 0; i < delays.length; i++) {
-        dockSyncTimers.push(
-          setTimeout(function () {
-            if (typeof window.YE_SYNC_NAV_PILLS === "function") {
-              window.YE_SYNC_NAV_PILLS();
-            }
-          }, delays[i])
-        );
-      }
-    }
-
-    if (navDock) {
-      navDock.addEventListener("transitionend", function () {
-        if (typeof window.YE_SYNC_NAV_PILLS === "function") {
-          window.YE_SYNC_NAV_PILLS();
-        }
-      });
     }
 
     function animateDockMorphFlip(nextScrolled) {
       if (!navDock || window.innerWidth <= 820) {
         document.body.classList.toggle("is-scrolled", nextScrolled);
-        scheduleDockPillResync();
+        syncDockPillInstant();
         return;
       }
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) {
         document.body.classList.toggle("is-scrolled", nextScrolled);
-        scheduleDockPillResync();
+        syncDockPillInstant();
         return;
       }
 
-      // Smooth FLIP arc between Top Horizontal Bar and Right Vertical Icon Dock
+      // Capture exact live visual center (even if a previous morph is still mid-flight)
       const first = navDock.getBoundingClientRect();
-      document.body.classList.toggle("is-scrolled", nextScrolled);
-      const last = navDock.getBoundingClientRect();
+      if (dockMorphAnim) {
+        try { dockMorphAnim.cancel(); } catch (_) {}
+        dockMorphAnim = null;
+      }
 
+      document.body.classList.toggle("is-scrolled", nextScrolled);
+      // Snap active pill immediately in layout-space so it never flies diagonally during dock orientation change
+      syncDockPillInstant();
+
+      const last = navDock.getBoundingClientRect();
       const dx = first.left + first.width * 0.5 - (last.left + last.width * 0.5);
       const dy = first.top + first.height * 0.5 - (last.top + last.height * 0.5);
 
-      navDock.style.transition = "none";
-      navDock.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0) scale(0.9)";
-      navDock.style.opacity = "0.78";
-      void navDock.offsetWidth;
-
-      navDock.style.transition =
-        "transform 0.68s cubic-bezier(0.22, 1.06, 0.32, 1), opacity 0.42s ease, border-radius 0.52s ease";
-      navDock.style.transform = "translate3d(0, 0, 0) scale(1)";
-      navDock.style.opacity = "1";
-      scheduleDockPillResync();
+      if (typeof navDock.animate === "function") {
+        dockMorphAnim = navDock.animate(
+          [
+            {
+              transform: "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0) scale(0.94)",
+              opacity: 0.86
+            },
+            {
+              transform: "translate3d(0, 0, 0) scale(1)",
+              opacity: 1
+            }
+          ],
+          {
+            duration: 480,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "none"
+          }
+        );
+        dockMorphAnim.onfinish = function () {
+          dockMorphAnim = null;
+          syncDockPillInstant();
+        };
+      } else {
+        navDock.style.transition = "none";
+        navDock.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0) scale(0.94)";
+        navDock.style.opacity = "0.86";
+        void navDock.offsetWidth;
+        navDock.style.transition = "transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease";
+        navDock.style.transform = "translate3d(0, 0, 0) scale(1)";
+        navDock.style.opacity = "1";
+      }
     }
 
     // Cached resting geometry of #hero-logo-slot (avoids layout thrashing mid-scroll)
@@ -1740,7 +1749,8 @@
         brandRafId = requestAnimationFrame(stepBrandLoop);
       }
 
-      const nowScrolledDock = scrollY > vh * 0.28;
+      // Hysteresis prevents dock chatter near the threshold
+      const nowScrolledDock = wasScrolledDock ? scrollY > vh * 0.18 : scrollY > vh * 0.26;
       if (nowScrolledDock !== wasScrolledDock) {
         wasScrolledDock = nowScrolledDock;
         animateDockMorphFlip(nowScrolledDock);
@@ -1927,22 +1937,50 @@
       })
       .filter(Boolean);
 
-    function positionNavPill(targetLink) {
+    function getLayoutOffsetIn(el, ancestor) {
+      let x = 0;
+      let y = 0;
+      let node = el;
+      while (node && node !== ancestor) {
+        x += node.offsetLeft || 0;
+        y += node.offsetTop || 0;
+        node = node.offsetParent;
+      }
+      if (node !== ancestor) return null;
+      return { x: x, y: y, w: el.offsetWidth || 0, h: el.offsetHeight || 0 };
+    }
+
+    function positionNavPill(targetLink, instant) {
       if (!navPill || !navList) return;
       if (!targetLink) {
         navPill.style.opacity = "0";
         return;
       }
-      const listRect = navList.getBoundingClientRect();
-      const linkRect = targetLink.getBoundingClientRect();
-      if (!linkRect.width || !linkRect.height) return;
+      // Layout-space coordinates are immune to parent FLIP transforms/scales
+      let box = getLayoutOffsetIn(targetLink, navList);
+      if (!box || !box.w || !box.h) {
+        const listRect = navList.getBoundingClientRect();
+        const linkRect = targetLink.getBoundingClientRect();
+        if (!linkRect.width || !linkRect.height) return;
+        box = {
+          x: linkRect.left - listRect.left,
+          y: linkRect.top - listRect.top,
+          w: linkRect.width,
+          h: linkRect.height
+        };
+      }
 
-      const offsetX = linkRect.left - listRect.left;
-      const offsetY = linkRect.top - listRect.top;
-      navPill.style.width = Math.round(linkRect.width) + "px";
-      navPill.style.height = Math.round(linkRect.height) + "px";
-      navPill.style.transform = "translate3d(" + Math.round(offsetX) + "px, " + Math.round(offsetY) + "px, 0)";
+      if (instant) {
+        navPill.style.transition = "none";
+      }
+      navPill.style.width = box.w.toFixed(1) + "px";
+      navPill.style.height = box.h.toFixed(1) + "px";
+      navPill.style.transform = "translate3d(" + box.x.toFixed(1) + "px, " + box.y.toFixed(1) + "px, 0)";
       navPill.style.opacity = "1";
+      if (instant) {
+        void navPill.offsetWidth;
+        navPill.style.transition = "";
+      }
     }
 
     let hoveredLangBtn = null;
@@ -2024,8 +2062,9 @@
         return;
       }
 
-      const dur = durationMs || 520;
-      clickLockUntil = Date.now() + dur + 90;
+      const adaptiveDur = Math.min(680, Math.max(420, Math.round(Math.abs(deltaY) * 0.3)));
+      const dur = durationMs ? Math.max(durationMs, adaptiveDur) : adaptiveDur;
+      clickLockUntil = Date.now() + dur + 110;
       document.documentElement.style.scrollBehavior = "auto";
       document.documentElement.style.scrollSnapType = "none";
       const startTime = performance.now ? performance.now() : Date.now();
@@ -2034,7 +2073,11 @@
         const current = now || Date.now();
         const elapsed = current - startTime;
         const progress = Math.min(1, elapsed / dur);
-        const eased = 1 - Math.pow(1 - progress, 4);
+        // Symmetric cubic ease-in-out for silk-smooth departures and landings
+        const eased =
+          progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
         window.scrollTo(0, Math.round(startY + deltaY * eased));
 
         if (progress < 1) {
@@ -2042,9 +2085,11 @@
         } else {
           scrollAnimFrame = 0;
           window.scrollTo(0, targetY);
-          document.documentElement.style.scrollBehavior = "";
-          document.documentElement.style.scrollSnapType = "";
-          computeActiveFromScroll();
+          requestAnimationFrame(function () {
+            document.documentElement.style.scrollBehavior = "";
+            document.documentElement.style.scrollSnapType = "";
+            computeActiveFromScroll();
+          });
         }
       }
 
@@ -2202,19 +2247,25 @@
       { passive: true }
     );
 
-    function syncAllPills() {
-      positionNavPill(hoveredLink || activeLink);
+    function syncAllPills(instant) {
+      positionNavPill(hoveredLink || activeLink, instant === true);
       positionLangPill(hoveredLangBtn);
     }
 
     window.YE_SYNC_NAV_PILLS = syncAllPills;
-    window.addEventListener("resize", syncAllPills);
+    window.addEventListener("resize", function () {
+      syncAllPills(true);
+    });
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncAllPills).catch(() => {});
+      document.fonts.ready.then(function () {
+        syncAllPills(true);
+      }).catch(() => {});
     }
 
     computeActiveFromScroll();
-    requestAnimationFrame(syncAllPills);
+    requestAnimationFrame(function () {
+      syncAllPills(true);
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
