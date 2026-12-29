@@ -1626,41 +1626,119 @@
       scheduleDockPillResync();
     }
 
-    function updateBrandMorph() {
+    // Cached resting geometry of #hero-logo-slot (avoids layout thrashing mid-scroll)
+    let slotCache = { ready: false, w: 420, x: 0, y: 120 };
+    // Smooth damped state for #flying-brand so both forward & reverse scroll glide like silk
+    let brandInit = false;
+    let brandRafId = 0;
+    let lastBrandTs = 0;
+    const brandCur = { x: 0, y: 0, scale: 1, glass: 0 };
+    const brandTarget = { x: 0, y: 0, scale: 1, glass: 0 };
+
+    function measureHeroSlot() {
+      if (!heroSlot) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const vw = Math.max(300, document.documentElement.clientWidth || window.innerWidth || 390);
+      const isMobile = vw <= 820;
+      const rect = heroSlot.getBoundingClientRect();
+      slotCache.w = Math.max(160, rect.width || (isMobile ? 280 : 420));
+      slotCache.x = rect.left;
+      slotCache.y = rect.top + scrollY;
+      slotCache.ready = true;
+    }
+
+    function applyBrandTransform(x, y, scale, glass) {
+      if (!flyingBrand) return;
+      flyingBrand.style.transform =
+        "translate3d(" +
+        x.toFixed(2) +
+        "px, " +
+        y.toFixed(2) +
+        "px, 0) scale(" +
+        scale.toFixed(4) +
+        ")";
+      flyingBrand.style.setProperty("--dock-glass", glass.toFixed(3));
+      flyingBrand.classList.toggle("is-docked", glass > 0.65);
+    }
+
+    function stepBrandLoop(now) {
+      brandRafId = 0;
+      const dt = lastBrandTs ? Math.min(0.05, Math.max(0.001, (now - lastBrandTs) / 1000)) : 0.016;
+      lastBrandTs = now;
+
+      // Frame-rate-independent exponential damping (symmetric in both scroll directions)
+      const alpha = 1 - Math.exp(-dt * 15);
+      brandCur.x += (brandTarget.x - brandCur.x) * alpha;
+      brandCur.y += (brandTarget.y - brandCur.y) * alpha;
+      brandCur.scale += (brandTarget.scale - brandCur.scale) * alpha;
+      brandCur.glass += (brandTarget.glass - brandCur.glass) * alpha;
+
+      const settled =
+        Math.abs(brandTarget.x - brandCur.x) < 0.08 &&
+        Math.abs(brandTarget.y - brandCur.y) < 0.08 &&
+        Math.abs(brandTarget.scale - brandCur.scale) < 0.0004 &&
+        Math.abs(brandTarget.glass - brandCur.glass) < 0.005;
+
+      if (settled) {
+        brandCur.x = brandTarget.x;
+        brandCur.y = brandTarget.y;
+        brandCur.scale = brandTarget.scale;
+        brandCur.glass = brandTarget.glass;
+        applyBrandTransform(brandCur.x, brandCur.y, brandCur.scale, brandCur.glass);
+        lastBrandTs = 0;
+        return;
+      }
+
+      applyBrandTransform(brandCur.x, brandCur.y, brandCur.scale, brandCur.glass);
+      brandRafId = requestAnimationFrame(stepBrandLoop);
+    }
+
+    function updateBrandMorph(forceRemeasure) {
       if (!flyingBrand || !heroSlot) return;
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const vh = Math.max(360, window.innerHeight || 720);
       const vw = Math.max(300, document.documentElement.clientWidth || window.innerWidth || 390);
       const isMobile = vw <= 820;
 
-      const slotRect = heroSlot.getBoundingClientRect();
-      const slotW = Math.max(160, slotRect.width || (isMobile ? 280 : 420));
-      const restX = slotRect.left;
-      const restY = slotRect.top + scrollY;
+      if (!slotCache.ready || forceRemeasure === true) {
+        measureHeroSlot();
+      }
 
       // Always dock logo cleanly to Top-Left corner so Top-Right holds utility pill & Right holds Side Icon Dock
       const dockW = isMobile ? 118 : 162;
-      const dockScale = dockW / slotW;
+      const dockScale = dockW / slotCache.w;
       const dockX = isMobile ? 10 : 18;
       const dockY = isMobile ? 10 : 14;
 
-      const morphRange = vh * 0.62;
+      // Full symmetric S-curve (smoothstep) over 78% of viewport height so reverse scroll glides immediately & evenly
+      const morphRange = vh * 0.78;
       const p = Math.min(1, Math.max(0, scrollY / morphRange));
-      const eased = 1 - Math.pow(1 - p, 2.5);
+      const eased = p * p * (3 - 2 * p);
 
-      const curX = restX + (dockX - restX) * eased;
-      const curY = restY + (dockY - restY) * eased;
-      const curScale = 1 + (dockScale - 1) * eased;
+      brandTarget.x = slotCache.x + (dockX - slotCache.x) * eased;
+      brandTarget.y = slotCache.y + (dockY - slotCache.y) * eased;
+      brandTarget.scale = 1 + (dockScale - 1) * eased;
+      // Glass pill fades in smoothly over the second half of the glide (and fades out identically on reverse)
+      const gRaw = Math.min(1, Math.max(0, (eased - 0.35) / 0.55));
+      brandTarget.glass = gRaw * gRaw * (3 - 2 * gRaw);
 
-      flyingBrand.style.transform =
-        "translate3d(" +
-        curX.toFixed(1) +
-        "px, " +
-        curY.toFixed(1) +
-        "px, 0) scale(" +
-        curScale.toFixed(4) +
-        ")";
-      flyingBrand.classList.toggle("is-docked", p > 0.72);
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!brandInit || reduced || forceRemeasure === true) {
+        brandInit = true;
+        brandCur.x = brandTarget.x;
+        brandCur.y = brandTarget.y;
+        brandCur.scale = brandTarget.scale;
+        brandCur.glass = brandTarget.glass;
+        applyBrandTransform(brandCur.x, brandCur.y, brandCur.scale, brandCur.glass);
+        if (brandRafId) {
+          cancelAnimationFrame(brandRafId);
+          brandRafId = 0;
+        }
+        lastBrandTs = 0;
+      } else if (!brandRafId) {
+        lastBrandTs = 0;
+        brandRafId = requestAnimationFrame(stepBrandLoop);
+      }
 
       const nowScrolledDock = scrollY > vh * 0.28;
       if (nowScrolledDock !== wasScrolledDock) {
@@ -1669,7 +1747,15 @@
       }
     }
 
-    window.YE_UPDATE_BRAND_MORPH = updateBrandMorph;
+    window.YE_UPDATE_BRAND_MORPH = function () {
+      updateBrandMorph(true);
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        updateBrandMorph(true);
+      });
+    }
 
     let scrollRaf = false;
     function updateScrollEffects() {
@@ -1679,7 +1765,7 @@
       if (progressBar) {
         progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / maxScroll)) + ")";
       }
-      updateBrandMorph();
+      updateBrandMorph(false);
       if (backTopBtn) {
         const privacyVisible = privacyBar && !privacyBar.classList.contains("hidden");
         backTopBtn.classList.toggle("visible", scrollY > 520 && !privacyVisible);
@@ -1696,7 +1782,9 @@
       },
       { passive: true }
     );
-    window.addEventListener("resize", updateBrandMorph);
+    window.addEventListener("resize", function () {
+      updateBrandMorph(true);
+    });
     updateScrollEffects();
 
     if (backTopBtn) {

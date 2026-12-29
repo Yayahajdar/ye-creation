@@ -379,28 +379,30 @@ html[data-theme="light"] .atelier-backdrop {
   border-radius: var(--r-pill);
   border: 1px solid transparent;
   background: transparent;
-  filter: drop-shadow(0 14px 34px rgba(255, 100, 0, 0.2));
-  transition:
-    background 0.36s ease,
-    border-color 0.36s ease,
-    box-shadow 0.36s ease,
-    filter 0.36s ease;
   will-change: transform;
+  contain: layout style;
 }
 
-.flying-brand.is-docked {
+.flying-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background: var(--glass-surface-strong);
-  backdrop-filter: blur(24px) saturate(195%);
-  -webkit-backdrop-filter: blur(24px) saturate(195%);
-  border-color: var(--glass-border-strong);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid var(--glass-border-strong);
   box-shadow:
     0 14px 34px rgba(0, 0, 0, 0.36),
     inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
-  filter: none;
+  opacity: var(--dock-glass, 0);
+  pointer-events: none;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-html[data-theme="light"] .flying-brand.is-docked {
-  background: rgba(255, 255, 255, 0.82);
+html[data-theme="light"] .flying-brand::before {
+  background: rgba(255, 255, 255, 0.84);
   border-color: rgba(255, 255, 255, 0.95);
   box-shadow:
     0 12px 28px rgba(15, 23, 42, 0.09),
@@ -408,7 +410,7 @@ html[data-theme="light"] .flying-brand.is-docked {
     inset 0 1.5px 2px rgba(255, 255, 255, 1);
 }
 
-.flying-brand.is-docked:hover {
+.flying-brand.is-docked:hover::before {
   border-color: var(--orange-border);
   box-shadow:
     0 14px 34px rgba(255, 100, 0, 0.22),
@@ -421,6 +423,7 @@ html[data-theme="light"] .flying-brand.is-docked {
   display: block;
   object-fit: contain;
   pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(255, 100, 0, 0.16));
 }
 
 .flying-logo-light {
