@@ -897,7 +897,7 @@
   }
 
   function collectVisibleSafariItems(vw, vh, scopeRoots) {
-    const roots = scopeRoots || [document.querySelector("main")];
+    const roots = scopeRoots || [document.querySelector("main"), document.querySelector("footer.footer")];
     const raw = [];
     for (let rIdx = 0; rIdx < roots.length; rIdx++) {
       const root = roots[rIdx];
@@ -957,7 +957,7 @@
     layer.setAttribute("lang", oldLang || "fr");
     layer.setAttribute("aria-hidden", "true");
 
-    const sections = document.querySelectorAll("main > section");
+    const sections = document.querySelectorAll("main > section, footer.footer");
     let count = 0;
 
     for (let i = 0; i < sections.length; i++) {
@@ -1444,6 +1444,8 @@
      ========================================================================== */
   function initLoyolCinemaPlayer() {
     const video = document.getElementById("loyol-video");
+    const screenBox = document.getElementById("loyol-screen");
+    const playOverlay = document.getElementById("loyol-play-overlay");
     const playBtn = document.getElementById("loyol-play-btn");
     const speedBtn = document.getElementById("loyol-speed-btn");
     const fsBtn = document.getElementById("loyol-fs-btn");
@@ -1453,6 +1455,28 @@
     const timeEl = document.getElementById("loyol-timecode");
 
     if (!video) return;
+
+    function toggleLoyolPlayback() {
+      if (video.paused) video.play().catch(function () {});
+      else video.pause();
+    }
+
+    video.addEventListener("play", function () {
+      if (screenBox) screenBox.classList.add("is-playing");
+    });
+    video.addEventListener("pause", function () {
+      if (screenBox) screenBox.classList.remove("is-playing");
+    });
+    video.addEventListener("ended", function () {
+      if (screenBox) screenBox.classList.remove("is-playing");
+    });
+    video.addEventListener("click", toggleLoyolPlayback);
+    if (playOverlay) {
+      playOverlay.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleLoyolPlayback();
+      });
+    }
 
     video.addEventListener("timeupdate", () => {
       const dur = video.duration || 14;
@@ -1569,24 +1593,56 @@
       });
     }
 
+    function animateDockMorphFlip(nextScrolled) {
+      if (!navDock || window.innerWidth <= 820) {
+        document.body.classList.toggle("is-scrolled", nextScrolled);
+        scheduleDockPillResync();
+        return;
+      }
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        document.body.classList.toggle("is-scrolled", nextScrolled);
+        scheduleDockPillResync();
+        return;
+      }
+
+      // Smooth FLIP arc between Top Horizontal Bar and Right Vertical Icon Dock
+      const first = navDock.getBoundingClientRect();
+      document.body.classList.toggle("is-scrolled", nextScrolled);
+      const last = navDock.getBoundingClientRect();
+
+      const dx = first.left + first.width * 0.5 - (last.left + last.width * 0.5);
+      const dy = first.top + first.height * 0.5 - (last.top + last.height * 0.5);
+
+      navDock.style.transition = "none";
+      navDock.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0) scale(0.9)";
+      navDock.style.opacity = "0.78";
+      void navDock.offsetWidth;
+
+      navDock.style.transition =
+        "transform 0.68s cubic-bezier(0.22, 1.06, 0.32, 1), opacity 0.42s ease, border-radius 0.52s ease";
+      navDock.style.transform = "translate3d(0, 0, 0) scale(1)";
+      navDock.style.opacity = "1";
+      scheduleDockPillResync();
+    }
+
     function updateBrandMorph() {
       if (!flyingBrand || !heroSlot) return;
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const vh = Math.max(360, window.innerHeight || 720);
       const vw = Math.max(300, document.documentElement.clientWidth || window.innerWidth || 390);
       const isMobile = vw <= 820;
-      const isRtl = document.documentElement.getAttribute("dir") === "rtl";
 
       const slotRect = heroSlot.getBoundingClientRect();
       const slotW = Math.max(160, slotRect.width || (isMobile ? 280 : 420));
       const restX = slotRect.left;
       const restY = slotRect.top + scrollY;
 
-      const dockW = isMobile ? 124 : 162;
+      // Always dock logo cleanly to Top-Left corner so Top-Right holds utility pill & Right holds Side Icon Dock
+      const dockW = isMobile ? 118 : 162;
       const dockScale = dockW / slotW;
-      const padEdge = isMobile ? 10 : 18;
+      const dockX = isMobile ? 10 : 18;
       const dockY = isMobile ? 10 : 14;
-      const dockX = isRtl ? vw - dockW - padEdge : padEdge;
 
       const morphRange = vh * 0.62;
       const p = Math.min(1, Math.max(0, scrollY / morphRange));
@@ -1609,8 +1665,7 @@
       const nowScrolledDock = scrollY > vh * 0.28;
       if (nowScrolledDock !== wasScrolledDock) {
         wasScrolledDock = nowScrolledDock;
-        document.body.classList.toggle("is-scrolled", nowScrolledDock);
-        scheduleDockPillResync();
+        animateDockMorphFlip(nowScrolledDock);
       }
     }
 
@@ -2235,12 +2290,21 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(brief).catch(() => {});
         }
-        if (feedback) {
-          feedback.textContent = window.YE_I18N[currentLang].contact.successMsg;
-          feedback.classList.add("visible");
-        }
         const subject = encodeURIComponent(`YE Creation — ${service}`);
         const body = encodeURIComponent(brief);
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ayhdoct@gmail.com&su=${subject}&body=${body}`;
+        const gmailLabel =
+          currentLang === "ar"
+            ? "أو افتح الرسالة مباشرة في Gmail ↗"
+            : currentLang === "en"
+            ? "Or open directly in Gmail Web ↗"
+            : "Ou ouvrir directement dans Gmail Web ↗";
+        if (feedback) {
+          feedback.innerHTML =
+            `<div>✔ ${window.YE_I18N[currentLang].contact.successMsg}</div>` +
+            `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="form-feedback-link">${gmailLabel}</a>`;
+          feedback.classList.add("visible");
+        }
         window.location.href = `mailto:ayhdoct@gmail.com?subject=${subject}&body=${body}`;
       });
     }
