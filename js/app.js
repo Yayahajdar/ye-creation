@@ -2418,10 +2418,7 @@
       return [`[YE Creation — ${labels.briefTitle}]`, ...lines].join("\n");
     }
 
-    const DEVIS_API_URL =
-      window.location.hostname === "ye-creation.netlify.app"
-        ? "/api/devis"
-        : "https://ye-creation.netlify.app/api/devis";
+    const DEVIS_API_URL = "https://ye-creation-devis.ye-creation.workers.dev/api/devis";
 
     function openMailFallback(brief, service) {
       if (navigator.clipboard && navigator.clipboard.writeText) {

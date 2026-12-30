@@ -120,7 +120,7 @@ def build_issue_markdown(devis: dict) -> str:
 
 
 def sync_once() -> int:
-    inbox_url = os.environ.get("DEVIS_INBOX_URL", "https://ye-creation.netlify.app/api/devis").rstrip("/")
+    inbox_url = os.environ.get("DEVIS_INBOX_URL", "https://ye-creation-devis.ye-creation.workers.dev/api/devis").rstrip("/")
     sync_secret = os.environ.get("DEVIS_SYNC_SECRET", "").strip()
     pc_url = os.environ.get("PAPERCLIP_URL", "http://localhost:3100").rstrip("/")
     pc_key = os.environ.get("PAPERCLIP_API_KEY", "").strip()
