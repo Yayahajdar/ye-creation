@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """
-YE Creation — Cloud Devis Inbox -> Local Paperclip AI Agent Sync Bridge
+YE Creation — Full Autonomous Multi-Agent Paperclip Orchestrator & Gmail Reply Bridge
 Zero external dependencies (Python 3 standard library only).
 
-Usage:
-  1. Copy .env.paperclip.example to .env.paperclip and fill in your values.
-  2. Discover your local Paperclip Company ID & Agent IDs:
-       python3 scripts/sync-paperclip-devis.py --discover
-  3. Run once:
-       python3 scripts/sync-paperclip-devis.py
-  4. Run continuously (polls every 30s):
-       python3 scripts/sync-paperclip-devis.py --watch --interval 30
+Workflow:
+  1. New Devis from Website (Cloudflare KV)
+     -> Routes to Technical Specialist (Web / Automatisation IA / Assistance informatique)
+     -> Auto-handoff to Devis et facturation (Devis BROUILLON)
+     -> Auto-handoff to Commercial et marketing (Branded HTML email in FR/EN/AR + Live Preview Link)
+     -> Waits for Ahmed Yahya's human approval ("موافق" / "APPROUVÉ") -> Sends via Gmail SMTP!
+
+  2. Client Replies to Email (Gmail IMAP on ycreation.admin@gmail.com)
+     -> Detects genuine client reply, strips quoted thread, detects FR/EN/AR
+     -> Smart Router assigns directly to the right Specialist Agent
+        (Devis et facturation / Web / Automatisation IA / Assistance informatique / Gestion et fiscalité / Commercial)
+     -> Auto-handoff to Commercial et marketing (Branded HTML reply + Live Preview Link)
+     -> Waits for Ahmed Yahya's human approval ("موافق" / "APPROUVÉ") -> Sends reply in SAME Gmail thread!
 """
 
 import argparse
+import email
+import imaplib
 import json
 import os
 import re
@@ -23,8 +30,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.header import decode_header
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import parseaddr
 from pathlib import Path
 
 
@@ -45,7 +54,7 @@ def load_env_file(env_path: Path) -> None:
 def http_json(url: str, method: str = "GET", headers=None, payload=None, timeout: int = 20):
     req_headers = {
         "Accept": "application/json",
-        "User-Agent": "YE-Creation-Paperclip-Sync/1.0",
+        "User-Agent": "YE-Creation-Paperclip-Sync/2.0",
     }
     if headers:
         req_headers.update(headers)
@@ -73,6 +82,101 @@ def paperclip_headers(api_key: str) -> dict:
     return headers
 
 
+def get_agent_roster() -> dict:
+    return {
+        "direction": os.environ.get("PAPERCLIP_DIRECTION_AGENT_ID", "").strip(),
+        "web": os.environ.get("PAPERCLIP_WEB_AGENT_ID", "").strip(),
+        "ai": os.environ.get("PAPERCLIP_AI_AGENT_ID", "").strip(),
+        "assistance": os.environ.get("PAPERCLIP_ASSISTANCE_AGENT_ID", "").strip(),
+        "devis": os.environ.get("PAPERCLIP_AGENT_ID", "").strip(),
+        "fiscal": os.environ.get("PAPERCLIP_FISCAL_AGENT_ID", "").strip(),
+        "commercial": os.environ.get("PAPERCLIP_SECRETAIRE_AGENT_ID", "").strip(),
+    }
+
+
+def detect_client_language(message: str, ui_lang: str = "fr") -> tuple:
+    msg = (message or "").strip()
+    if re.search(r"[\u0600-\u06FF]", msg):
+        return "ar", 'Arabic (ar) — dir="rtl"'
+    low = " " + msg.lower() + " "
+    en_hits = sum(
+        1
+        for w in (
+            " the ", " for ", " and ", " with ", " website", " shop", " need ",
+            " want ", " hello", " hi ", " please", " project", " price", " quote", " thank"
+        )
+        if w in low
+    )
+    fr_hits = sum(
+        1
+        for w in (
+            " le ", " la ", " les ", " pour ", " avec ", " site ", " besoin",
+            " bonjour", " merci", " devis", " projet", " souhait", " prix", " tarif"
+        )
+        if w in low
+    )
+    if en_hits > fr_hits and en_hits >= 1:
+        return "en", 'English (en) — dir="ltr"'
+    if fr_hits > en_hits and fr_hits >= 1:
+        return "fr", 'French (fr) — dir="ltr"'
+    lang_map = {
+        "fr": ("fr", 'French (fr) — dir="ltr"'),
+        "ar": ("ar", 'Arabic (ar) — dir="rtl"'),
+        "en": ("en", 'English (en) — dir="ltr"'),
+    }
+    return lang_map.get((ui_lang or "fr").lower(), ("fr", 'French (fr) — dir="ltr"'))
+
+
+def classify_specialist(text: str, service: str = "", for_reply: bool = False) -> tuple:
+    """Return (role_key, human_label) for the best specialist agent."""
+    blob = f"{service} {text}".lower()
+
+    ai_kw = (
+        "ia", "ai", "ذكاء", "أتمتة", "automat", "csv", "data", "بيانات", "ocr",
+        "chatbot", "بوت", "workflow", "scraping", "ml", "python", "fastapi", "factures scann"
+    )
+    assist_kw = (
+        "assistance", "dépannage", "مساعدة", "دعم", "logiciel", "برنامج", "formation",
+        "تدريب", "ordinateur", "حاسوب", "excel", "organisation de fichiers"
+    )
+    fiscal_kw = (
+        "siret", "siren", "tva", "urssaf", "ضريبة", "rgpd", "gdpr", "contrat",
+        "عقد", "mentions légales", "juridique", "قانوني"
+    )
+    pricing_kw = (
+        "prix", "tarif", "devis", "facture", "acompte", "paiement", "réduction", "remise",
+        "سعر", "تكلفة", "عرض سعر", "خصم", "دفعة", "دفع", "فاتورة",
+        "price", "cost", "quote", "budget", "invoice", "discount", "payment"
+    )
+    web_kw = (
+        "site", "web", "موقع", "متجر", "ألبسة", "ملابس", "boutique", "shop", "portfolio",
+        "معرض", "app", "تطبيق", "design", "تصميم", "couleur", "ألوان", "color",
+        "domaine", "نطاق", "hébergement", "seo", "page", "صفحة", "vitrine", "e-commerce"
+    )
+
+    if for_reply:
+        if any(k in blob for k in fiscal_kw):
+            return "fiscal", "Gestion et fiscalité"
+        if any(k in blob for k in pricing_kw):
+            return "devis", "Devis et facturation"
+        if any(k in blob for k in ai_kw):
+            return "ai", "Automatisation IA"
+        if any(k in blob for k in assist_kw):
+            return "assistance", "Assistance informatique"
+        if any(k in blob for k in web_kw):
+            return "web", "Web"
+        return "commercial", "Commercial et marketing"
+
+    # For new website devis: pick technical specialist first
+    if any(k in blob for k in ai_kw):
+        return "ai", "Automatisation IA"
+    if any(k in blob for k in assist_kw):
+        return "assistance", "Assistance informatique"
+    if any(k in blob for k in web_kw):
+        return "web", "Web"
+    return "devis", "Devis et facturation"
+
+
 def discover_paperclip(base_url: str, api_key: str) -> None:
     base = base_url.rstrip("/")
     print(f"Checking local Paperclip at {base} ...")
@@ -80,9 +184,8 @@ def discover_paperclip(base_url: str, api_key: str) -> None:
     if isinstance(companies, dict):
         companies = companies.get("companies") or companies.get("items") or companies.get("data") or []
     if not companies:
-        print("No companies found. Make sure Paperclip is running and PAPERCLIP_API_KEY is valid (if auth is enabled).")
+        print("No companies found.")
         return
-
     for comp in companies:
         cid = comp.get("id") or comp.get("companyId")
         cname = comp.get("name") or "(unnamed)"
@@ -92,37 +195,15 @@ def discover_paperclip(base_url: str, api_key: str) -> None:
             if isinstance(agents, dict):
                 agents = agents.get("agents") or agents.get("items") or agents.get("data") or []
             for ag in agents:
-                aid = ag.get("id")
-                aname = ag.get("name") or "(unnamed)"
-                arole = ag.get("role") or ag.get("title") or ""
-                print(f"  - Agent: {aname} ({arole}) -> PAPERCLIP_AGENT_ID={aid}")
+                print(f"  - Agent: {ag.get('name')} ({ag.get('role')}) -> ID={ag.get('id')}")
         except Exception as exc:
             print(f"  (Could not list agents: {exc})")
 
 
-def detect_client_language(message: str, ui_lang: str) -> tuple:
-    msg = (message or "").strip()
-    if re.search(r"[\u0600-\u06FF]", msg):
-        return "ar", "Arabic (ar) — dir=\"rtl\""
-    low = " " + msg.lower() + " "
-    en_hits = sum(1 for w in (" the ", " for ", " and ", " with ", " website", " shop", " need ", " want ", " hello", " hi ", " please", " project") if w in low)
-    fr_hits = sum(1 for w in (" le ", " la ", " les ", " pour ", " avec ", " site ", " besoin", " bonjour", " merci", " devis", " projet", " souhait") if w in low)
-    if en_hits > fr_hits and en_hits >= 1:
-        return "en", "English (en) — dir=\"ltr\""
-    if fr_hits > en_hits and fr_hits >= 1:
-        return "fr", "French (fr) — dir=\"ltr\""
-    lang_map = {
-        "fr": ("fr", "French (fr) — dir=\"ltr\""),
-        "ar": ("ar", "Arabic (ar) — dir=\"rtl\""),
-        "en": ("en", "English (en) — dir=\"ltr\""),
-    }
-    return lang_map.get((ui_lang or "fr").lower(), ("fr", "French (fr) — dir=\"ltr\""))
-
-
-def build_issue_markdown(devis: dict) -> str:
+def build_technical_brief(devis: dict, specialist_label: str) -> str:
     _, lang_label = detect_client_language(devis.get("message", ""), devis.get("lang", "fr"))
     return "\n".join([
-        f"## Incoming Devis Request (`{devis.get('id', 'N/A')}`)",
+        f"## Demande entrante à cadrer techniquement (`{devis.get('id', 'N/A')}`)",
         "",
         f"- **Client:** {devis.get('name', '—')}",
         f"- **Email:** {devis.get('email', '—')}",
@@ -137,18 +218,40 @@ def build_issue_markdown(devis: dict) -> str:
         devis.get("message", "—"),
         "",
         "---",
-        "### Agent Instructions (Devis et facturation)",
-        "1. Analyse the client's request and summarize the concrete scope, deliverables, exclusions, and timeline.",
-        "2. Prepare a complete **BROUILLON (draft)** quote structure (lots, estimated hours/days, deposit & payment terms, legal EI info).",
-        "3. List 2–4 short clarifying questions if anything is missing.",
-        "4. Once finished, mark this issue **done** — our **Commercial et marketing** agent will automatically pick up your draft quote to draft the client email in **{lang_label}** and wait for Ahmed Yahya's explicit approval before sending.".format(lang_label=lang_label),
+        f"### Instructions pour {specialist_label} (Cadrage technique)",
+        "1. Définis le périmètre technique concret (livrables, stack/outils recommandés, exclusions importantes).",
+        "2. Estime la charge de travail réaliste (en heures ou jours) et le délai de réalisation.",
+        "3. Liste 2 à 3 questions techniques essentielles à poser au client si besoin.",
+        "4. Clôture en **done** — **Devis et facturation** recevra automatiquement ton cadrage pour établir le devis chiffré, puis **Commercial et marketing** préparera l'e-mail client pour validation d'Ahmed Yahya.",
     ])
 
 
-def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: str, secretaire_id: str) -> int:
-    if not secretaire_id:
-        return 0
+def build_devis_brief(ref: str, original_desc: str, tech_notes: str = "", specialist_label: str = "") -> str:
+    parts = [
+        f"## Préparation du Devis BROUILLON (`{ref}`)",
+        "",
+        "### Demande initiale du client",
+        original_desc[:2200],
+    ]
+    if tech_notes:
+        parts.extend([
+            "",
+            "---",
+            f"### Cadrage technique préparé par {specialist_label or 'le pôle technique'}",
+            tech_notes[:3000],
+        ])
+    parts.extend([
+        "",
+        "---",
+        "### Instructions pour Devis et facturation",
+        "1. Appuie-toi sur la demande client et le cadrage technique ci-dessus pour préparer un **Devis BROUILLON** structuré (prestations, tarifs HT/TTC, mention `TVA non applicable, art. 293 B du CGI`, délais, acompte, validité).",
+        "2. Liste 2–3 questions courtes si nécessaire pour finaliser le prix exact.",
+        "3. Clôture en **done** — **Commercial et marketing** prendra le relais automatiquement pour rédiger l'e-mail client dans la langue exacte du client et attendre la validation d'Ahmed Yahya.",
+    ])
+    return "\n".join(parts)
 
+
+def get_all_issues(pc_url: str, pc_company: str, pc_key: str) -> list:
     _, issues = http_json(
         f"{pc_url}/api/companies/{pc_company}/issues",
         method="GET",
@@ -156,69 +259,140 @@ def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: 
     )
     if isinstance(issues, dict):
         issues = issues.get("issues") or issues.get("items") or issues.get("data") or []
+    return issues
 
-    existing_email_refs = set()
-    ref_pattern = re.compile(r"YE-\d{8}-[A-Z0-9]+")
 
+def get_latest_agent_comment(pc_url: str, issue_id: str, pc_key: str) -> str:
+    _, comments = http_json(
+        f"{pc_url}/api/issues/{issue_id}/comments",
+        method="GET",
+        headers=paperclip_headers(pc_key),
+    )
+    if isinstance(comments, dict):
+        comments = comments.get("comments") or comments.get("items") or []
+    for c in reversed(comments):
+        if c.get("authorAgentId") and (c.get("body") or "").strip():
+            return c.get("body").strip()
+    return ""
+
+
+def handoff_technical_to_devis(pc_url: str, pc_company: str, pc_key: str, roster: dict, issues: list) -> int:
+    devis_id = roster.get("devis")
+    if not devis_id:
+        return 0
+
+    ref_re = re.compile(r"YE-\d{8}-[A-Z0-9]+")
+    existing_devis_refs = set()
     for iss in issues:
-        title = iss.get("title") or ""
-        if title.startswith("[Email à valider]"):
-            m = ref_pattern.search(title)
+        t = iss.get("title") or ""
+        if t.startswith("[Devis "):
+            m = ref_re.search(t)
             if m:
-                existing_email_refs.add(m.group(0))
+                existing_devis_refs.add(m.group(0))
 
-    handed_off = 0
+    handed = 0
     for iss in issues:
-        title = iss.get("title") or ""
-        if not title.startswith("[Devis ") or iss.get("status") != "done":
+        t = iss.get("title") or ""
+        if not t.startswith("[Analyse technique ") or iss.get("status") != "done":
             continue
-        m = ref_pattern.search(title)
-        if not m:
+        m = ref_re.search(t)
+        if not m or m.group(0) in existing_devis_refs:
             continue
         ref = m.group(0)
-        if ref in existing_email_refs:
+        tech_notes = get_latest_agent_comment(pc_url, iss["id"], pc_key)
+        if not tech_notes:
             continue
 
-        issue_id = iss.get("id")
-        if not issue_id:
-            continue
+        suffix = t.split("]", 1)[-1].strip() if "]" in t else ref
+        spec_label = "le pôle technique"
+        aid = iss.get("assigneeAgentId")
+        if aid == roster.get("web"):
+            spec_label = "Web"
+        elif aid == roster.get("ai"):
+            spec_label = "Automatisation IA"
+        elif aid == roster.get("assistance"):
+            spec_label = "Assistance informatique"
 
-        # Fetch Devis et facturation's draft quote comment
-        _, comments = http_json(
-            f"{pc_url}/api/issues/{issue_id}/comments",
-            method="GET",
+        desc = build_devis_brief(ref, iss.get("description") or "", tech_notes, spec_label)
+        _, created = http_json(
+            f"{pc_url}/api/companies/{pc_company}/issues",
+            method="POST",
             headers=paperclip_headers(pc_key),
+            payload={
+                "title": f"[Devis {ref}] {suffix}",
+                "description": desc,
+                "status": "todo",
+                "assigneeAgentId": devis_id,
+            },
         )
-        if isinstance(comments, dict):
-            comments = comments.get("comments") or comments.get("items") or []
+        existing_devis_refs.add(ref)
+        handed += 1
+        print(f"[OK] Handed off technical analysis {ref} ({spec_label}) -> Devis et facturation ({created.get('id')})")
 
-        devis_draft = ""
-        for c in reversed(comments):
-            if c.get("authorAgentId") and (c.get("body") or "").strip():
-                devis_draft = c.get("body").strip()
-                break
+    return handed
 
-        if not devis_draft:
+
+def handoff_completed_work_to_commercial(pc_url: str, pc_company: str, pc_key: str, roster: dict, issues: list) -> int:
+    comm_id = roster.get("commercial")
+    if not comm_id:
+        return 0
+
+    tag_re = re.compile(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9]+)")
+    existing_email_tags = set()
+    for iss in issues:
+        t = iss.get("title") or ""
+        if t.startswith("[Email à valider]"):
+            m = tag_re.search(t)
+            if m:
+                existing_email_tags.add(m.group(0))
+
+    handed = 0
+    for iss in issues:
+        t = iss.get("title") or ""
+        if iss.get("status") != "done":
+            continue
+        is_devis = t.startswith("[Devis ")
+        is_reply = t.startswith("[Réponse client ")
+        if not (is_devis or is_reply):
             continue
 
-        client_part = title.split("—", 1)[-1].strip() if "—" in title else "Client"
+        # If Commercial et marketing itself already handled a [Réponse client], skip loop if it already wrote HTML
+        m = tag_re.search(t)
+        if not m or m.group(0) in existing_email_tags:
+            continue
+        tag = m.group(0)
+        work_output = get_latest_agent_comment(pc_url, iss["id"], pc_key)
+        if not work_output:
+            continue
+
+        client_part = t.split("—", 1)[-1].strip() if "—" in t else "Client"
+        src_desc = iss.get("description") or ""
+        header_title = (
+            f"## Préparation d'e-mail client — EN ATTENTE DE VALIDATION (`{tag}`)"
+            if is_devis
+            else f"## Réponse à l'e-mail du client — EN ATTENTE DE VALIDATION (`{tag}`)"
+        )
+        section_lbl = (
+            "### Devis BROUILLON préparé par Devis et facturation"
+            if is_devis
+            else "### Réponse technique / métier préparée par l'équipe"
+        )
+
         email_desc = "\n".join([
-            f"## Préparation d'e-mail client — EN ATTENTE DE VALIDATION (`{ref}`)",
+            header_title,
             "",
-            f"Le devis **BROUILLON** a été préparé par **Devis et facturation** (Issue source : `{issue_id}`).",
-            "",
-            "### Demande initiale du client",
-            (iss.get("description") or "—")[:1800],
+            "### Contexte & informations du client",
+            src_desc[:2000],
             "",
             "---",
-            "### Devis BROUILLON préparé par Devis et facturation",
-            devis_draft[:4500],
+            section_lbl,
+            work_output[:4500],
             "",
             "---",
             "### Instructions pour Commercial et marketing (E-mail client entrant — PAS de prospection)",
             "1. NE FAIS PAS de recherche web ni de prospection : le client et son adresse e-mail sont déjà ci-dessus.",
-            "2. **Langue obligatoire = langue du client** (vérifie `Preferred Language` ET la langue du `Client Message` : **Français**, **English**, ou **العربية**). Rédige 100 % de l'e-mail (Objet, salutation, tableau du devis, questions, bouton, signature) dans CETTE langue exacte. Si le client écrit en arabe, mets `dir=\"rtl\"` et `text-align:right;` dans le HTML.",
-            "3. Commence par l'aperçu visuel Markdown avec le logo `![YE Creation](https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png)` puis fournis le bloc ```` ```html ```` complet (fond `#f6f8fb`, carte blanche `#ffffff`, bordure supérieure `4px solid #ff6400`, logo `<img src=\"https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png\" alt=\"YE Creation — Digital & AI Solutions\" width=\"180\" style=\"display:block;height:auto;border:0;\" />`, signature officielle Ahmed Yahya HAJ DARWISH — YE Creation, Blois 41000, SIRET 134 124 387 00017).",
+            "2. **Langue obligatoire = langue du client** (vérifie `Preferred Language` ET la langue du message client : **Français**, **English**, ou **العربية**). Rédige 100 % de l'e-mail dans CETTE langue exacte.",
+            "3. Commence par l'en-tête (`À : <email>`, `Objet : <sans BROUILLON>`) + aperçu Markdown avec `![YE Creation](https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png)`, puis fournis le corps HTML propre dans un bloc ```` ```html ```` (sans `À:` ni `Objet:` ni `[BROUILLON]` dedans — le système applique automatiquement le cadre officiel YE Creation avec logo, prix sur une ligne, bouton CTA et signature SIRET).",
             "4. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
         ])
 
@@ -227,41 +401,35 @@ def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: 
             method="POST",
             headers=paperclip_headers(pc_key),
             payload={
-                "title": f"[Email à valider] {ref} — {client_part}",
+                "title": f"[Email à valider] {tag} — {client_part}",
                 "description": email_desc,
                 "status": "todo",
-                "assigneeAgentId": secretaire_id,
+                "assigneeAgentId": comm_id,
             },
         )
-        new_id = created.get("id") or "created"
-        existing_email_refs.add(ref)
-        handed_off += 1
-        print(f"[OK] Handed off completed devis {ref} -> Secrétaire Issue {new_id}")
+        existing_email_tags.add(tag)
+        handed += 1
+        print(f"[OK] Handed off {tag} -> Commercial et marketing ({created.get('id')})")
 
-    return handed_off
+    return handed
 
 
 def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
     """Wrap and polish the agent's HTML into a consistent, luxury YE Creation email layout."""
     body = (raw_html or "").strip()
-    # Extract inner body if full HTML document was produced
     m_body = re.search(r"<body[^>]*>(.*?)</body>", body, re.DOTALL | re.IGNORECASE)
     if m_body:
         body = m_body.group(1).strip()
 
-    # Remove accidental client-unfriendly header metadata lines ("À:", "Objet:", "إلى:", "الموضوع:") from inside body
     body = re.sub(
         r"<(p|div)[^>]*>\s*(?:<strong[^>]*>)?\s*(?:إلى|الموضوع|À|To|Objet|Subject)\s*[:：].*?</\1>",
         "",
         body,
         flags=re.DOTALL | re.IGNORECASE,
     )
-    # Remove any duplicate logo img so our crisp header logo appears exactly once
     body = re.sub(r"<img[^>]*ye-creation-logo[^>]*>", "", body, flags=re.IGNORECASE)
-    # Remove "[BROUILLON]" tags inside the client-facing email body
     body = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", body, flags=re.IGNORECASE)
 
-    # Style tables & cells cleanly so prices like "450,00 €" NEVER wrap onto 2 lines
     body = re.sub(
         r"<table\b[^>]*>",
         '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:18px 0 22px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">',
@@ -280,7 +448,6 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
         body,
         flags=re.IGNORECASE,
     )
-    # Keep Euro amounts on a single crisp LTR line with orange emphasis
     body = re.sub(
         r"(\d[\d\s.,]*\s?€)",
         r'<span style="white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-weight:700;color:#ea580c;">\1</span>',
@@ -293,12 +460,12 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
     align = "right" if is_ar else "left"
     badge_txt = f"المرجع {ref}" if is_ar else (f"Ref. {ref}" if is_en else f"Réf. {ref}")
     cta_txt = (
-        "الرد على هذا العرض أو حجز مكالمة مجانية (30 دقيقة)"
+        "الرد على هذه الرسالة أو حجز مكالمة مجانية (30 دقيقة)"
         if is_ar
         else (
-            "Reply or book a free 30-min call"
+            "Reply to this email or book a free 30-min call"
             if is_en
-            else "Répondre à ce devis ou fixer un appel gratuit (30 min)"
+            else "Répondre à cet e-mail ou fixer un appel gratuit (30 min)"
         )
     )
     sign_name = "أحمد يحيى حاج درويش" if is_ar else "Ahmed Yahya HAJ DARWISH"
@@ -362,21 +529,13 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
 </html>"""
 
 
-def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url: str, sync_secret: str) -> int:
+def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url: str, sync_secret: str, issues: list) -> int:
     if not sync_secret:
         return 0
 
-    _, issues = http_json(
-        f"{pc_url}/api/companies/{pc_company}/issues",
-        method="GET",
-        headers=paperclip_headers(pc_key),
-    )
-    if isinstance(issues, dict):
-        issues = issues.get("issues") or issues.get("items") or issues.get("data") or []
-
-    ref_pattern = re.compile(r"YE-\d{8}-[A-Z0-9]+")
+    tag_re = re.compile(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9]+)")
     html_block_re = re.compile(r"```html\s*(.*?)```", re.DOTALL | re.IGNORECASE)
-    to_re = re.compile(r"(?:À|To|المستلم)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
+    to_re = re.compile(r"(?:À|To|المستلم|إلى)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
     subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
     preview_endpoint = inbox_url.rstrip("/") + "/preview"
     inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
@@ -398,7 +557,6 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
         if isinstance(comments, dict):
             comments = comments.get("comments") or comments.get("items") or []
 
-        # Skip if preview link was already posted on this issue
         if any("/preview/" in (c.get("body") or "") for c in comments):
             continue
 
@@ -419,8 +577,8 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
         if not html_code:
             continue
 
-        m_ref = ref_pattern.search(title)
-        ref = m_ref.group(0) if m_ref else "DEVIS"
+        m_ref = tag_re.search(title)
+        ref = m_ref.group(0) if m_ref else "YE"
         clean_subj = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", meta_subj, flags=re.IGNORECASE).strip()
         polished_html = polish_branded_email_html(html_code, ref)
 
@@ -441,7 +599,7 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
                 "### 👁️ Aperçu visuel de l'e-mail (HTML avec logo YE Creation)",
                 f"Ouvrir l'aperçu complet sur Mac ou iPhone : **[{preview_url}]({preview_url})**",
                 "",
-                "*(Lien privé valable 7 jours — bouton **Copier HTML** inclus pour coller directement dans Gmail).* ",
+                "*(Écrivez **موافق** ou **APPROUVÉ** en commentaire pour envoyer cet e-mail au client).* ",
             ])
             http_json(
                 f"{pc_url}/api/issues/{iid}/comments",
@@ -455,7 +613,7 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
     return published
 
 
-def send_smtp_html_email(to_addr: str, subject: str, html_body: str) -> None:
+def send_smtp_html_email(to_addr: str, subject: str, html_body: str, reply_to_msgid: str = "") -> None:
     smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip()
     smtp_port = int(os.environ.get("SMTP_PORT", "465").strip() or "465")
     smtp_user = os.environ.get("SMTP_USER", "").strip()
@@ -471,6 +629,9 @@ def send_smtp_html_email(to_addr: str, subject: str, html_body: str) -> None:
     msg["To"] = to_addr
     msg["Subject"] = subject
     msg["Reply-To"] = from_email
+    if reply_to_msgid:
+        msg["In-Reply-To"] = reply_to_msgid
+        msg["References"] = reply_to_msgid
 
     plain_fallback = re.sub(r"<[^>]+>", " ", html_body)
     plain_fallback = re.sub(r"\s+", " ", plain_fallback).strip()
@@ -482,22 +643,15 @@ def send_smtp_html_email(to_addr: str, subject: str, html_body: str) -> None:
         server.sendmail(from_email, [to_addr], msg.as_string())
 
 
-def send_approved_emails(pc_url: str, pc_company: str, pc_key: str) -> int:
+def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list) -> int:
     smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").strip()
     if not smtp_pass:
         return 0
 
-    _, issues = http_json(
-        f"{pc_url}/api/companies/{pc_company}/issues",
-        method="GET",
-        headers=paperclip_headers(pc_key),
-    )
-    if isinstance(issues, dict):
-        issues = issues.get("issues") or issues.get("items") or issues.get("data") or []
-
     html_block_re = re.compile(r"```html\s*(.*?)```", re.DOTALL | re.IGNORECASE)
     email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
     subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
+    msgid_re = re.compile(r"Original-Message-ID:\s*(<[^>]+>)", re.IGNORECASE)
     approval_words = ("موافق", "approuvé", "approuve", "approve", "approved", "envoyer", "send")
     from_email = os.environ.get("SMTP_FROM_EMAIL", os.environ.get("SMTP_USER", "")).strip()
 
@@ -518,11 +672,9 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str) -> int:
         if isinstance(comments, dict):
             comments = comments.get("comments") or comments.get("items") or []
 
-        # Skip if already sent
         if any("EMAIL_SENT_OK" in (c.get("body") or "") for c in comments):
             continue
 
-        # Require an explicit HUMAN approval comment (authorAgentId is None)
         human_approved = False
         for c in comments:
             if c.get("authorAgentId") is not None:
@@ -546,17 +698,17 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str) -> int:
                 ms = subj_re.search(body)
                 if ms:
                     subject = ms.group(1).strip().strip("*` ")
-                # Try extracting recipient from header lines first
-                for line in body.splitlines()[:15]:
-                    if any(k in line.lower() for k in ("à :", "à:", "to:", "المستلم")):
+                for line in body.splitlines()[:18]:
+                    if any(k in line.lower() for k in ("à :", "à:", "to:", "المستلم", "إلى")):
                         me = email_re.search(line)
                         if me:
                             to_addr = me.group(0)
                             break
                 break
 
+        desc_txt = iss.get("description") or ""
         if not to_addr:
-            me = email_re.search(iss.get("description") or "")
+            me = email_re.search(desc_txt)
             if me:
                 to_addr = me.group(0)
         if not subject:
@@ -565,12 +717,14 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str) -> int:
         if not html_code or not to_addr:
             continue
 
-        m_ref = re.search(r"YE-\d{8}-[A-Z0-9]+", title)
+        m_ref = re.search(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9]+)", title)
         ref = m_ref.group(0) if m_ref else "YE"
+        m_mid = msgid_re.search(desc_txt)
+        reply_to_msgid = m_mid.group(1).strip() if m_mid else ""
         polished_html = polish_branded_email_html(html_code, ref)
 
         try:
-            send_smtp_html_email(to_addr, subject, polished_html)
+            send_smtp_html_email(to_addr, subject, polished_html, reply_to_msgid=reply_to_msgid)
             http_json(
                 f"{pc_url}/api/issues/{iid}/comments",
                 method="POST",
@@ -587,21 +741,189 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str) -> int:
     return sent_count
 
 
+def decode_mime_header(value: str) -> str:
+    if not value:
+        return ""
+    parts = decode_header(value)
+    out = []
+    for chunk, charset in parts:
+        if isinstance(chunk, bytes):
+            out.append(chunk.decode(charset or "utf-8", errors="replace"))
+        else:
+            out.append(str(chunk))
+    return "".join(out).strip()
+
+
+def extract_clean_email_body(msg) -> str:
+    text = ""
+    if msg.is_multipart():
+        for part in msg.walk():
+            ctype = part.get_content_type()
+            disp = str(part.get("Content-Disposition") or "")
+            if ctype == "text/plain" and "attachment" not in disp.lower():
+                payload = part.get_payload(decode=True)
+                if payload:
+                    text = payload.decode(part.get_content_charset() or "utf-8", errors="replace")
+                    break
+        if not text:
+            for part in msg.walk():
+                if part.get_content_type() == "text/html":
+                    payload = part.get_payload(decode=True)
+                    if payload:
+                        html = payload.decode(part.get_content_charset() or "utf-8", errors="replace")
+                        text = re.sub(r"<[^>]+>", " ", html)
+                        break
+    else:
+        payload = msg.get_payload(decode=True)
+        if payload:
+            text = payload.decode(msg.get_content_charset() or "utf-8", errors="replace")
+
+    # Strip quoted reply lines so the agent sees the client's fresh reply cleanly
+    clean_lines = []
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith(">"):
+            continue
+        if re.match(r"^(On .+ wrote:|Le .+ a écrit\s*:|في .+ كتب)", s, re.IGNORECASE):
+            break
+        clean_lines.append(line)
+    return "\n".join(clean_lines).strip()[:3000]
+
+
+def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster: dict) -> int:
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").replace(" ", "").strip()
+    if not smtp_user or not smtp_pass:
+        return 0
+
+    state_file = Path(__file__).resolve().parent / ".processed-gmail-ids.json"
+    try:
+        processed = set(json.loads(state_file.read_text(encoding="utf-8"))) if state_file.exists() else set()
+    except Exception:
+        processed = set()
+
+    blocked_senders = (
+        smtp_user.lower(),
+        "no-reply", "noreply", "mailer-daemon", "postmaster@",
+        "accounts.google.com", "googlecommunityteam", "cloudflare",
+        "github.com", "netlify.com", "newsletter", "notifications@",
+    )
+
+    routed = 0
+    try:
+        with imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=15) as imap:
+            imap.login(smtp_user, smtp_pass)
+            imap.select("INBOX")
+            status, data = imap.search(None, "UNSEEN")
+            if status != "OK" or not data or not data[0]:
+                return 0
+
+            msg_nums = data[0].split()[-10:]  # Check up to 10 newest unread emails
+            for num in msg_nums:
+                st, raw_data = imap.fetch(num, "(BODY.PEEK[])")
+                if st != "OK" or not raw_data or not isinstance(raw_data[0], tuple):
+                    continue
+                msg = email.message_from_bytes(raw_data[0][1])
+
+                msg_id = (msg.get("Message-ID") or f"uid-{num.decode()}").strip()
+                if msg_id in processed:
+                    continue
+
+                from_name, from_email = parseaddr(decode_mime_header(msg.get("From") or ""))
+                from_low = from_email.lower()
+                if not from_email or any(b in from_low for b in blocked_senders):
+                    processed.add(msg_id)
+                    continue
+                if msg.get("List-Unsubscribe") or (msg.get("Auto-Submitted") or "").lower() not in ("", "no"):
+                    processed.add(msg_id)
+                    continue
+
+                subject = decode_mime_header(msg.get("Subject") or "(Sans objet)")
+                body = extract_clean_email_body(msg)
+                if len(body) < 2:
+                    processed.add(msg_id)
+                    continue
+
+                # Only process genuine client replies (Re:/Fwd:/In-Reply-To/YE- ref)
+                is_reply_thread = bool(
+                    msg.get("In-Reply-To")
+                    or re.search(r"YE-\d{8}-[A-Z0-9]+", subject + " " + body)
+                    or re.match(r"^\s*(re|رد|tr|fwd)\s*[:：]", subject, re.IGNORECASE)
+                )
+                if not is_reply_thread:
+                    continue
+
+                _, lang_label = detect_client_language(body + " " + subject, "fr")
+                role_key, spec_label = classify_specialist(body + " " + subject, for_reply=True)
+                target_agent = roster.get(role_key) or roster.get("commercial") or roster.get("devis")
+                if not target_agent:
+                    continue
+
+                m_ref = re.search(r"YE-\d{8}-[A-Z0-9]+", subject + " " + body)
+                tag = f"REPLY-{m_ref.group(0).split('-')[-1]}" if m_ref else f"REPLY-{hex(abs(hash(msg_id)))[2:8].upper()}"
+                sender_label = from_name.strip() or from_email.split("@")[0]
+
+                desc = "\n".join([
+                    f"## Réponse e-mail reçue du client (`{tag}`)",
+                    "",
+                    f"- **Client:** {sender_label}",
+                    f"- **Email:** {from_email}",
+                    f"- **Original Subject:** {subject}",
+                    f"- **Original-Message-ID:** {msg_id}",
+                    f"- **Preferred Language:** {lang_label}",
+                    f"- **Routed Specialist:** {spec_label}",
+                    "",
+                    "### Message du client",
+                    body,
+                    "",
+                    "---",
+                    f"### Instructions pour {spec_label}",
+                    "1. Analyse précisément ce que demande ou répond le client.",
+                    "2. Apporte la réponse métier/technique complète (ajustement de devis, détail technique, délai ou réponse claire).",
+                    "3. Clôture en **done** — **Commercial et marketing** rédigera automatiquement l'e-mail HTML final dans la langue du client avec le logo YE Creation et attendra la validation d'Ahmed Yahya (`موافق` / `APPROUVÉ`) avant tout envoi.",
+                ])
+
+                _, created = http_json(
+                    f"{pc_url}/api/companies/{pc_company}/issues",
+                    method="POST",
+                    headers=paperclip_headers(pc_key),
+                    payload={
+                        "title": f"[Réponse client {tag}] {spec_label} — {sender_label}",
+                        "description": desc,
+                        "status": "todo",
+                        "assigneeAgentId": target_agent,
+                    },
+                )
+                imap.store(num, "+FLAGS", "\\Seen")
+                processed.add(msg_id)
+                routed += 1
+                print(f"[OK] Routed client Gmail reply from {from_email} -> {spec_label} ({created.get('id')})")
+    except Exception as exc:
+        print(f"[WARN] Gmail IMAP poll skipped: {exc}", file=sys.stderr)
+    finally:
+        try:
+            state_file.write_text(json.dumps(list(processed)[-500:]), encoding="utf-8")
+        except Exception:
+            pass
+
+    return routed
+
+
 def sync_once() -> int:
     inbox_url = os.environ.get("DEVIS_INBOX_URL", "https://ye-creation-devis.ye-creation.workers.dev/api/devis").rstrip("/")
     sync_secret = os.environ.get("DEVIS_SYNC_SECRET", "").strip()
     pc_url = os.environ.get("PAPERCLIP_URL", "http://localhost:3100").rstrip("/")
     pc_key = os.environ.get("PAPERCLIP_API_KEY", "").strip()
     pc_company = os.environ.get("PAPERCLIP_COMPANY_ID", "").strip()
-    pc_agent = os.environ.get("PAPERCLIP_AGENT_ID", "").strip()
-    pc_secretaire = os.environ.get("PAPERCLIP_SECRETAIRE_AGENT_ID", "").strip()
     pc_project = os.environ.get("PAPERCLIP_PROJECT_ID", "").strip()
+    roster = get_agent_roster()
 
     if not sync_secret:
         raise RuntimeError("Missing DEVIS_SYNC_SECRET in .env.paperclip")
     if not pc_company:
-        raise RuntimeError("Missing PAPERCLIP_COMPANY_ID in .env.paperclip (run with --discover first)")
+        raise RuntimeError("Missing PAPERCLIP_COMPANY_ID in .env.paperclip")
 
+    # Step 1: Pull new website devis from Cloudflare KV -> Route to right Specialist (or Devis)
     inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
     _, inbox_data = http_json(inbox_url, method="GET", headers=inbox_headers)
     items = inbox_data.get("items") or []
@@ -613,13 +935,23 @@ def sync_once() -> int:
         if not blob_key:
             continue
 
+        role_key, spec_label = classify_specialist(devis.get("message", ""), devis.get("service", ""), for_reply=False)
+        target_agent = roster.get(role_key) or roster.get("devis")
+        if role_key in ("web", "ai", "assistance") and target_agent:
+            issue_title = f"[Analyse technique {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip()
+            issue_desc = build_technical_brief(devis, spec_label)
+        else:
+            issue_title = f"[Devis {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip()
+            issue_desc = build_devis_brief(devis.get("id", "YE"), build_technical_brief(devis, "Devis et facturation"))
+            target_agent = roster.get("devis")
+
         issue_payload = {
-            "title": f"[Devis {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip(),
-            "description": build_issue_markdown(devis),
+            "title": issue_title,
+            "description": issue_desc,
             "status": "todo",
         }
-        if pc_agent:
-            issue_payload["assigneeAgentId"] = pc_agent
+        if target_agent:
+            issue_payload["assigneeAgentId"] = target_agent
         if pc_project:
             issue_payload["projectId"] = pc_project
 
@@ -629,52 +961,37 @@ def sync_once() -> int:
             headers=paperclip_headers(pc_key),
             payload=issue_payload,
         )
-        issue_id = created.get("id") or created.get("issue", {}).get("id") or "created"
-        print(f"[OK] Synced {devis.get('id')} ({devis.get('name')}) -> Paperclip Issue {issue_id}")
+        print(f"[OK] Routed new devis {devis.get('id')} ({devis.get('name')}) -> {spec_label} ({created.get('id')})")
 
-        # Also post directly into the assigned Agent's Paperclip Chat (triggers the agent immediately!)
-        if pc_agent:
-            try:
-                _, chat = http_json(
-                    f"{pc_url}/api/companies/{pc_company}/chats/{pc_agent}",
-                    method="POST",
-                    headers=paperclip_headers(pc_key),
-                    payload={},
-                )
-                chat_id = chat.get("id")
-                if chat_id:
-                    req_id = f"devis-{devis.get('id') or int(time.time())}"
-                    http_json(
-                        f"{pc_url}/api/issues/{chat_id}/comments",
-                        method="POST",
-                        headers=paperclip_headers(pc_key),
-                        payload={
-                            "body": issue_payload["description"],
-                            "clientRequestId": req_id,
-                        },
-                    )
-                    print(f"[OK] Delivered {devis.get('id')} directly to Paperclip Agent Chat {chat_id}")
-            except Exception as exc:
-                print(f"[WARN] Issue created, but chat delivery failed: {exc}")
-
-        # Delete from cloud pending queue only after Paperclip confirms creation
         del_url = f"{inbox_url}?key={urllib.parse.quote(blob_key, safe='')}"
         http_json(del_url, method="DELETE", headers=inbox_headers)
         synced += 1
 
-    # Step 2: Auto-handoff any completed Devis draft to Commercial et marketing for email drafting & approval
-    handed = handoff_completed_devis_to_secretaire(pc_url, pc_company, pc_key, pc_secretaire)
-    # Step 3: Publish 1-click live HTML preview link inside Paperclip for any drafted HTML email
-    previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret)
-    # Step 4: Send any HTML email explicitly approved by Ahmed Yahya (human comment: موافق / APPROUVÉ)
-    sent = send_approved_emails(pc_url, pc_company, pc_key)
-    return synced + handed + previews + sent
+    # Step 2: Poll Gmail IMAP for client replies -> Route to right Specialist Agent
+    replied = poll_gmail_client_replies(pc_url, pc_company, pc_key, roster)
+
+    # Fetch company issues once for all autonomous handoffs & approvals
+    issues = get_all_issues(pc_url, pc_company, pc_key)
+
+    # Step 3: Technical Specialist done -> Devis et facturation
+    to_devis = handoff_technical_to_devis(pc_url, pc_company, pc_key, roster, issues)
+
+    # Step 4: Devis done OR Specialist client reply done -> Commercial et marketing (branded HTML email)
+    to_comm = handoff_completed_work_to_commercial(pc_url, pc_company, pc_key, roster, issues)
+
+    # Step 5: Publish 1-click live HTML preview link inside Paperclip
+    previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret, issues)
+
+    # Step 6: Send any HTML email explicitly approved by Ahmed Yahya ("موافق" / "APPROUVÉ")
+    sent = send_approved_emails(pc_url, pc_company, pc_key, issues)
+
+    return synced + replied + to_devis + to_comm + previews + sent
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync YE Creation cloud devis inbox to local Paperclip")
+    parser = argparse.ArgumentParser(description="YE Creation Autonomous Multi-Agent Paperclip & Gmail Bridge")
     parser.add_argument("--discover", action="store_true", help="List local Paperclip companies and agents")
-    parser.add_argument("--watch", action="store_true", help="Continuously poll for new devis submissions")
+    parser.add_argument("--watch", action="store_true", help="Continuously orchestrate devis, handoffs & replies")
     parser.add_argument("--interval", type=int, default=30, help="Polling interval in seconds (default: 30)")
     parser.add_argument("--env", type=str, default="", help="Optional path to .env.paperclip")
     args = parser.parse_args()
@@ -696,15 +1013,15 @@ def main() -> None:
 
     if not args.watch:
         count = sync_once()
-        print(f"Done. Synced {count} new devis request(s).")
+        print(f"Done. Processed {count} action(s).")
         return
 
-    print(f"Watching cloud devis inbox every {args.interval}s -> {os.environ.get('PAPERCLIP_URL', 'http://localhost:3100')} (Ctrl+C to stop)")
+    print(f"YE Creation Multi-Agent Orchestrator running every {args.interval}s -> {os.environ.get('PAPERCLIP_URL', 'http://localhost:3100')}")
     while True:
         try:
             count = sync_once()
             if count:
-                print(f"Synced {count} new devis request(s).")
+                print(f"Processed {count} autonomous action(s).")
         except Exception as exc:
             print(f"[WARN] Sync tick failed: {exc}", file=sys.stderr)
         time.sleep(max(5, args.interval))
