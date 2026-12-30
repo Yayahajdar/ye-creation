@@ -222,6 +222,97 @@ def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: 
     return handed_off
 
 
+def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url: str, sync_secret: str) -> int:
+    if not sync_secret:
+        return 0
+
+    _, issues = http_json(
+        f"{pc_url}/api/companies/{pc_company}/issues",
+        method="GET",
+        headers=paperclip_headers(pc_key),
+    )
+    if isinstance(issues, dict):
+        issues = issues.get("issues") or issues.get("items") or issues.get("data") or []
+
+    ref_pattern = re.compile(r"YE-\d{8}-[A-Z0-9]+")
+    html_block_re = re.compile(r"```html\s*(.*?)```", re.DOTALL | re.IGNORECASE)
+    to_re = re.compile(r"(?:À|To|المستلم)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
+    subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
+    preview_endpoint = inbox_url.rstrip("/") + "/preview"
+    inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
+
+    published = 0
+    for iss in issues:
+        title = iss.get("title") or ""
+        if not title.startswith("[Email à valider]") or iss.get("status") != "done":
+            continue
+        iid = iss.get("id")
+        if not iid:
+            continue
+
+        _, comments = http_json(
+            f"{pc_url}/api/issues/{iid}/comments",
+            method="GET",
+            headers=paperclip_headers(pc_key),
+        )
+        if isinstance(comments, dict):
+            comments = comments.get("comments") or comments.get("items") or []
+
+        # Skip if preview link was already posted on this issue
+        if any("/preview/" in (c.get("body") or "") for c in comments):
+            continue
+
+        html_code = ""
+        meta_to = ""
+        meta_subj = ""
+        for c in reversed(comments):
+            body = c.get("body") or ""
+            m_html = html_block_re.search(body)
+            if m_html:
+                html_code = m_html.group(1).strip()
+                mt = to_re.search(body)
+                ms = subj_re.search(body)
+                meta_to = mt.group(1).strip().strip("*` ") if mt else ""
+                meta_subj = ms.group(1).strip().strip("*` ") if ms else title
+                break
+
+        if not html_code:
+            continue
+
+        m_ref = ref_pattern.search(title)
+        ref = m_ref.group(0) if m_ref else "DEVIS"
+
+        _, res = http_json(
+            preview_endpoint,
+            method="PUT",
+            headers=inbox_headers,
+            payload={
+                "ref": ref,
+                "to": meta_to,
+                "subject": meta_subj,
+                "html": html_code,
+            },
+        )
+        preview_url = res.get("previewUrl")
+        if preview_url:
+            comment_body = "\n".join([
+                "### 👁️ Aperçu visuel de l'e-mail (HTML avec logo YE Creation)",
+                f"Ouvrir l'aperçu complet sur Mac ou iPhone : **[{preview_url}]({preview_url})**",
+                "",
+                "*(Lien privé valable 7 jours — bouton **Copier HTML** inclus pour coller directement dans Gmail).* ",
+            ])
+            http_json(
+                f"{pc_url}/api/issues/{iid}/comments",
+                method="POST",
+                headers=paperclip_headers(pc_key),
+                payload={"body": comment_body},
+            )
+            published += 1
+            print(f"[OK] Published live HTML preview for {ref} -> {preview_url}")
+
+    return published
+
+
 def sync_once() -> int:
     inbox_url = os.environ.get("DEVIS_INBOX_URL", "https://ye-creation-devis.ye-creation.workers.dev/api/devis").rstrip("/")
     sync_secret = os.environ.get("DEVIS_SYNC_SECRET", "").strip()
@@ -297,9 +388,11 @@ def sync_once() -> int:
         http_json(del_url, method="DELETE", headers=inbox_headers)
         synced += 1
 
-    # Step 2: Auto-handoff any completed Devis draft to Secrétaire for email drafting & approval
+    # Step 2: Auto-handoff any completed Devis draft to Commercial et marketing for email drafting & approval
     handed = handoff_completed_devis_to_secretaire(pc_url, pc_company, pc_key, pc_secretaire)
-    return synced + handed
+    # Step 3: Publish 1-click live HTML preview link inside Paperclip for any drafted HTML email
+    previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret)
+    return synced + handed + previews
 
 
 def main() -> None:
