@@ -241,6 +241,127 @@ def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: 
     return handed_off
 
 
+def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
+    """Wrap and polish the agent's HTML into a consistent, luxury YE Creation email layout."""
+    body = (raw_html or "").strip()
+    # Extract inner body if full HTML document was produced
+    m_body = re.search(r"<body[^>]*>(.*?)</body>", body, re.DOTALL | re.IGNORECASE)
+    if m_body:
+        body = m_body.group(1).strip()
+
+    # Remove accidental client-unfriendly header metadata lines ("À:", "Objet:", "إلى:", "الموضوع:") from inside body
+    body = re.sub(
+        r"<(p|div)[^>]*>\s*(?:<strong[^>]*>)?\s*(?:إلى|الموضوع|À|To|Objet|Subject)\s*[:：].*?</\1>",
+        "",
+        body,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    # Remove any duplicate logo img so our crisp header logo appears exactly once
+    body = re.sub(r"<img[^>]*ye-creation-logo[^>]*>", "", body, flags=re.IGNORECASE)
+    # Remove "[BROUILLON]" tags inside the client-facing email body
+    body = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", body, flags=re.IGNORECASE)
+
+    # Style tables & cells cleanly so prices like "450,00 €" NEVER wrap onto 2 lines
+    body = re.sub(
+        r"<table\b[^>]*>",
+        '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:18px 0 22px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">',
+        body,
+        flags=re.IGNORECASE,
+    )
+    body = re.sub(
+        r"<th\b([^>]*)>",
+        '<th\\1 style="background:#fff7f2;color:#9a3412;font-weight:700;font-size:13px;padding:11px 14px;border-bottom:2px solid #fed7aa;">',
+        body,
+        flags=re.IGNORECASE,
+    )
+    body = re.sub(
+        r"<td\b([^>]*)>",
+        '<td\\1 style="padding:11px 14px;border-bottom:1px solid #eef2f7;font-size:13.5px;line-height:1.65;color:#1e293b;vertical-align:top;">',
+        body,
+        flags=re.IGNORECASE,
+    )
+    # Keep Euro amounts on a single crisp LTR line with orange emphasis
+    body = re.sub(
+        r"(\d[\d\s.,]*\s?€)",
+        r'<span style="white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-weight:700;color:#ea580c;">\1</span>',
+        body,
+    )
+
+    is_ar = lang == "ar" or bool(re.search(r"[\u0600-\u06FF]", body))
+    is_en = (not is_ar) and (lang == "en")
+    dir_attr = "rtl" if is_ar else "ltr"
+    align = "right" if is_ar else "left"
+    badge_txt = f"المرجع {ref}" if is_ar else (f"Ref. {ref}" if is_en else f"Réf. {ref}")
+    cta_txt = (
+        "الرد على هذا العرض أو حجز مكالمة مجانية (30 دقيقة)"
+        if is_ar
+        else (
+            "Reply or book a free 30-min call"
+            if is_en
+            else "Répondre à ce devis ou fixer un appel gratuit (30 min)"
+        )
+    )
+    sign_name = "أحمد يحيى حاج درويش" if is_ar else "Ahmed Yahya HAJ DARWISH"
+    sign_role = (
+        "مؤسس YE Creation — مؤسسة فردية (Entrepreneur individuel)"
+        if is_ar
+        else (
+            "Founder — YE Creation (Sole Proprietorship)"
+            if is_en
+            else "Fondateur — YE Creation (Entrepreneur individuel)"
+        )
+    )
+    sign_legal = (
+        "بلوا (41000)، فرنسا • SIRET 134 124 387 00017 • TVA non applicable, art. 293 B du CGI"
+        if is_ar
+        else "Blois (41000), France • SIRET 134 124 387 00017 • TVA non applicable, art. 293 B du CGI"
+    )
+    from_email = os.environ.get("SMTP_FROM_EMAIL", "ycreation.admin@gmail.com").strip()
+
+    return f"""<!DOCTYPE html>
+<html lang="{'ar' if is_ar else ('en' if is_en else 'fr')}" dir="{dir_attr}">
+<body style="margin:0;padding:24px 12px;background:#f3f6fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;color:#0f172a;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 12px 32px rgba(15,23,42,0.08);" dir="{dir_attr}">
+    <tr>
+      <td style="height:5px;background:linear-gradient(90deg,#ff6400,#ff944d);font-size:0;line-height:0;">&nbsp;</td>
+    </tr>
+    <tr>
+      <td style="padding:22px 28px 18px;border-bottom:1px solid #f1f5f9;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td style="text-align:{align};vertical-align:middle;">
+              <img src="https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png" alt="YE Creation — Digital &amp; AI Solutions" width="176" style="display:block;height:auto;border:0;" />
+            </td>
+            <td style="text-align:{'left' if is_ar else 'right'};vertical-align:middle;">
+              <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#fff4ed;border:1px solid #fed7aa;color:#c2410c;font-size:11.5px;font-weight:700;white-space:nowrap;">{badge_txt}</span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:26px 28px 18px;text-align:{align};font-size:14.5px;line-height:1.78;color:#1e293b;">
+        {body}
+        <div style="text-align:center;margin:26px 0 10px;">
+          <a href="mailto:{from_email}?subject={urllib.parse.quote(badge_txt)}" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#ff6400;color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(255,100,0,0.28);">{cta_txt}</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:18px 28px;background:#f8fafc;border-top:1px solid #e5e9f2;text-align:{align};">
+        <div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:2px;">{sign_name}</div>
+        <div style="font-size:12.5px;color:#475569;margin-bottom:4px;">{sign_role}</div>
+        <div style="font-size:11.5px;color:#64748b;line-height:1.5;">
+          {sign_legal}<br />
+          <a href="https://yayahajdar.github.io/ye-creation/" style="color:#ea580c;text-decoration:none;font-weight:600;">yayahajdar.github.io/ye-creation</a>
+        </div>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>"""
+
+
 def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url: str, sync_secret: str) -> int:
     if not sync_secret:
         return 0
@@ -300,6 +421,8 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
 
         m_ref = ref_pattern.search(title)
         ref = m_ref.group(0) if m_ref else "DEVIS"
+        clean_subj = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", meta_subj, flags=re.IGNORECASE).strip()
+        polished_html = polish_branded_email_html(html_code, ref)
 
         _, res = http_json(
             preview_endpoint,
@@ -308,8 +431,8 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
             payload={
                 "ref": ref,
                 "to": meta_to,
-                "subject": meta_subj,
-                "html": html_code,
+                "subject": clean_subj or meta_subj,
+                "html": polished_html,
             },
         )
         preview_url = res.get("previewUrl")
@@ -438,11 +561,16 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str) -> int:
                 to_addr = me.group(0)
         if not subject:
             subject = title.replace("[Email à valider]", "YE Creation —").strip()
+        subject = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", subject, flags=re.IGNORECASE).strip()
         if not html_code or not to_addr:
             continue
 
+        m_ref = re.search(r"YE-\d{8}-[A-Z0-9]+", title)
+        ref = m_ref.group(0) if m_ref else "YE"
+        polished_html = polish_branded_email_html(html_code, ref)
+
         try:
-            send_smtp_html_email(to_addr, subject, html_code)
+            send_smtp_html_email(to_addr, subject, polished_html)
             http_json(
                 f"{pc_url}/api/issues/{iid}/comments",
                 method="POST",
