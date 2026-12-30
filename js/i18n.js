@@ -37,20 +37,20 @@ window.YE_I18N = {
       home: "Accueil"
     },
     hero: {
-      badge: "Studio indépendant • Blois (41000) & à distance",
-      titlePrefix: "Des solutions numériques pour vos",
-      titleHighlight: "projets personnels et professionnels",
-      subtitle: "Un portfolio à publier, des inscriptions à gérer ou des factures à trier ? J’aide les particuliers, les indépendants, les associations et les entreprises à créer leur site, développer une application ou automatiser une tâche.",
-      ctaPrimary: "Parlons de votre projet",
-      ctaSecondary: "Découvrir les services",
+      badge: "Développeur indépendant • Blois & à distance",
+      titlePrefix: "Je crée des sites web, des applications",
+      titleHighlight: "et des automatisations IA",
+      subtitle: "Développeur indépendant à Blois et à distance. Vous travaillez directement avec moi, de la première idée jusqu’à la mise en ligne.",
+      ctaPrimary: "Parlez-moi de votre projet",
+      ctaSecondary: "Voir mes réalisations",
       stat1Val: "8 ans d'expérience",
       stat1Lbl: "en informatique et analyse de données",
-      stat2Val: "6 projets en démonstration",
+      stat2Val: "6 projets en démo",
       stat2Lbl: "applications, prototypes & code source",
       stat3Val: "Formé à l'IA",
-      stat3Lbl: "par l'École IA Microsoft by Simplon",
+      stat3Lbl: "École IA Microsoft by Simplon",
       stat4Val: "Français · English · العربية",
-      stat4Lbl: "accompagnement dans votre langue",
+      stat4Lbl: "échanges dans votre langue",
       cardHeader: "YE Creation • Application en ligne",
       cardStatus: "Disponible",
       motto: "Le numérique à la portée de tous.",
@@ -58,101 +58,65 @@ window.YE_I18N = {
     },
     services: {
       index: "SERVICES",
-      title: "Comment puis-je vous aider ?",
-      subtitle: "Choisissez un point de départ ou décrivez-moi simplement ce que vous voulez faire.",
+      title: "Que puis-je résoudre pour vous ?",
+      subtitle: "Dites-moi simplement ce qui vous ralentit aujourd’hui.",
       items: [
         {
-          title: "Création de sites internet",
-          desc: "Présentez vos créations ou votre activité sur un site adapté aux téléphones.",
+          title: "« Je dois montrer mon travail. »",
+          desc: "Sites web et portfolios qui vous présentent clairement et facilitent le contact.",
           bullets: [
-            "Portfolio et site vitrine",
-            "Formulaire de contact ou de devis"
+            "Site vitrine ou portfolio",
+            "Rapide et adapté aux téléphones"
           ]
         },
         {
-          title: "Applications sur mesure",
-          desc: "Remplacez les échanges de fichiers par un espace partagé avec votre équipe.",
+          title: "« Les inscriptions prennent trop de temps. »",
+          desc: "Applications web qui rassemblent, organisent et suivent vos demandes au même endroit.",
           bullets: [
             "Inscriptions et réservations",
-            "Suivi des demandes"
+            "Suivi simple des demandes"
           ]
         },
         {
-          title: "IA et automatisation",
-          desc: "Évitez de recopier les mêmes informations chaque semaine.",
+          title: "« Je répète toujours les mêmes tâches. »",
+          desc: "Outils d’automatisation et d’IA pour trier vos factures ou analyser vos données.",
           bullets: [
-            "Lecture de factures scannées",
-            "Classement d’images"
-          ]
-        },
-        {
-          title: "Analyse de données",
-          desc: "Réunissez vos fichiers pour suivre vos dépenses ou vos ventes.",
-          bullets: [
-            "Nettoyage de tableaux Excel",
+            "Lecture de factures et fichiers",
             "Tableaux de bord et prévisions"
-          ]
-        },
-        {
-          title: "Assistance informatique",
-          desc: "Vous bloquez sur un outil ? Nous reprenons ensemble les étapes sur un exemple concret.",
-          bullets: [
-            "Organisation de fichiers",
-            "Prise en main de logiciels"
-          ]
-        },
-        {
-          title: "Conseil et accompagnement",
-          desc: "Avant d’investir, testez votre idée et identifiez les fonctions indispensables.",
-          bullets: [
-            "Choix des outils",
-            "Prototype à essayer"
           ]
         }
       ],
       audience: {
-        title: "À qui s’adressent mes services ?",
+        title: "Pour qui ?",
         items: [
           {
-            title: "Particuliers",
-            desc: "Publiez votre portfolio ou apprenez à utiliser un logiciel."
+            title: "Indépendants & artisans",
+            desc: "Présentez votre activité et recevez des demandes."
           },
           {
-            title: "Artisans et indépendants",
-            desc: "Présentez vos prestations et recevez des demandes de devis."
+            title: "Petites entreprises",
+            desc: "Centralisez vos données et automatisez vos tâches."
           },
           {
-            title: "Entreprises",
-            desc: "Centralisez vos données et automatisez vos rapports."
-          },
-          {
-            title: "Associations",
-            desc: "Annoncez vos événements et gérez les inscriptions."
-          },
-          {
-            title: "Porteurs de projets",
-            desc: "Testez une première version de votre idée."
+            title: "Associations & particuliers",
+            desc: "Gérez vos inscriptions ou publiez votre portfolio."
           }
         ]
       },
       process: {
-        title: "Comment ça marche ?",
+        title: "Comment nous travaillons ensemble",
         items: [
           {
-            title: "Premier échange gratuit",
-            desc: "En 30 minutes, nous précisons votre objectif à Blois ou en visio."
+            title: "Parlez-moi du problème",
+            desc: "Un court échange, en français, anglais ou arabe."
           },
           {
-            title: "Devis personnalisé",
-            desc: "Vous recevez le détail des prestations, du prix et des délais."
+            title: "Recevez un plan clair",
+            desc: "Ce que je construis, combien de temps cela prend et le prix."
           },
           {
-            title: "Réalisation",
-            desc: "Vous essayez la solution et partagez vos retours."
-          },
-          {
-            title: "Prise en main",
-            desc: "Je vous montre comment utiliser votre nouvel outil."
+            title: "Mise en ligne avec suivi",
+            desc: "Vous testez, j’ajuste, puis le projet est mis en ligne."
           }
         ]
       }
@@ -191,15 +155,15 @@ window.YE_I18N = {
       btnGithub: "GitHub"
     },
     projectsCta: {
-      title: "Une idée ou une difficulté à résoudre ?",
-      subtitle: "Premier échange gratuit de 30 minutes et proposition chiffrée sur-mesure sous 24h ouvrées.",
-      primaryBtn: "Demander un devis sur-mesure",
+      title: "Une tâche qui devrait être plus simple ?",
+      subtitle: "Décrivez-la en quelques lignes. Vous pouvez aussi essayer mes 6 projets en démo d’abord.",
+      primaryBtn: "Envoyer un message",
       secondaryBtn: "Poser une question"
     },
     lab: {
-      index: "APERÇU INTERACTIF SIMPLIFIÉ",
-      title: "Essayez quatre démonstrations interactives",
-      subtitle: "Aperçu simplifié exécuté dans le navigateur à titre illustratif ; l'application AutoML réelle et les dépôts sources sont accessibles en un clic.",
+      index: "APERÇU INTERACTIF",
+      title: "Essayez quatre démos",
+      subtitle: "Des aperçus simples dans votre navigateur. L’app AutoML réelle et le code sont accessibles en un clic.",
       tabs: {
         automl: "AutoML CSV",
         etl: "Flux Data & RGPD",
@@ -294,7 +258,7 @@ window.YE_I18N = {
     contact: {
       index: "CONTACT",
       title: "Parlez-moi de votre projet",
-      subtitle: "Réponse sous 24h ouvrées • Premier échange de 30 min offert (Blois ou visio).",
+      subtitle: "Décrivez votre besoin en quelques lignes • Premier échange gratuit.",
       locLabel: "Localisation",
       locValue: "Blois (41000), France — Sur place & à distance",
       legalIdLabel: "Identité légale",
@@ -434,17 +398,17 @@ window.YE_I18N = {
       home: "الرئيسية"
     },
     hero: {
-      badge: "استوديو مستقل في بلوا، فرنسا • خدمات حضورية وعن بُعد",
-      titlePrefix: "حلول رقمية لمشاريعك",
-      titleHighlight: "الشخصية والمهنية",
-      subtitle: "تريد عرض أعمالك على الإنترنت، أو تنظيم التسجيل في نشاط، أو فرز الفواتير؟ أساعد الأفراد والمستقلين والجمعيات والشركات في إنشاء مواقع وتطبيقات وأتمتة المهام المتكررة.",
-      ctaPrimary: "لنتحدّث عن مشروعك",
-      ctaSecondary: "استكشف الخدمات",
-      stat1Val: "ثماني سنوات من الخبرة",
+      badge: "مطوّر مستقل • بلوا وعن بُعد",
+      titlePrefix: "أبني مواقع ويب وتطبيقات",
+      titleHighlight: "وأدوات ذكاء اصطناعي",
+      subtitle: "مطوّر مستقل في بلوا وعن بُعد. تعمل معي مباشرة، من الفكرة الأولى حتى الإطلاق.",
+      ctaPrimary: "حدّثني عن مشروعك",
+      ctaSecondary: "شاهد أعمالي",
+      stat1Val: "8 سنوات خبرة",
       stat1Lbl: "في المعلوماتية وتحليل البيانات",
-      stat2Val: "6 مشاريع معروضة",
-      stat2Lbl: "تطبيقات ونماذج أولية مع الكود المصدري",
-      stat3Val: "تدريب متخصص في الذكاء الاصطناعي",
+      stat2Val: "6 مشاريع للتجربة",
+      stat2Lbl: "تطبيقات ونماذج أولية مع الكود",
+      stat3Val: "تدريب في الذكاء الاصطناعي",
       stat3Lbl: "École IA Microsoft by Simplon",
       stat4Val: "العربية · Français · English",
       stat4Lbl: "نتواصل باللغة التي تناسبك",
@@ -455,101 +419,65 @@ window.YE_I18N = {
     },
     services: {
       index: "الخدمات",
-      title: "كيف يمكنني مساعدتك؟",
-      subtitle: "اختر خدمة أو أخبرني بكلماتك بما تريد إنجازه.",
+      title: "ما الذي يمكنني حلّه لك؟",
+      subtitle: "أخبرني ببساطة بالمهمة التي تستهلك وقتك اليوم.",
       items: [
         {
-          title: "إنشاء المواقع",
-          desc: "اعرض أعمالك أو خدماتك في موقع يناسب شاشات الهاتف.",
+          title: "«أحتاج إلى عرض أعمالي.»",
+          desc: "مواقع ومعارض أعمال تعرّف بك بوضوح وتسهّل التواصل معك.",
           bullets: [
-            "معرض أعمال وموقع تعريفي",
-            "نموذج تواصل أو طلب عرض سعر"
+            "موقع تعريفي أو معرض أعمال",
+            "سريع ومتوافق مع الهاتف"
           ]
         },
         {
-          title: "تطبيقات حسب الطلب",
-          desc: "اجمع عمل فريقك في تطبيق مشترك لتقليل تبادل الملفات.",
+          title: "«التسجيلات تأخذ وقتاً طويلاً.»",
+          desc: "تطبيقات ويب تجمع وتنظّم وتتابع الطلبات والتسجيلات في مكان واحد.",
           bullets: [
-            "التسجيل والحجوزات",
-            "متابعة الطلبات"
+            "التسجيلات والحجوزات",
+            "متابعة بسيطة للطلبات"
           ]
         },
         {
-          title: "الذكاء الاصطناعي والأتمتة",
-          desc: "وفّر وقت إعادة إدخال المعلومات كل أسبوع.",
+          title: "«أكرّر نفس المهام كل أسبوع.»",
+          desc: "أدوات أتمتة وذكاء اصطناعي لفرز الفواتير أو تحليل بياناتك.",
           bullets: [
-            "قراءة الفواتير الممسوحة ضوئيًا",
-            "تصنيف الصور"
-          ]
-        },
-        {
-          title: "تحليل البيانات",
-          desc: "اجمع ملفاتك لمتابعة المصروفات أو المبيعات.",
-          bullets: [
-            "تنظيف جداول Excel",
+            "قراءة الفواتير والملفات",
             "لوحات متابعة وتوقعات"
-          ]
-        },
-        {
-          title: "المساعدة التقنية",
-          desc: "تواجه صعوبة مع أداة رقمية؟ نطبّق الخطوات معًا على مثال من واقعك.",
-          bullets: [
-            "تنظيم الملفات",
-            "تعلّم استخدام البرامج"
-          ]
-        },
-        {
-          title: "الاستشارة والمرافقة",
-          desc: "اختبر فكرتك وحدد أهم الخصائص قبل الاستثمار في التنفيذ.",
-          bullets: [
-            "اختيار الأدوات",
-            "نموذج أولي للتجربة"
           ]
         }
       ],
       audience: {
-        title: "لمن أقدّم خدماتي؟",
+        title: "لمن أعمل؟",
         items: [
           {
-            title: "الأفراد",
-            desc: "انشر معرض أعمالك أو تعلّم استخدام برنامج."
+            title: "المستقلون والحرفيون",
+            desc: "اعرض خدماتك واستقبل طلبات العملاء."
           },
           {
-            title: "الحرفيون والمستقلون",
-            desc: "اعرض خدماتك واستقبل طلبات عروض الأسعار."
+            title: "الشركات الصغيرة",
+            desc: "نظّم بياناتك وأتمت المهام المتكررة."
           },
           {
-            title: "الشركات",
-            desc: "اجمع بياناتك وأنشئ تقاريرك تلقائيًا."
-          },
-          {
-            title: "الجمعيات",
-            desc: "أعلن عن فعالياتك ونظّم التسجيل فيها."
-          },
-          {
-            title: "أصحاب الأفكار والمشاريع",
-            desc: "جرّب نسخة أولية من فكرتك."
+            title: "الجمعيات والأفراد",
+            desc: "أدر التسجيلات أو انشر معرض أعمالك."
           }
         ]
       },
       process: {
-        title: "كيف نعمل معًا؟",
+        title: "كيف نعمل معاً",
         items: [
           {
-            title: "لقاء أول مجاني",
-            desc: "نحدّد هدفك خلال 30 دقيقة في بلوا أو عبر الفيديو."
+            title: "اشرح لي مشكلتك",
+            desc: "محادثة قصيرة بالعربية أو الفرنسية أو الإنجليزية."
           },
           {
-            title: "عرض سعر مخصّص",
-            desc: "تحصل على تفاصيل العمل والتكلفة والمدة."
+            title: "احصل على خطة واضحة",
+            desc: "ما سأبنيه، المدة، والتكلفة بوضوح."
           },
           {
-            title: "التنفيذ",
-            desc: "تجرّب الحل وتشارك ملاحظاتك."
-          },
-          {
-            title: "التسليم والتدريب",
-            desc: "أشرح لك كيفية استخدام أداتك الجديدة."
+            title: "إطلاق مع متابعة",
+            desc: "تجرّب الحل، أعدّله معك، ثم نطلقه."
           }
         ]
       }
@@ -588,15 +516,15 @@ window.YE_I18N = {
       btnGithub: "GitHub"
     },
     projectsCta: {
-      title: "لديك فكرة أو مشكلة تحتاج إلى حل؟",
-      subtitle: "مكالمة تمهيدية مجانية (30 دقيقة) وعرض سعر مخصص بحسب احتياجك خلال 24 ساعة عمل.",
-      primaryBtn: "اطلب عرض سعر مخصص",
+      title: "لديك مهمة يجب أن تكون أسهل؟",
+      subtitle: "صفها في بضعة أسطر. ويمكنك أيضاً تجربة مشاريعي الستة أولاً.",
+      primaryBtn: "أرسل رسالة",
       secondaryBtn: "اطرح سؤالاً"
     },
     lab: {
-      index: "عرض توضيحي مبسّط",
-      title: "جرّب أربعة أمثلة تفاعلية",
-      subtitle: "جرّب هذه الأمثلة في متصفحك. يمكنك أيضًا فتح تطبيق AutoML أو الاطلاع على الشيفرة المصدرية لكل مشروع.",
+      index: "عرض تفاعلي مبسّط",
+      title: "جرّب أربعة أمثلة",
+      subtitle: "معاينات بسيطة في متصفحك، مع روابط التطبيق الحي والكود المصدري.",
       tabs: {
         automl: "AutoML CSV",
         etl: "تدفق البيانات",
@@ -691,7 +619,7 @@ window.YE_I18N = {
     contact: {
       index: "تواصل",
       title: "حدّثني عن مشروعك",
-      subtitle: "رد خلال 24 ساعة عمل • مكالمة تمهيدية مجانية لمدة 30 دقيقة.",
+      subtitle: "صف احتياجك في بضعة أسطر • أول محادثة مجانية.",
       locLabel: "العنوان",
       locValue: "بلوا (Blois 41000)، فرنسا — حضوري وعن بُعد",
       legalIdLabel: "البيانات الرسمية",
@@ -831,20 +759,20 @@ window.YE_I18N = {
       home: "Home"
     },
     hero: {
-      badge: "Independent Studio • Blois (41000), France & Remote",
-      titlePrefix: "Digital solutions for your",
-      titleHighlight: "personal and professional projects",
-      subtitle: "Want to share your portfolio, manage registrations or sort invoices? I help individuals, freelancers, nonprofits and businesses build websites, create apps and automate repetitive tasks.",
-      ctaPrimary: "Let’s talk about your project",
-      ctaSecondary: "Explore services",
+      badge: "Freelance developer • Blois & Remote",
+      titlePrefix: "I build websites, apps and",
+      titleHighlight: "AI automation for small businesses",
+      subtitle: "Freelance developer in Blois, working remotely too. You work directly with me, from the first idea to launch.",
+      ctaPrimary: "Tell me about your project",
+      ctaSecondary: "See my work",
       stat1Val: "8 years' experience",
       stat1Lbl: "in IT systems and data analysis",
       stat2Val: "6 demo projects",
       stat2Lbl: "live apps, prototypes & source code",
-      stat3Val: "Trained in AI",
-      stat3Lbl: "by École IA Microsoft by Simplon",
+      stat3Val: "AI training",
+      stat3Lbl: "École IA Microsoft by Simplon",
       stat4Val: "Français · English · العربية",
-      stat4Lbl: "guidance in the language that suits you",
+      stat4Lbl: "in the language that suits you",
       cardHeader: "YE Creation • Live Application",
       cardStatus: "Available",
       motto: "Digital solutions for everyone.",
@@ -852,101 +780,65 @@ window.YE_I18N = {
     },
     services: {
       index: "SERVICES",
-      title: "How can I help?",
-      subtitle: "Pick a service or tell me in your own words what you want to do.",
+      title: "What can I solve for you?",
+      subtitle: "Tell me what slows you down today.",
       items: [
         {
-          title: "Website design",
-          desc: "Show your work or services on a mobile-friendly site.",
+          title: "“I need to show my work.”",
+          desc: "Websites and portfolios that present who you are and make it easy to contact you.",
           bullets: [
-            "Portfolios and business websites",
-            "Contact and quote forms"
+            "Websites and portfolios",
+            "Fast and mobile-ready"
           ]
         },
         {
-          title: "Custom applications",
-          desc: "Give your team a shared workspace to cut down on file exchanges.",
+          title: "“Registrations take too long.”",
+          desc: "Web apps that collect, organise and track sign-ups in one place.",
           bullets: [
-            "Registrations and bookings",
-            "Request tracking"
+            "Sign-ups and bookings",
+            "Simple request tracking"
           ]
         },
         {
-          title: "AI and automation",
-          desc: "Save time on weekly data entry.",
+          title: "“I repeat the same tasks.”",
+          desc: "Automation and AI tools, for example to sort invoices or analyse data.",
           bullets: [
-            "Read scanned invoices",
-            "Classify images"
-          ]
-        },
-        {
-          title: "Data analysis",
-          desc: "Bring your files together to track expenses or sales.",
-          bullets: [
-            "Clean up spreadsheets",
+            "Invoice and file sorting",
             "Dashboards and forecasts"
-          ]
-        },
-        {
-          title: "Digital support",
-          desc: "Stuck on a digital task? We’ll work through it together using your own example.",
-          bullets: [
-            "Organise files",
-            "Learn to use software"
-          ]
-        },
-        {
-          title: "Advice and planning",
-          desc: "Test your idea and identify the essentials before investing.",
-          bullets: [
-            "Choose tools",
-            "Try a prototype"
           ]
         }
       ],
       audience: {
-        title: "Who do I work with?",
+        title: "Who I work with",
         items: [
           {
-            title: "Individuals",
-            desc: "Publish a portfolio or learn a new tool."
+            title: "Freelancers & tradespeople",
+            desc: "Show your work and receive enquiries."
           },
           {
-            title: "Tradespeople and freelancers",
-            desc: "Show your services and receive quote requests."
+            title: "Small businesses",
+            desc: "Organise data and automate repetitive work."
           },
           {
-            title: "Businesses",
-            desc: "Bring data together and automate reporting."
-          },
-          {
-            title: "Nonprofits",
-            desc: "Promote events and manage sign-ups."
-          },
-          {
-            title: "Project founders",
-            desc: "Try out an early version of your idea."
+            title: "Nonprofits & individuals",
+            desc: "Manage sign-ups or publish your portfolio."
           }
         ]
       },
       process: {
-        title: "How it works",
+        title: "How we work together",
         items: [
           {
-            title: "Free introduction",
-            desc: "We spend 30 minutes discussing your goal in Blois or online."
+            title: "Tell me the problem",
+            desc: "A short conversation, in French, English or Arabic."
           },
           {
-            title: "Custom quote",
-            desc: "You receive a scope, price and timeline."
+            title: "Get a clear plan",
+            desc: "What I will build, how long it takes and what it costs."
           },
           {
-            title: "Development",
-            desc: "You try the solution and share feedback."
-          },
-          {
-            title: "Handover",
-            desc: "I walk you through your new tool."
+            title: "Launch with support",
+            desc: "You test it, I adjust it, then it goes live."
           }
         ]
       }
@@ -985,15 +877,15 @@ window.YE_I18N = {
       btnGithub: "GitHub"
     },
     projectsCta: {
-      title: "Have an idea or a problem to solve?",
-      subtitle: "Free 30-minute discovery call and a tailored fixed-scope quote within 24 business hours.",
-      primaryBtn: "Request a Tailored Quote",
-      secondaryBtn: "Ask a Question"
+      title: "Have a task that should be easier?",
+      subtitle: "Describe it in a few lines. You can also try my 6 demo projects first.",
+      primaryBtn: "Send a message",
+      secondaryBtn: "Ask a question"
     },
     lab: {
-      index: "SIMPLIFIED BROWSER PREVIEW",
+      index: "INTERACTIVE PREVIEW",
       title: "Try four interactive demos",
-      subtitle: "Simplified client-side previews illustrating each workflow; open the live AutoML server or GitHub repos for the production code.",
+      subtitle: "Simple browser previews. Open the live AutoML app or GitHub repos in one click.",
       tabs: {
         automl: "AutoML CSV",
         etl: "Data & GDPR",
@@ -1088,7 +980,7 @@ window.YE_I18N = {
     contact: {
       index: "CONTACT",
       title: "Tell me about your project",
-      subtitle: "Reply within 24 business hours • Free 30-min intro call (Blois or video).",
+      subtitle: "Describe it in a few lines • Free first conversation.",
       locLabel: "Location",
       locValue: "Blois (41000), France — On-site & Remote",
       legalIdLabel: "Legal Registration",
