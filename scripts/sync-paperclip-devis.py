@@ -659,7 +659,8 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
     if not smtp_pass:
         return 0
 
-    html_block_re = re.compile(r"```html\s*(.*?)```", re.DOTALL | re.IGNORECASE)
+    html_block_re = re.compile(r"```(?:html)?\s*(<[^>]+>.*?)```", re.DOTALL | re.IGNORECASE)
+    zw_re = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff]")
     email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
     subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
     msgid_re = re.compile(r"Original-Message-ID:\s*(<[^>]+>)", re.IGNORECASE)
@@ -700,7 +701,7 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
 
         for c in comments_sorted:
             ts = c.get("createdAt") or ""
-            body = c.get("body") or ""
+            body = zw_re.sub("", c.get("body") or "")
             if "EMAIL_SENT_OK" in body:
                 last_sent_ts = ts
                 continue
@@ -709,15 +710,24 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
             if m_html:
                 last_html_ts = ts
                 html_code = m_html.group(1).strip()
+                # Reset recipient & subject for each new draft so previous recipients never bleed over
+                new_to = ""
                 ms = subj_re.search(body)
                 if ms:
                     subject = ms.group(1).strip().strip("*` ")
-                for line in body.splitlines()[:18]:
+                for line in body.splitlines()[:22]:
                     if any(k in line.lower() for k in ("à :", "à:", "to:", "المستلم", "إلى")):
                         me = email_re.search(line)
                         if me:
-                            to_addr = me.group(0)
+                            new_to = me.group(0)
                             break
+                if not new_to:
+                    # Also check the first 4 lines (e.g. "إليك نص البريد للعميل فؤاد (fouadftean@gmail.com)")
+                    me = email_re.search("\n".join(body.splitlines()[:6]))
+                    if me and me.group(0).lower() != from_email.lower():
+                        new_to = me.group(0)
+                if new_to:
+                    to_addr = new_to
 
             if c.get("authorAgentId") is None:
                 txt = body.strip().lower()
