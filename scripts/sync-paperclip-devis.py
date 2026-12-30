@@ -169,22 +169,35 @@ def sync_once() -> int:
         issue_id = created.get("id") or created.get("issue", {}).get("id") or "created"
         print(f"[OK] Synced {devis.get('id')} ({devis.get('name')}) -> Paperclip Issue {issue_id}")
 
+        # Also post directly into the assigned Agent's Paperclip Chat (triggers the agent immediately!)
+        if pc_agent:
+            try:
+                _, chat = http_json(
+                    f"{pc_url}/api/companies/{pc_company}/chats/{pc_agent}",
+                    method="POST",
+                    headers=paperclip_headers(pc_key),
+                    payload={},
+                )
+                chat_id = chat.get("id")
+                if chat_id:
+                    req_id = f"devis-{devis.get('id') or int(time.time())}"
+                    http_json(
+                        f"{pc_url}/api/issues/{chat_id}/comments",
+                        method="POST",
+                        headers=paperclip_headers(pc_key),
+                        payload={
+                            "body": issue_payload["description"],
+                            "clientRequestId": req_id,
+                        },
+                    )
+                    print(f"[OK] Delivered {devis.get('id')} directly to Paperclip Agent Chat {chat_id}")
+            except Exception as exc:
+                print(f"[WARN] Issue created, but chat delivery failed: {exc}")
+
         # Delete from cloud pending queue only after Paperclip confirms creation
         del_url = f"{inbox_url}?key={urllib.parse.quote(blob_key, safe='')}"
         http_json(del_url, method="DELETE", headers=inbox_headers)
         synced += 1
-
-    if synced > 0 and pc_agent and trigger_hb:
-        try:
-            http_json(
-                f"{pc_url}/api/agents/{pc_agent}/heartbeats",
-                method="POST",
-                headers=paperclip_headers(pc_key),
-                payload={"reason": f"New devis request synced ({synced})"},
-            )
-            print(f"[OK] Woke up Paperclip agent {pc_agent}")
-        except Exception as exc:
-            print(f"[WARN] Issue created, but agent wake skipped: {exc}")
 
     return synced
 
