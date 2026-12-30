@@ -120,7 +120,7 @@ def build_issue_markdown(devis: dict) -> str:
         "1. Analyse the client's request and summarize the concrete scope, deliverables, exclusions, and timeline.",
         "2. Prepare a complete **BROUILLON (draft)** quote structure (lots, estimated hours/days, deposit & payment terms, legal EI info).",
         "3. List 2–4 short clarifying questions if anything is missing.",
-        f"4. Once finished, mark this issue **done** — our **Secrétaire** agent will automatically pick up your draft quote to prepare the client email in **{lang_label}** and wait for Ahmed Yahya's explicit approval before sending.",
+        "4. Once finished, mark this issue **done** — our **Commercial et marketing** agent will automatically pick up your draft quote to draft the client email in **{lang_label}** and wait for Ahmed Yahya's explicit approval before sending.".format(lang_label=lang_label),
     ])
 
 
@@ -194,10 +194,10 @@ def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: 
             devis_draft[:4500],
             "",
             "---",
-            "### Instructions pour Secrétaire",
-            "1. Rédige un **e-mail client prêt à envoyer** (Objet + Corps clair et courtois) dans la langue préférée du client, résumant le devis et les éventuelles questions de clarification.",
-            "2. Indique clairement le destinataire (`À : <email du client>`), l'objet et la pièce/résumé à joindre.",
-            "3. **NE PAS ENVOYER L'E-MAIL.** Termine explicitement par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI` afin qu'Ahmed Yahya puisse relire et approuver avant tout envoi.",
+            "### Instructions pour Commercial et marketing (E-mail client entrant — PAS de prospection)",
+            "1. NE FAIS PAS de recherche web ni de prospection : le client et son adresse e-mail sont déjà ci-dessus.",
+            "2. Rédige directement l'**e-mail client complet prêt à envoyer** dans la langue préférée du client (`À : <email du client>`, `Objet : ...`, `Corps` courtois résumant le devis BROUILLON et les questions de clarification).",
+            "3. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
         ])
 
         _, created = http_json(
