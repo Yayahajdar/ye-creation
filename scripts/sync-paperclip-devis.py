@@ -17,11 +17,14 @@ import argparse
 import json
 import os
 import re
+import smtplib
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from pathlib import Path
 
 
@@ -329,6 +332,133 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
     return published
 
 
+def send_smtp_html_email(to_addr: str, subject: str, html_body: str) -> None:
+    smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip()
+    smtp_port = int(os.environ.get("SMTP_PORT", "465").strip() or "465")
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").replace(" ", "").strip()
+    from_email = os.environ.get("SMTP_FROM_EMAIL", smtp_user).strip()
+    from_name = os.environ.get("SMTP_FROM_NAME", "YE Creation").strip()
+
+    if not smtp_user or not smtp_pass:
+        raise RuntimeError("SMTP_USER or SMTP_APP_PASSWORD not configured in .env.paperclip")
+
+    msg = MIMEMultipart("alternative")
+    msg["From"] = f"{from_name} <{from_email}>"
+    msg["To"] = to_addr
+    msg["Subject"] = subject
+    msg["Reply-To"] = from_email
+
+    plain_fallback = re.sub(r"<[^>]+>", " ", html_body)
+    plain_fallback = re.sub(r"\s+", " ", plain_fallback).strip()
+    msg.attach(MIMEText(plain_fallback, "plain", "utf-8"))
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+
+    with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=20) as server:
+        server.login(smtp_user, smtp_pass)
+        server.sendmail(from_email, [to_addr], msg.as_string())
+
+
+def send_approved_emails(pc_url: str, pc_company: str, pc_key: str) -> int:
+    smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").strip()
+    if not smtp_pass:
+        return 0
+
+    _, issues = http_json(
+        f"{pc_url}/api/companies/{pc_company}/issues",
+        method="GET",
+        headers=paperclip_headers(pc_key),
+    )
+    if isinstance(issues, dict):
+        issues = issues.get("issues") or issues.get("items") or issues.get("data") or []
+
+    html_block_re = re.compile(r"```html\s*(.*?)```", re.DOTALL | re.IGNORECASE)
+    email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+    subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
+    approval_words = ("موافق", "approuvé", "approuve", "approve", "approved", "envoyer", "send")
+    from_email = os.environ.get("SMTP_FROM_EMAIL", os.environ.get("SMTP_USER", "")).strip()
+
+    sent_count = 0
+    for iss in issues:
+        title = iss.get("title") or ""
+        if not title.startswith("[Email à valider]"):
+            continue
+        iid = iss.get("id")
+        if not iid:
+            continue
+
+        _, comments = http_json(
+            f"{pc_url}/api/issues/{iid}/comments",
+            method="GET",
+            headers=paperclip_headers(pc_key),
+        )
+        if isinstance(comments, dict):
+            comments = comments.get("comments") or comments.get("items") or []
+
+        # Skip if already sent
+        if any("EMAIL_SENT_OK" in (c.get("body") or "") for c in comments):
+            continue
+
+        # Require an explicit HUMAN approval comment (authorAgentId is None)
+        human_approved = False
+        for c in comments:
+            if c.get("authorAgentId") is not None:
+                continue
+            txt = (c.get("body") or "").strip().lower()
+            if any(w in txt for w in approval_words) and len(txt) <= 120:
+                human_approved = True
+                break
+
+        if not human_approved:
+            continue
+
+        html_code = ""
+        subject = ""
+        to_addr = ""
+        for c in reversed(comments):
+            body = c.get("body") or ""
+            m_html = html_block_re.search(body)
+            if m_html:
+                html_code = m_html.group(1).strip()
+                ms = subj_re.search(body)
+                if ms:
+                    subject = ms.group(1).strip().strip("*` ")
+                # Try extracting recipient from header lines first
+                for line in body.splitlines()[:15]:
+                    if any(k in line.lower() for k in ("à :", "à:", "to:", "المستلم")):
+                        me = email_re.search(line)
+                        if me:
+                            to_addr = me.group(0)
+                            break
+                break
+
+        if not to_addr:
+            me = email_re.search(iss.get("description") or "")
+            if me:
+                to_addr = me.group(0)
+        if not subject:
+            subject = title.replace("[Email à valider]", "YE Creation —").strip()
+        if not html_code or not to_addr:
+            continue
+
+        try:
+            send_smtp_html_email(to_addr, subject, html_code)
+            http_json(
+                f"{pc_url}/api/issues/{iid}/comments",
+                method="POST",
+                headers=paperclip_headers(pc_key),
+                payload={
+                    "body": f"✔ **E-mail envoyé avec succès** à `{to_addr}` depuis `{from_email}`.\n\n`EMAIL_SENT_OK`"
+                },
+            )
+            sent_count += 1
+            print(f"[OK] Sent approved HTML email for {title} -> {to_addr}")
+        except Exception as exc:
+            print(f"[WARN] Failed to send approved email for {title}: {exc}", file=sys.stderr)
+
+    return sent_count
+
+
 def sync_once() -> int:
     inbox_url = os.environ.get("DEVIS_INBOX_URL", "https://ye-creation-devis.ye-creation.workers.dev/api/devis").rstrip("/")
     sync_secret = os.environ.get("DEVIS_SYNC_SECRET", "").strip()
@@ -408,7 +538,9 @@ def sync_once() -> int:
     handed = handoff_completed_devis_to_secretaire(pc_url, pc_company, pc_key, pc_secretaire)
     # Step 3: Publish 1-click live HTML preview link inside Paperclip for any drafted HTML email
     previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret)
-    return synced + handed + previews
+    # Step 4: Send any HTML email explicitly approved by Ahmed Yahya (human comment: موافق / APPROUVÉ)
+    sent = send_approved_emails(pc_url, pc_company, pc_key)
+    return synced + handed + previews + sent
 
 
 def main() -> None:
