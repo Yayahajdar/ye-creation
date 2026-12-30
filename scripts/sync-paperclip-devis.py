@@ -196,8 +196,11 @@ def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: 
             "---",
             "### Instructions pour Commercial et marketing (E-mail client entrant — PAS de prospection)",
             "1. NE FAIS PAS de recherche web ni de prospection : le client et son adresse e-mail sont déjà ci-dessus.",
-            "2. Rédige directement l'**e-mail client complet prêt à envoyer** dans la langue préférée du client (`À : <email du client>`, `Objet : ...`, `Corps` courtois résumant le devis BROUILLON et les questions de clarification).",
-            "3. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
+            "2. Rédige d'abord l'en-tête clair (`À : <email du client>`, `Objet : ...`) puis un **e-mail HTML élégant et prêt à envoyer** dans la langue préférée du client (utilise `dir=\"rtl\"` si la langue est l'arabe).",
+            "3. Intègre obligatoirement en haut de l'e-mail le **logo officiel YE Creation** :",
+            "   `<img src=\"https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png\" alt=\"YE Creation — Digital & AI Solutions\" width=\"180\" style=\"display:block;height:auto;border:0;\" />`",
+            "   avec une mise en page soignée (fond `#f6f8fb`, carte blanche `#ffffff` bordée d'une ligne orange `#ff6400`, tableau récapitulatif du devis BROUILLON, questions de clarification, et signature officielle : Ahmed Yahya HAJ DARWISH — YE Creation, Blois 41000, SIRET 134 124 387 00017).",
+            "4. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
         ])
 
         _, created = http_json(
