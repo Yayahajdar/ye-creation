@@ -1480,10 +1480,10 @@ html[data-theme="light"] .hero-title .type-caret {
 }
 
 #process {
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid var(--border);
+  margin-top: 1.4rem;
+  margin-bottom: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
 }
 
 @media (min-width: 1025px) {
