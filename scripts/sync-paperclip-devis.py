@@ -97,9 +97,27 @@ def discover_paperclip(base_url: str, api_key: str) -> None:
             print(f"  (Could not list agents: {exc})")
 
 
+def detect_client_language(message: str, ui_lang: str) -> tuple:
+    msg = (message or "").strip()
+    if re.search(r"[\u0600-\u06FF]", msg):
+        return "ar", "Arabic (ar) — dir=\"rtl\""
+    low = " " + msg.lower() + " "
+    en_hits = sum(1 for w in (" the ", " for ", " and ", " with ", " website", " shop", " need ", " want ", " hello", " hi ", " please", " project") if w in low)
+    fr_hits = sum(1 for w in (" le ", " la ", " les ", " pour ", " avec ", " site ", " besoin", " bonjour", " merci", " devis", " projet", " souhait") if w in low)
+    if en_hits > fr_hits and en_hits >= 1:
+        return "en", "English (en) — dir=\"ltr\""
+    if fr_hits > en_hits and fr_hits >= 1:
+        return "fr", "French (fr) — dir=\"ltr\""
+    lang_map = {
+        "fr": ("fr", "French (fr) — dir=\"ltr\""),
+        "ar": ("ar", "Arabic (ar) — dir=\"rtl\""),
+        "en": ("en", "English (en) — dir=\"ltr\""),
+    }
+    return lang_map.get((ui_lang or "fr").lower(), ("fr", "French (fr) — dir=\"ltr\""))
+
+
 def build_issue_markdown(devis: dict) -> str:
-    lang_map = {"fr": "French (fr)", "ar": "Arabic (ar)", "en": "English (en)"}
-    lang_label = lang_map.get(devis.get("lang", "fr"), devis.get("lang", "fr"))
+    _, lang_label = detect_client_language(devis.get("message", ""), devis.get("lang", "fr"))
     return "\n".join([
         f"## Incoming Devis Request (`{devis.get('id', 'N/A')}`)",
         "",
@@ -196,10 +214,8 @@ def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: 
             "---",
             "### Instructions pour Commercial et marketing (E-mail client entrant — PAS de prospection)",
             "1. NE FAIS PAS de recherche web ni de prospection : le client et son adresse e-mail sont déjà ci-dessus.",
-            "2. Rédige d'abord l'en-tête clair (`À : <email du client>`, `Objet : ...`) puis un **e-mail HTML élégant et prêt à envoyer** dans la langue préférée du client (utilise `dir=\"rtl\"` si la langue est l'arabe).",
-            "3. Intègre obligatoirement en haut de l'e-mail le **logo officiel YE Creation** :",
-            "   `<img src=\"https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png\" alt=\"YE Creation — Digital & AI Solutions\" width=\"180\" style=\"display:block;height:auto;border:0;\" />`",
-            "   avec une mise en page soignée (fond `#f6f8fb`, carte blanche `#ffffff` bordée d'une ligne orange `#ff6400`, tableau récapitulatif du devis BROUILLON, questions de clarification, et signature officielle : Ahmed Yahya HAJ DARWISH — YE Creation, Blois 41000, SIRET 134 124 387 00017).",
+            "2. **Langue obligatoire = langue du client** (vérifie `Preferred Language` ET la langue du `Client Message` : **Français**, **English**, ou **العربية**). Rédige 100 % de l'e-mail (Objet, salutation, tableau du devis, questions, bouton, signature) dans CETTE langue exacte. Si le client écrit en arabe, mets `dir=\"rtl\"` et `text-align:right;` dans le HTML.",
+            "3. Commence par l'aperçu visuel Markdown avec le logo `![YE Creation](https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png)` puis fournis le bloc ```` ```html ```` complet (fond `#f6f8fb`, carte blanche `#ffffff`, bordure supérieure `4px solid #ff6400`, logo `<img src=\"https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png\" alt=\"YE Creation — Digital & AI Solutions\" width=\"180\" style=\"display:block;height:auto;border:0;\" />`, signature officielle Ahmed Yahya HAJ DARWISH — YE Creation, Blois 41000, SIRET 134 124 387 00017).",
             "4. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
         ])
 
