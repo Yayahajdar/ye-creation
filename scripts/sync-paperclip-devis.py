@@ -39,7 +39,10 @@ def load_env_file(env_path: Path) -> None:
 
 
 def http_json(url: str, method: str = "GET", headers=None, payload=None, timeout: int = 20):
-    req_headers = {"Accept": "application/json"}
+    req_headers = {
+        "Accept": "application/json",
+        "User-Agent": "YE-Creation-Paperclip-Sync/1.0",
+    }
     if headers:
         req_headers.update(headers)
     data = None
