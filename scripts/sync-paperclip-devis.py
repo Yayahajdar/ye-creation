@@ -652,13 +652,19 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
     email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
     subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
     msgid_re = re.compile(r"Original-Message-ID:\s*(<[^>]+>)", re.IGNORECASE)
-    approval_words = ("موافق", "approuvé", "approuve", "approve", "approved", "envoyer", "send")
+    approval_words = (
+        "موافق", "ارسل", "أرسل", "إرسال", "اعتمد",
+        "approuvé", "approuve", "approve", "approved", "envoyer", "send"
+    )
     from_email = os.environ.get("SMTP_FROM_EMAIL", os.environ.get("SMTP_USER", "")).strip()
 
     sent_count = 0
     for iss in issues:
         title = iss.get("title") or ""
-        if not title.startswith("[Email à valider]"):
+        if not any(
+            title.startswith(p)
+            for p in ("[Email à valider]", "[Envoi validé]", "[Réponse client", "[Devis ")
+        ):
             continue
         iid = iss.get("id")
         if not iid:
@@ -672,28 +678,25 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
         if isinstance(comments, dict):
             comments = comments.get("comments") or comments.get("items") or []
 
-        if any("EMAIL_SENT_OK" in (c.get("body") or "") for c in comments):
-            continue
-
-        human_approved = False
-        for c in comments:
-            if c.get("authorAgentId") is not None:
-                continue
-            txt = (c.get("body") or "").strip().lower()
-            if any(w in txt for w in approval_words) and len(txt) <= 120:
-                human_approved = True
-                break
-
-        if not human_approved:
-            continue
-
+        # Order chronologically by createdAt so we can support resending AFTER an edit + new approval
+        comments_sorted = sorted(comments, key=lambda c: c.get("createdAt") or "")
+        last_sent_ts = ""
+        last_approval_ts = ""
+        last_html_ts = ""
         html_code = ""
         subject = ""
         to_addr = ""
-        for c in reversed(comments):
+
+        for c in comments_sorted:
+            ts = c.get("createdAt") or ""
             body = c.get("body") or ""
+            if "EMAIL_SENT_OK" in body:
+                last_sent_ts = ts
+                continue
+
             m_html = html_block_re.search(body)
             if m_html:
+                last_html_ts = ts
                 html_code = m_html.group(1).strip()
                 ms = subj_re.search(body)
                 if ms:
@@ -704,7 +707,18 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
                         if me:
                             to_addr = me.group(0)
                             break
-                break
+
+            if c.get("authorAgentId") is None:
+                txt = body.strip().lower()
+                if any(w in txt for w in approval_words) and len(txt) <= 140:
+                    last_approval_ts = ts
+
+        # Only send if there is a fresh human approval AFTER the last sent confirmation (and HTML exists)
+        if not html_code or not last_approval_ts or last_approval_ts <= last_sent_ts:
+            continue
+        # If an email was already sent once on this issue, require a newer HTML draft before resending
+        if last_sent_ts and last_html_ts <= last_sent_ts:
+            continue
 
         desc_txt = iss.get("description") or ""
         if not to_addr:
