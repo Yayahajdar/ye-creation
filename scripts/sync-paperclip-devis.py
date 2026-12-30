@@ -964,83 +964,111 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
     return routed
 
 
-def sync_once() -> int:
+_last_cloud_poll_ts = 0.0
+
+
+def sync_once(force_cloud: bool = False) -> int:
+    global _last_cloud_poll_ts
     inbox_url = os.environ.get("DEVIS_INBOX_URL", "https://ye-creation-devis.ye-creation.workers.dev/api/devis").rstrip("/")
     sync_secret = os.environ.get("DEVIS_SYNC_SECRET", "").strip()
     pc_url = os.environ.get("PAPERCLIP_URL", "http://localhost:3100").rstrip("/")
     pc_key = os.environ.get("PAPERCLIP_API_KEY", "").strip()
     pc_company = os.environ.get("PAPERCLIP_COMPANY_ID", "").strip()
     pc_project = os.environ.get("PAPERCLIP_PROJECT_ID", "").strip()
+    cloud_interval = int(os.environ.get("CLOUD_POLL_INTERVAL", "120").strip() or "120")
     roster = get_agent_roster()
 
-    if not sync_secret:
-        raise RuntimeError("Missing DEVIS_SYNC_SECRET in .env.paperclip")
     if not pc_company:
         raise RuntimeError("Missing PAPERCLIP_COMPANY_ID in .env.paperclip")
 
-    # Step 1: Pull new website devis from Cloudflare KV -> Route to right Specialist (or Devis)
-    inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
-    _, inbox_data = http_json(inbox_url, method="GET", headers=inbox_headers)
-    items = inbox_data.get("items") or []
-
+    # Step 1: Pull new website devis from Cloudflare KV (every 120s — <1% of free KV read quota, 0 KV.list calls!)
     synced = 0
-    for entry in items:
-        blob_key = entry.get("key")
-        devis = entry.get("data") or {}
-        if not blob_key:
-            continue
+    now_ts = time.time()
+    if sync_secret and (force_cloud or (now_ts - _last_cloud_poll_ts >= cloud_interval)):
+        _last_cloud_poll_ts = now_ts
+        try:
+            inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
+            _, inbox_data = http_json(inbox_url, method="GET", headers=inbox_headers)
+            items = inbox_data.get("items") or []
+            for entry in items:
+                blob_key = entry.get("key")
+                devis = entry.get("data") or {}
+                if not blob_key:
+                    continue
 
-        role_key, spec_label = classify_specialist(devis.get("message", ""), devis.get("service", ""), for_reply=False)
-        target_agent = roster.get(role_key) or roster.get("devis")
-        if role_key in ("web", "ai", "assistance") and target_agent:
-            issue_title = f"[Analyse technique {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip()
-            issue_desc = build_technical_brief(devis, spec_label)
-        else:
-            issue_title = f"[Devis {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip()
-            issue_desc = build_devis_brief(devis.get("id", "YE"), build_technical_brief(devis, "Devis et facturation"))
-            target_agent = roster.get("devis")
+                role_key, spec_label = classify_specialist(devis.get("message", ""), devis.get("service", ""), for_reply=False)
+                target_agent = roster.get(role_key) or roster.get("devis")
+                if role_key in ("web", "ai", "assistance") and target_agent:
+                    issue_title = f"[Analyse technique {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip()
+                    issue_desc = build_technical_brief(devis, spec_label)
+                else:
+                    issue_title = f"[Devis {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip()
+                    issue_desc = build_devis_brief(devis.get("id", "YE"), build_technical_brief(devis, "Devis et facturation"))
+                    target_agent = roster.get("devis")
 
-        issue_payload = {
-            "title": issue_title,
-            "description": issue_desc,
-            "status": "todo",
-        }
-        if target_agent:
-            issue_payload["assigneeAgentId"] = target_agent
-        if pc_project:
-            issue_payload["projectId"] = pc_project
+                issue_payload = {
+                    "title": issue_title,
+                    "description": issue_desc,
+                    "status": "todo",
+                }
+                if target_agent:
+                    issue_payload["assigneeAgentId"] = target_agent
+                if pc_project:
+                    issue_payload["projectId"] = pc_project
 
-        _, created = http_json(
-            f"{pc_url}/api/companies/{pc_company}/issues",
-            method="POST",
-            headers=paperclip_headers(pc_key),
-            payload=issue_payload,
-        )
-        print(f"[OK] Routed new devis {devis.get('id')} ({devis.get('name')}) -> {spec_label} ({created.get('id')})")
+                _, created = http_json(
+                    f"{pc_url}/api/companies/{pc_company}/issues",
+                    method="POST",
+                    headers=paperclip_headers(pc_key),
+                    payload=issue_payload,
+                )
+                print(f"[OK] Routed new devis {devis.get('id')} ({devis.get('name')}) -> {spec_label} ({created.get('id')})")
 
-        del_url = f"{inbox_url}?key={urllib.parse.quote(blob_key, safe='')}"
-        http_json(del_url, method="DELETE", headers=inbox_headers)
-        synced += 1
+                del_url = f"{inbox_url}?key={urllib.parse.quote(blob_key, safe='')}"
+                http_json(del_url, method="DELETE", headers=inbox_headers)
+                synced += 1
+        except Exception as exc:
+            print(f"[WARN] Cloud devis poll skipped: {exc}", file=sys.stderr)
 
     # Fetch company issues first so Gmail reply routing has full quote/price history
     issues = get_all_issues(pc_url, pc_company, pc_key)
 
     # Step 2: Poll Gmail IMAP for client replies -> Route to right Specialist Agent (with price history)
-    replied = poll_gmail_client_replies(pc_url, pc_company, pc_key, roster, issues)
-    if replied:
-        issues = get_all_issues(pc_url, pc_company, pc_key)
+    replied = 0
+    try:
+        replied = poll_gmail_client_replies(pc_url, pc_company, pc_key, roster, issues)
+        if replied:
+            issues = get_all_issues(pc_url, pc_company, pc_key)
+    except Exception as exc:
+        print(f"[WARN] Gmail IMAP poll error: {exc}", file=sys.stderr)
 
     # Step 3: Technical Specialist done -> Devis et facturation
-    to_devis = handoff_technical_to_devis(pc_url, pc_company, pc_key, roster, issues)
+    to_devis = 0
+    try:
+        to_devis = handoff_technical_to_devis(pc_url, pc_company, pc_key, roster, issues)
+    except Exception as exc:
+        print(f"[WARN] Technical->Devis handoff error: {exc}", file=sys.stderr)
 
     # Step 4: Devis done OR Specialist client reply done -> Commercial et marketing (branded HTML email)
-    to_comm = handoff_completed_work_to_commercial(pc_url, pc_company, pc_key, roster, issues)
+    to_comm = 0
+    try:
+        to_comm = handoff_completed_work_to_commercial(pc_url, pc_company, pc_key, roster, issues)
+    except Exception as exc:
+        print(f"[WARN] Work->Commercial handoff error: {exc}", file=sys.stderr)
 
     # Step 5: Publish 1-click live HTML preview link inside Paperclip
-    previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret, issues)
+    previews = 0
+    try:
+        previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret, issues)
+    except Exception as exc:
+        print(f"[WARN] Preview publish error: {exc}", file=sys.stderr)
 
-    # Step 6: Send any HTML email explicitly approved by Ahmed Yahya ("موافق" / "APPROUVÉ")
-    sent = send_approved_emails(pc_url, pc_company, pc_key, issues)
+    # Step 6: Send any HTML email explicitly approved by Ahmed Yahya ("موافق" / "ارسل" / "APPROUVÉ")
+    sent = 0
+    try:
+        sent = send_approved_emails(pc_url, pc_company, pc_key, issues)
+    except Exception as exc:
+        print(f"[WARN] Approved email send error: {exc}", file=sys.stderr)
 
     return synced + replied + to_devis + to_comm + previews + sent
 
