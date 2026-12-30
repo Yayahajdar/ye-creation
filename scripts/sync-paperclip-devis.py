@@ -604,10 +604,13 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
         preview_url = res.get("previewUrl")
         if preview_url:
             comment_body = "\n".join([
-                "### 👁️ Aperçu visuel de l'e-mail (HTML avec logo YE Creation)",
-                f"Ouvrir l'aperçu complet sur Mac ou iPhone : **[{preview_url}]({preview_url})**",
+                "---",
+                f"## ✉️ الإيميل جاهز للإرسال إلى `{meta_to or 'العميل'}`",
                 "",
-                "*(Écrivez **موافق** ou **APPROUVÉ** en commentaire pour envoyer cet e-mail au client).* ",
+                f"1. 👁️ **معاينة الإيميل الكامل بالشعار قبل الإرسال:** **[اضغط هنا للمعاينة]({preview_url})**",
+                "2. ✅ **لإرسال الإيميل فعلياً الآن:** اكتب في التعليق أدناه كلمة **`موافق`** *(أو `APPROUVÉ`)* وسيُرسل تلقائياً خلال 30 ثانية من `ycreation.admin@gmail.com`.",
+                "3. ✏️ **إذا أردت تعديلاً:** اكتب التعديل المطلوب هنا أولاً، ثم اكتب **`موافق`** بعد ظهور النسخة المحدثة.",
+                "---",
             ])
             http_json(
                 f"{pc_url}/api/issues/{iid}/comments",
