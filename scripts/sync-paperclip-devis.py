@@ -338,7 +338,7 @@ def handoff_completed_work_to_commercial(pc_url: str, pc_company: str, pc_key: s
     if not comm_id:
         return 0
 
-    tag_re = re.compile(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9]+)")
+    tag_re = re.compile(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9-]+)")
     existing_email_tags = set()
     for iss in issues:
         t = iss.get("title") or ""
@@ -534,7 +534,7 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
     if not sync_secret:
         return 0
 
-    tag_re = re.compile(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9]+)")
+    tag_re = re.compile(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9-]+)")
     html_block_re = re.compile(r"```html\s*(.*?)```", re.DOTALL | re.IGNORECASE)
     to_re = re.compile(r"(?:À|To|المستلم|إلى)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
     subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
@@ -732,7 +732,7 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
         if not html_code or not to_addr:
             continue
 
-        m_ref = re.search(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9]+)", title)
+        m_ref = re.search(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9-]+)", title)
         ref = m_ref.group(0) if m_ref else "YE"
         m_mid = msgid_re.search(desc_txt)
         reply_to_msgid = m_mid.group(1).strip() if m_mid else ""
@@ -901,7 +901,8 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
 
                 m_ref = re.search(r"YE-\d{8}-[A-Z0-9]+", subject + " " + body)
                 full_ref = m_ref.group(0) if m_ref else ""
-                tag = f"REPLY-{full_ref.split('-')[-1]}" if full_ref else f"REPLY-{hex(abs(hash(msg_id)))[2:8].upper()}"
+                uniq = hex(abs(hash(msg_id)))[2:6].upper()
+                tag = f"REPLY-{full_ref.split('-')[-1]}-{uniq}" if full_ref else f"REPLY-{uniq}"
                 sender_label = from_name.strip() or from_email.split("@")[0]
                 history_md = build_ref_history_summary(pc_url, pc_key, full_ref, issues)
 
