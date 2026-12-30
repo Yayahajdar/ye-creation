@@ -128,53 +128,60 @@ def detect_client_language(message: str, ui_lang: str = "fr") -> tuple:
 
 
 def classify_specialist(text: str, service: str = "", for_reply: bool = False) -> tuple:
-    """Return (role_key, human_label) for the best specialist agent."""
-    blob = f"{service} {text}".lower()
+    """Return (role_key, human_label) by scoring intent directly from the client's message."""
+    blob = f"{service} {text}".lower() if not for_reply else (text or "").lower()
 
-    ai_kw = (
-        "ia", "ai", "ذكاء", "أتمتة", "automat", "csv", "data", "بيانات", "ocr",
-        "chatbot", "بوت", "workflow", "scraping", "ml", "python", "fastapi", "factures scann"
-    )
-    assist_kw = (
-        "assistance", "dépannage", "مساعدة", "دعم", "logiciel", "برنامج", "formation",
-        "تدريب", "ordinateur", "حاسوب", "excel", "organisation de fichiers"
-    )
-    fiscal_kw = (
-        "siret", "siren", "tva", "urssaf", "ضريبة", "rgpd", "gdpr",
-        "contrat", "contrats", "contract", "contracts", "عقد", "عقود", "العقود", "العقد",
-        "mentions légales", "juridique", "قانوني"
-    )
-    pricing_kw = (
-        "prix", "tarif", "devis", "facture", "acompte", "paiement", "réduction", "remise",
-        "سعر", "تكلفة", "عرض سعر", "خصم", "دفعة", "دفع", "فاتورة",
-        "price", "cost", "quote", "budget", "invoice", "discount", "payment"
-    )
-    web_kw = (
-        "site", "web", "موقع", "متجر", "ألبسة", "ملابس", "boutique", "shop", "portfolio",
-        "معرض", "app", "تطبيق", "design", "تصميم", "couleur", "ألوان", "color",
-        "domaine", "نطاق", "hébergement", "seo", "page", "صفحة", "vitrine", "e-commerce"
-    )
+    rules = [
+        ("fiscal", "Gestion et fiscalité", 3, (
+            "عقود", "العقود", "عقد", "العقد", "اتفاقية", "توقيع", "أوراق رسمية", "قانوني", "ضريبة",
+            "contrat", "contrats", "signer", "signature", "contract", "contracts", "agreement",
+            "siret", "siren", "tva", "urssaf", "rgpd", "gdpr", "mentions légales", "juridique", "legal"
+        )),
+        ("ai", "Automatisation IA", 2, (
+            "ذكاء", "أتمتة", "تلقائي", "شات", "بوت", "بيانات", "تحليل", "ocr", "قراءة فواتير",
+            "ia", "ai", "automat", "chatbot", "bot", "csv", "data", "workflow", "scraping", "ml", "python", "fastapi"
+        )),
+        ("assistance", "Assistance informatique", 2, (
+            "مساعدة", "دعم تقني", "مشكلة", "عطل", "تدريب", "شرح", "برنامج", "حاسوب", "كمبيوتر", "تثبيت",
+            "assistance", "dépannage", "bug", "erreur", "formation", "logiciel", "ordinateur",
+            "troubleshoot", "install", "training", "excel"
+        )),
+        ("devis", "Devis et facturation", 2, (
+            "سعر", "أسعار", "تكلفة", "ميزانية", "خصم", "تخفيض", "عرض سعر", "دفعة", "عربون", "دفع", "فاتورة", "فواتير", "يورو", "€",
+            "prix", "tarif", "devis", "facture", "acompte", "paiement", "réduction", "remise", "budget",
+            "price", "cost", "quote", "invoice", "discount", "payment"
+        )),
+        ("web", "Web", 2, (
+            "موقع", "صفحة", "صفحات", "تصميم", "لون", "ألوان", "متجر", "منتجات", "ألبسة", "ملابس", "نطاق", "دومين", "استضافة",
+            "هاتف", "موبايل", "لوجو", "شعار", "تطبيق", "أندرويد", "آيفون", "ويدجت",
+            "site", "page", "design", "couleur", "boutique", "shop", "portfolio", "domaine", "hébergement",
+            "seo", "mobile", "logo", "app", "android", "ios", "widget", "website", "color", "store", "vitrine", "e-commerce"
+        )),
+        ("commercial", "Commercial et marketing", 2, (
+            "موعد", "مكالمة", "اتصال", "اجتماع", "فيديو", "زيارة",
+            "rdv", "rendez-vous", "appel", "visio", "réunion", "call", "meeting", "schedule"
+        )),
+    ]
+
+    best_role = None
+    best_label = None
+    best_score = 0
+    for role_key, label, weight, keywords in rules:
+        hits = sum(1 for k in keywords if k in blob)
+        if hits > 0:
+            score = hits * weight
+            if score > best_score:
+                best_score = score
+                best_role = role_key
+                best_label = label
+
+    if best_role:
+        if not for_reply and best_role == "commercial":
+            return "devis", "Devis et facturation"
+        return best_role, best_label
 
     if for_reply:
-        if any(k in blob for k in fiscal_kw):
-            return "fiscal", "Gestion et fiscalité"
-        if any(k in blob for k in pricing_kw):
-            return "devis", "Devis et facturation"
-        if any(k in blob for k in ai_kw):
-            return "ai", "Automatisation IA"
-        if any(k in blob for k in assist_kw):
-            return "assistance", "Assistance informatique"
-        if any(k in blob for k in web_kw):
-            return "web", "Web"
         return "commercial", "Commercial et marketing"
-
-    # For new website devis: pick technical specialist first
-    if any(k in blob for k in ai_kw):
-        return "ai", "Automatisation IA"
-    if any(k in blob for k in assist_kw):
-        return "assistance", "Assistance informatique"
-    if any(k in blob for k in web_kw):
-        return "web", "Web"
     return "devis", "Devis et facturation"
 
 
@@ -893,8 +900,9 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
                 if not is_reply_thread:
                     continue
 
-                _, lang_label = detect_client_language(body + " " + subject, "fr")
-                role_key, spec_label = classify_specialist(body + " " + subject, for_reply=True)
+                _, lang_label = detect_client_language(body, "fr")
+                # Classify strictly from the client's reply BODY (never polluted by old Subject words!)
+                role_key, spec_label = classify_specialist(body, for_reply=True)
                 target_agent = roster.get(role_key) or roster.get("commercial") or roster.get("devis")
                 if not target_agent:
                     continue
