@@ -140,8 +140,9 @@ def classify_specialist(text: str, service: str = "", for_reply: bool = False) -
         "تدريب", "ordinateur", "حاسوب", "excel", "organisation de fichiers"
     )
     fiscal_kw = (
-        "siret", "siren", "tva", "urssaf", "ضريبة", "rgpd", "gdpr", "contrat",
-        "عقد", "mentions légales", "juridique", "قانوني"
+        "siret", "siren", "tva", "urssaf", "ضريبة", "rgpd", "gdpr",
+        "contrat", "contrats", "contract", "contracts", "عقد", "عقود", "العقود", "العقد",
+        "mentions légales", "juridique", "قانوني"
     )
     pricing_kw = (
         "prix", "tarif", "devis", "facture", "acompte", "paiement", "réduction", "remise",
@@ -804,7 +805,30 @@ def extract_clean_email_body(msg) -> str:
     return "\n".join(clean_lines).strip()[:3000]
 
 
-def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster: dict) -> int:
+def build_ref_history_summary(pc_url: str, pc_key: str, ref: str, issues: list) -> str:
+    """Gather previous quotes & prices for the same YE-... reference so agents spot price discrepancies."""
+    if not ref:
+        return ""
+    ref_code = ref.replace("REPLY-", "")
+    matches = []
+    price_re = re.compile(r"\d[\d\s.,]*\s?€")
+    for iss in issues:
+        t = iss.get("title") or ""
+        if ref_code not in t:
+            continue
+        iid = iss.get("id")
+        if not iid:
+            continue
+        comment = get_latest_agent_comment(pc_url, iid, pc_key)
+        prices = sorted(set(m.strip() for m in price_re.findall(comment)))[:8]
+        price_str = ", ".join(prices) if prices else "—"
+        matches.append(f"- **{iss.get('identifier') or ''} {t}** (`{iss.get('status')}`) — Prix mentionnés : {price_str}")
+    if not matches:
+        return ""
+    return "\n".join(matches[:6])
+
+
+def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster: dict, issues: list) -> int:
     smtp_user = os.environ.get("SMTP_USER", "").strip()
     smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").replace(" ", "").strip()
     if not smtp_user or not smtp_pass:
@@ -828,11 +852,13 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
         with imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=15) as imap:
             imap.login(smtp_user, smtp_pass)
             imap.select("INBOX")
-            status, data = imap.search(None, "UNSEEN")
+            # Check recent messages (even if already read on phone), deduplicated by Message-ID
+            since_date = time.strftime("%d-%b-%Y", time.gmtime(time.time() - 86400 * 2))
+            status, data = imap.search(None, "SINCE", since_date)
             if status != "OK" or not data or not data[0]:
                 return 0
 
-            msg_nums = data[0].split()[-10:]  # Check up to 10 newest unread emails
+            msg_nums = data[0].split()[-15:]  # Check up to 15 newest emails from last 48h
             for num in msg_nums:
                 st, raw_data = imap.fetch(num, "(BODY.PEEK[])")
                 if st != "OK" or not raw_data or not isinstance(raw_data[0], tuple):
@@ -874,14 +900,17 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
                     continue
 
                 m_ref = re.search(r"YE-\d{8}-[A-Z0-9]+", subject + " " + body)
-                tag = f"REPLY-{m_ref.group(0).split('-')[-1]}" if m_ref else f"REPLY-{hex(abs(hash(msg_id)))[2:8].upper()}"
+                full_ref = m_ref.group(0) if m_ref else ""
+                tag = f"REPLY-{full_ref.split('-')[-1]}" if full_ref else f"REPLY-{hex(abs(hash(msg_id)))[2:8].upper()}"
                 sender_label = from_name.strip() or from_email.split("@")[0]
+                history_md = build_ref_history_summary(pc_url, pc_key, full_ref, issues)
 
                 desc = "\n".join([
                     f"## Réponse e-mail reçue du client (`{tag}`)",
                     "",
                     f"- **Client:** {sender_label}",
                     f"- **Email:** {from_email}",
+                    f"- **Reference:** {full_ref or tag}",
                     f"- **Original Subject:** {subject}",
                     f"- **Original-Message-ID:** {msg_id}",
                     f"- **Preferred Language:** {lang_label}",
@@ -890,11 +919,14 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
                     "### Message du client",
                     body,
                     "",
+                    "### Historique du dossier & prix précédemment proposés",
+                    history_md or "(Aucun historique précédent trouvé)",
+                    "",
                     "---",
-                    f"### Instructions pour {spec_label}",
-                    "1. Analyse précisément ce que demande ou répond le client.",
-                    "2. Apporte la réponse métier/technique complète (ajustement de devis, détail technique, délai ou réponse claire).",
-                    "3. Clôture en **done** — **Commercial et marketing** rédigera automatiquement l'e-mail HTML final dans la langue du client avec le logo YE Creation et attendra la validation d'Ahmed Yahya (`موافق` / `APPROUVÉ`) avant tout envoi.",
+                    f"### Instructions obligatoires pour {spec_label}",
+                    "1. **🚨 CONTRÔLE STRICT DU PRIX** : Compare tout montant mentionné par le client avec les prix précédemment proposés dans l'historique ci-dessus. Si le prix cité par le client est **INFÉRIEUR ou DIFFÉRENT** de notre dernier devis, affiche en tout premier lieu une alerte très visible **`🚨 ALERTE ÉCART DE PRIX`** pour Ahmed Yahya (Client dit X € vs Notre devis Y €) et propose deux options (accepter ou rappeler poliment le tarif convenu).",
+                    "2. **📄 SI LE CLIENT DEMANDE UN CONTRAT (`عقد` / `عقود` / `contrat`)** : Rédige **intégralement** le **Contrat de prestation de services (BROUILLON)** (Parties + SIRET 134 124 387 00017, Objet, Prix & acompte 30 %, Délais, Propriété intellectuelle, RGPD, Signatures) directement dans ta réponse — ne te contente jamais de dire qu'un contrat est prêt sans le rédiger !",
+                    "3. Clôture en **done** — **Commercial et marketing** rédigera automatiquement l'e-mail HTML final dans la langue du client et attendra la validation d'Ahmed Yahya (`موافق` / `APPROUVÉ`) avant tout envoi.",
                 ])
 
                 _, created = http_json(
@@ -981,11 +1013,13 @@ def sync_once() -> int:
         http_json(del_url, method="DELETE", headers=inbox_headers)
         synced += 1
 
-    # Step 2: Poll Gmail IMAP for client replies -> Route to right Specialist Agent
-    replied = poll_gmail_client_replies(pc_url, pc_company, pc_key, roster)
-
-    # Fetch company issues once for all autonomous handoffs & approvals
+    # Fetch company issues first so Gmail reply routing has full quote/price history
     issues = get_all_issues(pc_url, pc_company, pc_key)
+
+    # Step 2: Poll Gmail IMAP for client replies -> Route to right Specialist Agent (with price history)
+    replied = poll_gmail_client_replies(pc_url, pc_company, pc_key, roster, issues)
+    if replied:
+        issues = get_all_issues(pc_url, pc_company, pc_key)
 
     # Step 3: Technical Specialist done -> Devis et facturation
     to_devis = handoff_technical_to_devis(pc_url, pc_company, pc_key, roster, issues)
