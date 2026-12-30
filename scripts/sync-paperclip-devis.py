@@ -16,6 +16,7 @@ Usage:
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -115,11 +116,107 @@ def build_issue_markdown(devis: dict) -> str:
         devis.get("message", "—"),
         "",
         "---",
-        "### Agent Instructions",
-        f"1. Analyse the client's request and summarize the concrete scope & deliverables.",
-        f"2. List 2–4 short clarifying questions if anything is missing.",
-        f"3. Draft a clear, friendly reply email + estimated timeline & quote structure in **{lang_label}** ready for Ahmed Yahya to review and send.",
+        "### Agent Instructions (Devis et facturation)",
+        "1. Analyse the client's request and summarize the concrete scope, deliverables, exclusions, and timeline.",
+        "2. Prepare a complete **BROUILLON (draft)** quote structure (lots, estimated hours/days, deposit & payment terms, legal EI info).",
+        "3. List 2–4 short clarifying questions if anything is missing.",
+        f"4. Once finished, mark this issue **done** — our **Secrétaire** agent will automatically pick up your draft quote to prepare the client email in **{lang_label}** and wait for Ahmed Yahya's explicit approval before sending.",
     ])
+
+
+def handoff_completed_devis_to_secretaire(pc_url: str, pc_company: str, pc_key: str, secretaire_id: str) -> int:
+    if not secretaire_id:
+        return 0
+
+    _, issues = http_json(
+        f"{pc_url}/api/companies/{pc_company}/issues",
+        method="GET",
+        headers=paperclip_headers(pc_key),
+    )
+    if isinstance(issues, dict):
+        issues = issues.get("issues") or issues.get("items") or issues.get("data") or []
+
+    existing_email_refs = set()
+    ref_pattern = re.compile(r"YE-\d{8}-[A-Z0-9]+")
+
+    for iss in issues:
+        title = iss.get("title") or ""
+        if title.startswith("[Email à valider]"):
+            m = ref_pattern.search(title)
+            if m:
+                existing_email_refs.add(m.group(0))
+
+    handed_off = 0
+    for iss in issues:
+        title = iss.get("title") or ""
+        if not title.startswith("[Devis ") or iss.get("status") != "done":
+            continue
+        m = ref_pattern.search(title)
+        if not m:
+            continue
+        ref = m.group(0)
+        if ref in existing_email_refs:
+            continue
+
+        issue_id = iss.get("id")
+        if not issue_id:
+            continue
+
+        # Fetch Devis et facturation's draft quote comment
+        _, comments = http_json(
+            f"{pc_url}/api/issues/{issue_id}/comments",
+            method="GET",
+            headers=paperclip_headers(pc_key),
+        )
+        if isinstance(comments, dict):
+            comments = comments.get("comments") or comments.get("items") or []
+
+        devis_draft = ""
+        for c in reversed(comments):
+            if c.get("authorAgentId") and (c.get("body") or "").strip():
+                devis_draft = c.get("body").strip()
+                break
+
+        if not devis_draft:
+            continue
+
+        client_part = title.split("—", 1)[-1].strip() if "—" in title else "Client"
+        email_desc = "\n".join([
+            f"## Préparation d'e-mail client — EN ATTENTE DE VALIDATION (`{ref}`)",
+            "",
+            f"Le devis **BROUILLON** a été préparé par **Devis et facturation** (Issue source : `{issue_id}`).",
+            "",
+            "### Demande initiale du client",
+            (iss.get("description") or "—")[:1800],
+            "",
+            "---",
+            "### Devis BROUILLON préparé par Devis et facturation",
+            devis_draft[:4500],
+            "",
+            "---",
+            "### Instructions pour Secrétaire",
+            "1. Rédige un **e-mail client prêt à envoyer** (Objet + Corps clair et courtois) dans la langue préférée du client, résumant le devis et les éventuelles questions de clarification.",
+            "2. Indique clairement le destinataire (`À : <email du client>`), l'objet et la pièce/résumé à joindre.",
+            "3. **NE PAS ENVOYER L'E-MAIL.** Termine explicitement par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI` afin qu'Ahmed Yahya puisse relire et approuver avant tout envoi.",
+        ])
+
+        _, created = http_json(
+            f"{pc_url}/api/companies/{pc_company}/issues",
+            method="POST",
+            headers=paperclip_headers(pc_key),
+            payload={
+                "title": f"[Email à valider] {ref} — {client_part}",
+                "description": email_desc,
+                "status": "todo",
+                "assigneeAgentId": secretaire_id,
+            },
+        )
+        new_id = created.get("id") or "created"
+        existing_email_refs.add(ref)
+        handed_off += 1
+        print(f"[OK] Handed off completed devis {ref} -> Secrétaire Issue {new_id}")
+
+    return handed_off
 
 
 def sync_once() -> int:
@@ -129,8 +226,8 @@ def sync_once() -> int:
     pc_key = os.environ.get("PAPERCLIP_API_KEY", "").strip()
     pc_company = os.environ.get("PAPERCLIP_COMPANY_ID", "").strip()
     pc_agent = os.environ.get("PAPERCLIP_AGENT_ID", "").strip()
+    pc_secretaire = os.environ.get("PAPERCLIP_SECRETAIRE_AGENT_ID", "").strip()
     pc_project = os.environ.get("PAPERCLIP_PROJECT_ID", "").strip()
-    trigger_hb = os.environ.get("PAPERCLIP_TRIGGER_HEARTBEAT", "true").lower() in ("1", "true", "yes")
 
     if not sync_secret:
         raise RuntimeError("Missing DEVIS_SYNC_SECRET in .env.paperclip")
@@ -140,8 +237,6 @@ def sync_once() -> int:
     inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
     _, inbox_data = http_json(inbox_url, method="GET", headers=inbox_headers)
     items = inbox_data.get("items") or []
-    if not items:
-        return 0
 
     synced = 0
     for entry in items:
@@ -199,7 +294,9 @@ def sync_once() -> int:
         http_json(del_url, method="DELETE", headers=inbox_headers)
         synced += 1
 
-    return synced
+    # Step 2: Auto-handoff any completed Devis draft to Secrétaire for email drafting & approval
+    handed = handoff_completed_devis_to_secretaire(pc_url, pc_company, pc_key, pc_secretaire)
+    return synced + handed
 
 
 def main() -> None:
