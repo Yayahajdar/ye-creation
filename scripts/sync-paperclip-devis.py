@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""
+YE Creation — Cloud Devis Inbox -> Local Paperclip AI Agent Sync Bridge
+Zero external dependencies (Python 3 standard library only).
+
+Usage:
+  1. Copy .env.paperclip.example to .env.paperclip and fill in your values.
+  2. Discover your local Paperclip Company ID & Agent IDs:
+       python3 scripts/sync-paperclip-devis.py --discover
+  3. Run once:
+       python3 scripts/sync-paperclip-devis.py
+  4. Run continuously (polls every 30s):
+       python3 scripts/sync-paperclip-devis.py --watch --interval 30
+"""
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+
+def load_env_file(env_path: Path) -> None:
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = val
+
+
+def http_json(url: str, method: str = "GET", headers=None, payload=None, timeout: int = 20):
+    req_headers = {"Accept": "application/json"}
+    if headers:
+        req_headers.update(headers)
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        req_headers["Content-Type"] = "application/json"
+
+    req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8")
+            return resp.status, (json.loads(raw) if raw.strip() else {})
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"HTTP {exc.code} on {method} {url}: {err_body}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Connection failed on {method} {url}: {exc.reason}") from exc
+
+
+def paperclip_headers(api_key: str) -> dict:
+    headers = {}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    return headers
+
+
+def discover_paperclip(base_url: str, api_key: str) -> None:
+    base = base_url.rstrip("/")
+    print(f"Checking local Paperclip at {base} ...")
+    _, companies = http_json(f"{base}/api/companies", headers=paperclip_headers(api_key))
+    if isinstance(companies, dict):
+        companies = companies.get("companies") or companies.get("items") or companies.get("data") or []
+    if not companies:
+        print("No companies found. Make sure Paperclip is running and PAPERCLIP_API_KEY is valid (if auth is enabled).")
+        return
+
+    for comp in companies:
+        cid = comp.get("id") or comp.get("companyId")
+        cname = comp.get("name") or "(unnamed)"
+        print(f"\nCompany: {cname}\n  PAPERCLIP_COMPANY_ID={cid}")
+        try:
+            _, agents = http_json(f"{base}/api/companies/{cid}/agents", headers=paperclip_headers(api_key))
+            if isinstance(agents, dict):
+                agents = agents.get("agents") or agents.get("items") or agents.get("data") or []
+            for ag in agents:
+                aid = ag.get("id")
+                aname = ag.get("name") or "(unnamed)"
+                arole = ag.get("role") or ag.get("title") or ""
+                print(f"  - Agent: {aname} ({arole}) -> PAPERCLIP_AGENT_ID={aid}")
+        except Exception as exc:
+            print(f"  (Could not list agents: {exc})")
+
+
+def build_issue_markdown(devis: dict) -> str:
+    lang_map = {"fr": "French (fr)", "ar": "Arabic (ar)", "en": "English (en)"}
+    lang_label = lang_map.get(devis.get("lang", "fr"), devis.get("lang", "fr"))
+    return "\n".join([
+        f"## Incoming Devis Request (`{devis.get('id', 'N/A')}`)",
+        "",
+        f"- **Client:** {devis.get('name', '—')}",
+        f"- **Email:** {devis.get('email', '—')}",
+        f"- **Profile:** {devis.get('profile', '—')}",
+        f"- **Requested Service:** {devis.get('service', '—')}",
+        f"- **Timeline:** {devis.get('timeline', '—')}",
+        f"- **Preferred Language:** {lang_label}",
+        f"- **Country:** {devis.get('country') or '—'}",
+        f"- **Submitted At:** {devis.get('createdAt', '—')}",
+        "",
+        "### Client Message",
+        devis.get("message", "—"),
+        "",
+        "---",
+        "### Agent Instructions",
+        f"1. Analyse the client's request and summarize the concrete scope & deliverables.",
+        f"2. List 2–4 short clarifying questions if anything is missing.",
+        f"3. Draft a clear, friendly reply email + estimated timeline & quote structure in **{lang_label}** ready for Ahmed Yahya to review and send.",
+    ])
+
+
+def sync_once() -> int:
+    inbox_url = os.environ.get("DEVIS_INBOX_URL", "https://ye-creation.netlify.app/api/devis").rstrip("/")
+    sync_secret = os.environ.get("DEVIS_SYNC_SECRET", "").strip()
+    pc_url = os.environ.get("PAPERCLIP_URL", "http://localhost:3100").rstrip("/")
+    pc_key = os.environ.get("PAPERCLIP_API_KEY", "").strip()
+    pc_company = os.environ.get("PAPERCLIP_COMPANY_ID", "").strip()
+    pc_agent = os.environ.get("PAPERCLIP_AGENT_ID", "").strip()
+    pc_project = os.environ.get("PAPERCLIP_PROJECT_ID", "").strip()
+    trigger_hb = os.environ.get("PAPERCLIP_TRIGGER_HEARTBEAT", "true").lower() in ("1", "true", "yes")
+
+    if not sync_secret:
+        raise RuntimeError("Missing DEVIS_SYNC_SECRET in .env.paperclip")
+    if not pc_company:
+        raise RuntimeError("Missing PAPERCLIP_COMPANY_ID in .env.paperclip (run with --discover first)")
+
+    inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
+    _, inbox_data = http_json(inbox_url, method="GET", headers=inbox_headers)
+    items = inbox_data.get("items") or []
+    if not items:
+        return 0
+
+    synced = 0
+    for entry in items:
+        blob_key = entry.get("key")
+        devis = entry.get("data") or {}
+        if not blob_key:
+            continue
+
+        issue_payload = {
+            "title": f"[Devis {devis.get('id', '')}] {devis.get('service', 'Projet')} — {devis.get('name', 'Client')}".strip(),
+            "description": build_issue_markdown(devis),
+            "status": "todo",
+        }
+        if pc_agent:
+            issue_payload["assigneeAgentId"] = pc_agent
+        if pc_project:
+            issue_payload["projectId"] = pc_project
+
+        _, created = http_json(
+            f"{pc_url}/api/companies/{pc_company}/issues",
+            method="POST",
+            headers=paperclip_headers(pc_key),
+            payload=issue_payload,
+        )
+        issue_id = created.get("id") or created.get("issue", {}).get("id") or "created"
+        print(f"[OK] Synced {devis.get('id')} ({devis.get('name')}) -> Paperclip Issue {issue_id}")
+
+        # Delete from cloud pending queue only after Paperclip confirms creation
+        del_url = f"{inbox_url}?key={urllib.parse.quote(blob_key, safe='')}"
+        http_json(del_url, method="DELETE", headers=inbox_headers)
+        synced += 1
+
+    if synced > 0 and pc_agent and trigger_hb:
+        try:
+            http_json(
+                f"{pc_url}/api/agents/{pc_agent}/heartbeats",
+                method="POST",
+                headers=paperclip_headers(pc_key),
+                payload={"reason": f"New devis request synced ({synced})"},
+            )
+            print(f"[OK] Woke up Paperclip agent {pc_agent}")
+        except Exception as exc:
+            print(f"[WARN] Issue created, but agent wake skipped: {exc}")
+
+    return synced
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Sync YE Creation cloud devis inbox to local Paperclip")
+    parser.add_argument("--discover", action="store_true", help="List local Paperclip companies and agents")
+    parser.add_argument("--watch", action="store_true", help="Continuously poll for new devis submissions")
+    parser.add_argument("--interval", type=int, default=30, help="Polling interval in seconds (default: 30)")
+    parser.add_argument("--env", type=str, default="", help="Optional path to .env.paperclip")
+    args = parser.parse_args()
+
+    repo_root = Path(__file__).resolve().parent.parent
+    env_candidates = [Path(args.env)] if args.env else [
+        repo_root / ".env.paperclip",
+        Path.cwd() / ".env.paperclip",
+    ]
+    for candidate in env_candidates:
+        load_env_file(candidate)
+
+    if args.discover:
+        discover_paperclip(
+            os.environ.get("PAPERCLIP_URL", "http://localhost:3100"),
+            os.environ.get("PAPERCLIP_API_KEY", ""),
+        )
+        return
+
+    if not args.watch:
+        count = sync_once()
+        print(f"Done. Synced {count} new devis request(s).")
+        return
+
+    print(f"Watching cloud devis inbox every {args.interval}s -> {os.environ.get('PAPERCLIP_URL', 'http://localhost:3100')} (Ctrl+C to stop)")
+    while True:
+        try:
+            count = sync_once()
+            if count:
+                print(f"Synced {count} new devis request(s).")
+        except Exception as exc:
+            print(f"[WARN] Sync tick failed: {exc}", file=sys.stderr)
+        time.sleep(max(5, args.interval))
+
+
+if __name__ == "__main__":
+    main()

@@ -296,7 +296,9 @@ window.YE_I18N = {
       rgpdLabel: "J'accepte que ces informations soient utilisées uniquement pour répondre à ma demande, conformément à la politique de confidentialité (RGPD). Aucune donnée n'est cédée à des tiers.",
       rgpdError: "Veuillez cocher la case de consentement RGPD avant d'envoyer.",
       submitBtn: "Envoyer ma demande",
+      sendingBtn: "Envoi en cours...",
       copyBtn: "Copier le message",
+      sentSuccess: "Demande bien reçue ! Je reviens vers vous sous 24h ouvrées.",
       successMsg: "Votre message est prêt. Envoyez-le depuis votre application de messagerie.",
       profileLbl: "Vous êtes…",
       profileOpts: [
@@ -657,7 +659,9 @@ window.YE_I18N = {
       rgpdLabel: "أوافق على استخدام هذه البيانات فقط للرد على طلبي وفق سياسة الخصوصية (RGPD)، دون مشاركتها مع أي طرف ثالث.",
       rgpdError: "يرجى تحديد مربع الموافقة على سياسة الخصوصية (RGPD) قبل الإرسال.",
       submitBtn: "إرسال الطلب",
+      sendingBtn: "جارٍ الإرسال...",
       copyBtn: "نسخ الرسالة",
+      sentSuccess: "تم استلام طلبك بنجاح! سأرد عليك خلال 24 ساعة عمل.",
       successMsg: "رسالتك جاهزة. أكمل إرسالها من تطبيق البريد الإلكتروني.",
       profileLbl: "من يطلب الخدمة؟",
       profileOpts: [
@@ -1018,7 +1022,9 @@ window.YE_I18N = {
       rgpdLabel: "I agree that this information will be used solely to respond to my inquiry in accordance with the Privacy Policy (GDPR). No data is shared with third parties.",
       rgpdError: "Please check the GDPR consent box before submitting.",
       submitBtn: "Send Inquiry",
+      sendingBtn: "Sending...",
       copyBtn: "Copy Message",
+      sentSuccess: "Request received! I will reply within 24 business hours.",
       successMsg: "Your message is ready. Send it from your email app.",
       profileLbl: "Who is this for?",
       profileOpts: [

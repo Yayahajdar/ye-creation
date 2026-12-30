@@ -1,0 +1,10 @@
+{
+  "name": "ye-creation-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YE Creation portfolio & Paperclip devis cloud inbox",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.2",
+    "@netlify/functions": "^3.1.0"
+  }
+}

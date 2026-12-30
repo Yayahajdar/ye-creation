@@ -2418,38 +2418,99 @@
       return [`[YE Creation — ${labels.briefTitle}]`, ...lines].join("\n");
     }
 
+    const DEVIS_API_URL =
+      window.location.hostname === "ye-creation.netlify.app"
+        ? "/api/devis"
+        : "https://ye-creation.netlify.app/api/devis";
+
+    function openMailFallback(brief, service) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(brief).catch(() => {});
+      }
+      const subject = encodeURIComponent(`YE Creation — ${service}`);
+      const body = encodeURIComponent(brief);
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ayhdoct@gmail.com&su=${subject}&body=${body}`;
+      const gmailLabel =
+        currentLang === "ar"
+          ? "أو افتح الرسالة مباشرة في Gmail ↗"
+          : currentLang === "en"
+          ? "Or open directly in Gmail Web ↗"
+          : "Ou ouvrir directement dans Gmail Web ↗";
+      if (feedback) {
+        feedback.innerHTML =
+          `<div>✔ ${window.YE_I18N[currentLang].contact.successMsg}</div>` +
+          `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="form-feedback-link">${gmailLabel}</a>`;
+        feedback.classList.add("visible");
+      }
+      window.location.href = `mailto:ayhdoct@gmail.com?subject=${subject}&body=${body}`;
+    }
+
     if (form) {
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const cCopy = window.YE_I18N[currentLang].contact;
         const consent = document.getElementById("f-rgpd-consent");
         if (consent && !consent.checked) {
           if (feedback) {
-            feedback.textContent = window.YE_I18N[currentLang].contact.rgpdError;
+            feedback.textContent = cCopy.rgpdError;
             feedback.classList.add("visible");
           }
           return;
         }
+
         const brief = buildProjectBrief();
-        const service = getVal("f-service", window.YE_I18N[currentLang].contact.briefTitle);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(brief).catch(() => {});
+        const service = getVal("f-service", cCopy.briefTitle);
+        const submitBtn = document.getElementById("f-submit-btn");
+        const prevBtnText = submitBtn ? submitBtn.textContent : "";
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = cCopy.sendingBtn || prevBtnText;
         }
-        const subject = encodeURIComponent(`YE Creation — ${service}`);
-        const body = encodeURIComponent(brief);
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ayhdoct@gmail.com&su=${subject}&body=${body}`;
-        const gmailLabel =
-          currentLang === "ar"
-            ? "أو افتح الرسالة مباشرة في Gmail ↗"
-            : currentLang === "en"
-            ? "Or open directly in Gmail Web ↗"
-            : "Ou ouvrir directement dans Gmail Web ↗";
-        if (feedback) {
-          feedback.innerHTML =
-            `<div>✔ ${window.YE_I18N[currentLang].contact.successMsg}</div>` +
-            `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="form-feedback-link">${gmailLabel}</a>`;
-          feedback.classList.add("visible");
+
+        const payload = {
+          name: getVal("f-name", "").trim(),
+          email: getVal("f-email", "").trim(),
+          profile: getVal("f-profile", "").trim(),
+          service: service.trim(),
+          timeline: getVal("f-timeline", "").trim(),
+          message: getVal("f-msg", "").trim(),
+          lang: currentLang,
+          rgpdConsent: true,
+          website: getVal("f-website", "").trim()
+        };
+
+        try {
+          const res = await fetch(DEVIS_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data || !data.ok) {
+            throw new Error((data && data.error) || "Submit failed");
+          }
+
+          const refLabel =
+            currentLang === "ar"
+              ? "المرجع"
+              : currentLang === "en"
+              ? "Ref."
+              : "Réf.";
+          const refText = data.id ? ` (${refLabel} ${data.id})` : "";
+          if (feedback) {
+            feedback.textContent = `✔ ${cCopy.sentSuccess || cCopy.successMsg}${refText}`;
+            feedback.classList.add("visible");
+          }
+          form.reset();
+        } catch (_) {
+          openMailFallback(brief, service);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = cCopy.submitBtn || prevBtnText;
+          }
         }
-        window.location.href = `mailto:ayhdoct@gmail.com?subject=${subject}&body=${body}`;
       });
     }
 
