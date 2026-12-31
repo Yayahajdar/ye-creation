@@ -494,9 +494,20 @@ def handoff_completed_work_to_commercial(
                 "",
             ]
 
+        m_exact_msg = re.search(r"###\s*(?:Message du client|Client Message)\s*\n+(.+?)(?:\n###|\n---|\Z)", src_desc, re.DOTALL | re.IGNORECASE)
+        exact_msg_lines = []
+        if m_exact_msg:
+            exact_msg = m_exact_msg.group(1).strip()[:800]
+            exact_msg_lines = [
+                "### 💬 Message EXACT du client (LIS CECI EN PREMIER et réponds directement à cette demande !)",
+                f"> {exact_msg}",
+                "",
+            ]
+
         email_desc = "\n".join([
             header_title,
             "",
+            *exact_msg_lines,
             *client_header_lines,
             "### Contexte & informations du client",
             src_desc[:2000],
