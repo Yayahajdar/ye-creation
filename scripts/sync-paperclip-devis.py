@@ -837,28 +837,71 @@ def publish_email_previews(
         if isinstance(comments, dict):
             comments = comments.get("comments") or comments.get("items") or []
 
-        if any("/preview/" in (c.get("body") or "") for c in comments):
-            continue
-
+        comments_sorted = sorted(comments, key=lambda c: c.get("createdAt") or "")
+        approval_words = (
+            "موافق", "ارسل", "أرسل", "إرسال", "اعتمد",
+            "approuvé", "approuve", "approve", "approved", "envoyer", "send",
+        )
+        last_agent_ts = ""
+        last_human_edit_ts = ""
+        last_preview_ts = ""
+        last_html_ts = ""
         html_code = ""
         meta_to = ""
         meta_subj = ""
         draft_comment_body = ""
-        for c in reversed(comments):
-            body = ZW_RE.sub("", c.get("body") or "")
-            m_html = html_block_re.search(body)
-            if m_html:
-                draft_comment_body = body
-                html_code = m_html.group(1).strip()
-                mt = to_re.search(body)
-                ms = subj_re.search(body)
-                raw_to = mt.group(1).strip().strip("*` ") if mt else ""
-                me = EMAIL_RE.search(raw_to)
-                meta_to = me.group(0) if me else raw_to
-                meta_subj = ms.group(1).strip().strip("*` ") if ms else title
-                break
 
-        if not html_code:
+        for c in comments_sorted:
+            ts = c.get("createdAt") or ""
+            raw_body = c.get("body") or ""
+            body = ZW_RE.sub("", raw_body)
+            if "/preview/" in body:
+                last_preview_ts = ts
+                continue
+            if "EMAIL_SENT_OK" in body:
+                continue
+            if c.get("authorAgentId"):
+                last_agent_ts = ts
+                m_html = html_block_re.search(body)
+                if m_html:
+                    last_html_ts = ts
+                    draft_comment_body = body
+                    html_code = m_html.group(1).strip()
+                    mt = to_re.search(body)
+                    ms = subj_re.search(body)
+                    raw_to = mt.group(1).strip().strip("*` ") if mt else ""
+                    me = EMAIL_RE.search(raw_to)
+                    meta_to = me.group(0) if me else raw_to
+                    meta_subj = ms.group(1).strip().strip("*` ") if ms else title
+            else:
+                txt_low = body.strip().lower()
+                is_pure_approval = any(w in txt_low for w in approval_words) and len(txt_low) <= 140
+                if txt_low and not is_pure_approval:
+                    last_human_edit_ts = ts
+
+        # If Ahmed Yahya wrote an edit instruction (e.g. "اعرض عليه ١٠٠٠ يورو"), wake Commercial et marketing immediately!
+        if last_human_edit_ts and last_human_edit_ts > last_agent_ts:
+            comm_id = (roster or {}).get("commercial") or iss.get("assigneeAgentId")
+            if comm_id:
+                try:
+                    http_json(
+                        f"{pc_url}/api/issues/{iid}",
+                        method="PATCH",
+                        headers=paperclip_headers(pc_key),
+                        payload={"status": "todo", "assigneeAgentId": comm_id},
+                    )
+                    http_json(
+                        f"{pc_url}/api/agents/{comm_id}/wakeup",
+                        method="POST",
+                        headers=paperclip_headers(pc_key),
+                        payload={"reason": "issue_comment", "payload": {"issueId": iid}},
+                    )
+                    print(f"[OK] Woke Commercial et marketing for human edit on {iss.get('identifier') or iid}")
+                except Exception as exc:
+                    print(f"[WARN] Could not wake Commercial for edit on {iid}: {exc}", file=sys.stderr)
+            continue
+
+        if not html_code or (last_preview_ts and last_html_ts <= last_preview_ts):
             continue
 
         m_ref = tag_re.search(title)
