@@ -562,6 +562,9 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
     )
     body = re.sub(r"<img[^>]*ye-creation-logo[^>]*>", "", body, flags=re.IGNORECASE)
     body = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", body, flags=re.IGNORECASE)
+    # Fail-safe: never allow hallucinated founder name variants
+    body = re.sub(r"يحيى\s+حيدر", "أحمد يحيى حاج درويش", body)
+    body = re.sub(r"\bYahya\s+Ha[iy]dar\b", "Ahmed Yahya HAJ DARWISH", body, flags=re.IGNORECASE)
 
     body = re.sub(
         r"<table\b[^>]*>",
