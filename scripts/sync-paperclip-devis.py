@@ -304,7 +304,7 @@ def handoff_technical_to_devis(pc_url: str, pc_company: str, pc_key: str, roster
     handed = 0
     for iss in issues:
         t = iss.get("title") or ""
-        if not t.startswith("[Analyse technique ") or iss.get("status") != "done":
+        if not t.startswith("[Analyse technique ") or iss.get("status") not in ("done", "in_review"):
             continue
         m = ref_re.search(t)
         if not m or m.group(0) in existing_devis_refs:
@@ -453,7 +453,7 @@ def handoff_completed_work_to_commercial(
     handed = 0
     for iss in issues:
         t = iss.get("title") or ""
-        if iss.get("status") != "done":
+        if iss.get("status") not in ("done", "in_review"):
             continue
         is_devis = t.startswith("[Devis ")
         is_reply = t.startswith("[Réponse client ")
