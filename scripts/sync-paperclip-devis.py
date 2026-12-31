@@ -1076,6 +1076,17 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
 
         # Check if user clicked the native 1-click "Approve" button in Paperclip Inbox!
         issue_approvals = approvals_by_issue.get(iid, [])
+        has_pending_approval = any(ap.get("status") == "pending" for ap in issue_approvals)
+        if has_pending_approval and iss.get("status") == "blocked":
+            try:
+                http_json(
+                    f"{pc_url}/api/issues/{iid}",
+                    method="PATCH",
+                    headers=paperclip_headers(pc_key),
+                    payload={"status": "in_review"},
+                )
+            except Exception:
+                pass
         for ap in issue_approvals:
             if ap.get("status") == "approved":
                 ap_ts = ap.get("decidedAt") or ap.get("updatedAt") or ap.get("createdAt") or ""
