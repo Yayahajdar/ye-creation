@@ -149,8 +149,10 @@ def classify_specialist(text: str, service: str = "", for_reply: bool = False) -
         )),
         ("devis", "Devis et facturation", 2, (
             "سعر", "أسعار", "تكلفة", "ميزانية", "خصم", "تخفيض", "عرض سعر", "دفعة", "عربون", "دفع", "فاتورة", "فواتير", "يورو", "€",
+            "موافق على العرض", "موافق", "أوافق", "ماذا افعل", "ماذا أفعل", "كيف نبدأ", "الخطوة التالية", "نبدأ العمل",
             "prix", "tarif", "devis", "facture", "acompte", "paiement", "réduction", "remise", "budget",
-            "price", "cost", "quote", "invoice", "discount", "payment"
+            "j'accepte", "je valide", "comment procéder", "prochaine étape",
+            "price", "cost", "quote", "invoice", "discount", "payment", "i accept", "next step", "what do i do"
         )),
         ("web", "Web", 2, (
             "موقع", "صفحة", "صفحات", "تصميم", "لون", "ألوان", "متجر", "منتجات", "ألبسة", "ملابس", "نطاق", "دومين", "استضافة",
@@ -506,9 +508,10 @@ def handoff_completed_work_to_commercial(
             "---",
             "### Instructions pour Commercial et marketing (E-mail client entrant — PAS de prospection)",
             "1. NE FAIS PAS de recherche web ni de prospection : le client et son adresse e-mail sont déjà ci-dessus.",
-            "2. **Langue obligatoire = langue du client** (vérifie `Preferred Language` ET la langue du message client : **Français**, **English**, ou **العربية**). Rédige 100 % de l'e-mail dans CETTE langue exacte.",
-            "3. Commence par l'en-tête (`À : <email>`, `Objet : <sans BROUILLON>`) + aperçu Markdown avec `![YE Creation](https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png)`, puis fournis le corps HTML propre dans un bloc ```` ```html ```` (sans `À:` ni `Objet:` ni `[BROUILLON]` dedans — le système applique automatiquement le cadre officiel YE Creation avec logo, prix sur une ligne, bouton CTA et signature SIRET).",
-            "4. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
+            "2. **Langue obligatoire = langue du client** (vérifie `Preferred Language` ET la langue du message client : **Français**, **English**, ou **العربية**). Rédige 100 % de l'e-mail **Y COMPRIS `Objet :`** dans CETTE langue exacte.",
+            "3. **FIDÉLITÉ STRICTE AU DOSSIER :** NE JAMAIS inventer de services supplémentaires non demandés (ex. ne jamais ajouter « Automatisation IA » sur un projet de site web !). Si le client a accepté l'offre et demande la suite (`ماذا افعل الان` / `next steps`), explique clairement les prochaines étapes concrètes (1. تأكيد العرض وتوقيع العقد، 2. دفع العربون 30 % بالمبلغ الدقيق، 3. إرسال المحتوى/البدء بالتنفيذ) sans inventer un nouveau tableau de prix.",
+            "4. Commence par l'en-tête (`À : <email>`, `Objet : <dans la langue du client, sans BROUILLON>`) + aperçu Markdown avec `![YE Creation](https://yayahajdar.github.io/ye-creation/assets/ye-creation-logo-light.png)`, puis fournis le corps HTML propre dans un bloc ```` ```html ```` (sans `À:` ni `Objet:` ni `[BROUILLON]` dedans — le système applique automatiquement le cadre officiel YE Creation avec logo, prix sur une ligne, bouton CTA et signature SIRET).",
+            "5. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
         ])
 
         issue_payload = {
