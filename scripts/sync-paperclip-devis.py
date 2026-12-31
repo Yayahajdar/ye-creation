@@ -25,6 +25,7 @@ import json
 import os
 import re
 import smtplib
+import subprocess
 import sys
 import time
 import urllib.error
@@ -647,8 +648,67 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
 </html>"""
 
 
+def send_approval_notifications(ref: str, to_addr: str, subject: str, preview_url: str, issue_ident: str = "") -> None:
+    """Send an instant macOS notification banner + Gmail alert (for iPhone & Mac) when an email awaits approval."""
+    # 1. Native macOS notification with sound
+    try:
+        safe_to = (to_addr or "العميل").replace('"', "'")
+        safe_ref = (ref or "YE").replace('"', "'")
+        script = (
+            f'display notification "إيميل جاهز إلى {safe_to} ({safe_ref}) — افتح Inbox في Paperclip للموافقة" '
+            f'with title "YE Creation — بانتظار موافقتك" sound name "Glass"'
+        )
+        subprocess.run(["osascript", "-e", script], check=False, timeout=5)
+    except Exception:
+        pass
+
+    # 2. Instant Gmail notification to admin inbox (pings iPhone + Mac immediately)
+    try:
+        admin_email = os.environ.get("NOTIFY_EMAIL", "").strip() or os.environ.get("SMTP_USER", "").strip()
+        smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").strip()
+        if not admin_email or not smtp_pass:
+            return
+        iphone_inbox = "https://mac-mini-de-yahya.tailad6adb.ts.net:3100/YCR/inbox"
+        mac_inbox = "http://localhost:3100/YCR/inbox"
+        task_path = f"/YCR/issues/{issue_ident}" if issue_ident else "/YCR/inbox"
+        iphone_task = f"https://mac-mini-de-yahya.tailad6adb.ts.net:3100{task_path}"
+        html_alert = f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<body style="margin:0;padding:20px;background:#f3f6fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;color:#0f172a;">
+  <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;">
+    <div style="height:5px;background:linear-gradient(90deg,#ff6400,#ff944d);"></div>
+    <div style="padding:22px 24px;text-align:right;line-height:1.7;">
+      <div style="font-size:12px;font-weight:700;color:#ea580c;margin-bottom:6px;">🔔 إشعار موافقة — YE Creation ({ref})</div>
+      <h2 style="margin:0 0 12px;font-size:18px;color:#0f172a;">إيميل جاهز للإرسال إلى {to_addr or 'العميل'}</h2>
+      <p style="margin:0 0 16px;font-size:14px;color:#475569;"><strong>الموضوع:</strong> {subject}</p>
+      <div style="margin:18px 0;">
+        <a href="{preview_url}" style="display:inline-block;padding:11px 18px;margin:0 0 10px 8px;border-radius:10px;background:#0f172a;color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;">👁️ معاينة الإيميل بالشعار</a>
+        <a href="{iphone_inbox}" style="display:inline-block;padding:11px 18px;margin:0 0 10px 8px;border-radius:10px;background:#ff6400;color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;">✅ افتح Inbox للموافقة (آيفون)</a>
+        <a href="{mac_inbox}" style="display:inline-block;padding:11px 18px;margin:0 0 10px 8px;border-radius:10px;background:#f1f5f9;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none;">💻 افتح Inbox (الكمبيوتر)</a>
+      </div>
+      <p style="margin:14px 0 0;font-size:12.5px;color:#64748b;">رابط المهمة المباشر: <a href="{iphone_task}" style="color:#ea580c;">{issue_ident or 'Paperclip'}</a> — اضغط <strong>Approve</strong> في Inbox أو اكتب <strong>موافق</strong> وسيُرسل الإيميل تلقائياً.</p>
+    </div>
+  </div>
+</body>
+</html>"""
+        send_smtp_html_email(
+            admin_email,
+            f"🔔 [بانتظار موافقتك] إيميل جاهز إلى {to_addr or 'العميل'} ({ref})",
+            html_alert,
+        )
+    except Exception as exc:
+        print(f"[WARN] Admin notification alert failed: {exc}", file=sys.stderr)
+
+
 def publish_email_previews(
-    pc_url: str, pc_company: str, pc_key: str, inbox_url: str, sync_secret: str, issues: list, approval_project_id: str = ""
+    pc_url: str,
+    pc_company: str,
+    pc_key: str,
+    inbox_url: str,
+    sync_secret: str,
+    issues: list,
+    approval_project_id: str = "",
+    roster: dict = None,
 ) -> int:
     if not sync_secret:
         return 0
@@ -746,8 +806,40 @@ def publish_email_previews(
                 headers=paperclip_headers(pc_key),
                 payload=patch_body,
             )
+            # Create a native Paperclip Board Approval so it lights up the top Inbox badge with a 1-click Approve button!
+            try:
+                comm_id = (roster or {}).get("commercial") or iss.get("assigneeAgentId")
+                http_json(
+                    f"{pc_url}/api/companies/{pc_company}/approvals",
+                    method="POST",
+                    headers=paperclip_headers(pc_key),
+                    payload={
+                        "type": "request_board_approval",
+                        "requestedByAgentId": comm_id,
+                        "issueIds": [iid],
+                        "payload": {
+                            "title": f"✉️ إرسال إيميل إلى {meta_to or 'العميل'} ({ref})",
+                            "summary": f"الموضوع: {clean_subj or meta_subj}\n👁️ معاينة بالشعار: {preview_url}\nاضغط Approve لإرسال الإيميل فوراً إلى العميل.",
+                            "previewUrl": preview_url,
+                            "to": meta_to,
+                            "subject": clean_subj or meta_subj,
+                            "issueId": iid,
+                        },
+                    },
+                )
+            except Exception as exc:
+                print(f"[WARN] Could not create Paperclip native approval for {ref}: {exc}", file=sys.stderr)
+
+            # Fire instant macOS desktop notification + Gmail alert (for iPhone & Mac)
+            send_approval_notifications(
+                ref=ref,
+                to_addr=meta_to,
+                subject=clean_subj or meta_subj,
+                preview_url=preview_url,
+                issue_ident=iss.get("identifier") or "",
+            )
             published += 1
-            print(f"[OK] Published live HTML preview for {ref} -> {preview_url}")
+            print(f"[OK] Published live HTML preview + Inbox approval + alert for {ref} -> {preview_url}")
 
     return published
 
@@ -797,6 +889,24 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
         "approuvé", "approuve", "approve", "approved", "envoyer", "send"
     )
     from_email = os.environ.get("SMTP_FROM_EMAIL", os.environ.get("SMTP_USER", "")).strip()
+
+    # Load Paperclip native approvals so clicking the 1-click "Approve" button in Inbox also triggers sending!
+    approvals_by_issue = {}
+    try:
+        _, approvals_list = http_json(
+            f"{pc_url}/api/companies/{pc_company}/approvals",
+            method="GET",
+            headers=paperclip_headers(pc_key),
+        )
+        if isinstance(approvals_list, dict):
+            approvals_list = approvals_list.get("approvals") or approvals_list.get("items") or []
+        for ap in approvals_list or []:
+            ap_payload = ap.get("payload") or {}
+            ap_iid = ap_payload.get("issueId")
+            if ap_iid:
+                approvals_by_issue.setdefault(ap_iid, []).append(ap)
+    except Exception:
+        pass
 
     sent_count = 0
     for iss in issues:
@@ -862,6 +972,14 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
                 if any(w in txt for w in approval_words) and len(txt) <= 140:
                     last_approval_ts = ts
 
+        # Check if user clicked the native 1-click "Approve" button in Paperclip Inbox!
+        issue_approvals = approvals_by_issue.get(iid, [])
+        for ap in issue_approvals:
+            if ap.get("status") == "approved":
+                ap_ts = ap.get("decidedAt") or ap.get("updatedAt") or ap.get("createdAt") or ""
+                if ap_ts > last_approval_ts:
+                    last_approval_ts = ap_ts
+
         # Only send if there is a fresh human approval AFTER the last sent confirmation (and HTML exists)
         if not html_code or not last_approval_ts or last_approval_ts <= last_sent_ts:
             continue
@@ -908,6 +1026,18 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
                 headers=paperclip_headers(pc_key),
                 payload={"status": "done"},
             )
+            # Also clear any still-pending native approval card in Inbox if user approved via comment ("موافق")
+            for ap in issue_approvals:
+                if ap.get("status") == "pending" and ap.get("id"):
+                    try:
+                        http_json(
+                            f"{pc_url}/api/approvals/{ap['id']}/approve",
+                            method="POST",
+                            headers=paperclip_headers(pc_key),
+                            payload={"decisionNote": "Approved via comment & sent automatically"},
+                        )
+                    except Exception:
+                        pass
             sent_count += 1
             print(f"[OK] Sent approved HTML email for {title} -> {to_addr}")
         except Exception as exc:
@@ -1211,10 +1341,10 @@ def sync_once(force_cloud: bool = False) -> int:
     except Exception as exc:
         print(f"[WARN] Work->Commercial handoff error: {exc}", file=sys.stderr)
 
-    # Step 5: Publish 1-click live HTML preview link inside Paperclip
+    # Step 5: Publish 1-click live HTML preview link inside Paperclip + Inbox approval + notifications
     previews = 0
     try:
-        previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret, issues, approval_project_id)
+        previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret, issues, approval_project_id, roster)
     except Exception as exc:
         print(f"[WARN] Preview publish error: {exc}", file=sys.stderr)
 
