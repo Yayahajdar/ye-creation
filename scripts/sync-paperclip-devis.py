@@ -1276,11 +1276,11 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
                     processed.add(msg_id)
                     continue
 
-                # Only process genuine client replies (Re:/Fwd:/In-Reply-To/YE- ref)
+                # Only process genuine client replies (Re:/Fwd:/In-Reply-To/YE- ref/REPLY- ref)
                 is_reply_thread = bool(
                     msg.get("In-Reply-To")
-                    or re.search(r"YE-\d{8}-[A-Z0-9]+", subject + " " + body)
-                    or re.match(r"^\s*(re|رد|tr|fwd)\s*[:：]", subject, re.IGNORECASE)
+                    or re.search(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9-]+)", subject + " " + body)
+                    or re.match(r"^\s*(re|رد|tr|fwd|المرجع|réf\.|ref\.)\s*[:：\s]", subject, re.IGNORECASE)
                 )
                 if not is_reply_thread:
                     continue
@@ -1292,12 +1292,14 @@ def poll_gmail_client_replies(pc_url: str, pc_company: str, pc_key: str, roster:
                 if not target_agent:
                     continue
 
-                m_ref = re.search(r"YE-\d{8}-[A-Z0-9]+", subject + " " + body)
-                full_ref = m_ref.group(0) if m_ref else ""
+                m_ye = re.search(r"YE-\d{8}-[A-Z0-9]+", subject + " " + body)
+                m_rep = re.search(r"REPLY-([A-Z0-9]+)", subject + " " + body)
+                full_ref = m_ye.group(0) if m_ye else (m_rep.group(0) if m_rep else "")
+                base_code = m_ye.group(0).split("-")[-1] if m_ye else (m_rep.group(1) if m_rep else "")
                 uniq = hex(abs(hash(msg_id)))[2:6].upper()
-                tag = f"REPLY-{full_ref.split('-')[-1]}-{uniq}" if full_ref else f"REPLY-{uniq}"
+                tag = f"REPLY-{base_code}-{uniq}" if base_code else f"REPLY-{uniq}"
                 sender_label = from_name.strip() or from_email.split("@")[0]
-                history_md = build_ref_history_summary(pc_url, pc_key, full_ref, issues)
+                history_md = build_ref_history_summary(pc_url, pc_key, base_code or full_ref, issues)
 
                 desc = "\n".join([
                     f"## Réponse e-mail reçue du client (`{tag}`)",
