@@ -648,16 +648,67 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
 </html>"""
 
 
-def send_approval_notifications(ref: str, to_addr: str, subject: str, preview_url: str, issue_ident: str = "") -> None:
+PRICE_NEGOTIATION_KEYWORDS = (
+    "ارخص", "أرخص", "تخفيض", "خصم", "سعر اقل", "سعر أقل", "سعر افضل", "سعر أفضل",
+    "غالي", "مرتفع", "نقص السعر", "خفض السعر", "تعديل السعر",
+    "moins cher", "remise", "réduction", "reduction", "baisser", "trop cher", "geste commercial",
+    "cheaper", "discount", "lower price", "too expensive", "better price",
+    "alerte écart de prix", "alerte écart de prices", "écart de prix",
+)
+
+
+def detect_price_negotiation_alert(desc: str, draft_comment: str, html_code: str) -> tuple:
+    """Detect if the client asked for a cheaper price/discount and extract client message + price comparison."""
+    clean_desc = ZW_RE.sub("", desc or "")
+    clean_draft = ZW_RE.sub("", draft_comment or "")
+    clean_html = ZW_RE.sub("", html_code or "")
+
+    client_msg = ""
+    m_msg = re.search(r"###\s*Message du client\s*\n+(.+?)(?:\n###|\n---|\Z)", clean_desc, re.DOTALL | re.IGNORECASE)
+    if m_msg:
+        client_msg = " ".join(m_msg.group(1).strip().split())[:260]
+
+    combined_low = f"{client_msg}\n{clean_desc}\n{clean_draft}".lower()
+    is_price_alert = any(k in combined_low for k in PRICE_NEGOTIATION_KEYWORDS)
+
+    price_re = re.compile(r"\d[\d\s.,]*\s?€")
+    prev_prices = sorted(set(p.strip() for p in price_re.findall(clean_desc)))[:5]
+    new_prices = sorted(set(p.strip() for p in price_re.findall(re.sub(r"<[^>]+>", " ", clean_html))))[:5]
+
+    parts = []
+    if is_price_alert:
+        parts.append("🚨 العميل طلب سعراً أرخص / تفاوضاً على السعر — يُرجى مراجعة السعر قبل الموافقة!")
+    if client_msg:
+        parts.append(f"💬 رسالة العميل: «{client_msg}»")
+    if prev_prices or new_prices:
+        prev_str = " / ".join(prev_prices) if prev_prices else "—"
+        new_str = " / ".join(new_prices) if new_prices else "—"
+        parts.append(f"💶 السعر السابق: {prev_str}  ←  السعر المقترح في المسودة: {new_str}")
+
+    return is_price_alert, client_msg, "\n".join(parts)
+
+
+def send_approval_notifications(
+    ref: str,
+    to_addr: str,
+    subject: str,
+    preview_url: str,
+    issue_ident: str = "",
+    is_price_alert: bool = False,
+    alert_summary: str = "",
+) -> None:
     """Send an instant macOS notification banner + Gmail alert (for iPhone & Mac) when an email awaits approval."""
     # 1. Native macOS notification with sound
     try:
         safe_to = (to_addr or "العميل").replace('"', "'")
         safe_ref = (ref or "YE").replace('"', "'")
-        script = (
-            f'display notification "إيميل جاهز إلى {safe_to} ({safe_ref}) — افتح Inbox في Paperclip للموافقة" '
-            f'with title "YE Creation — بانتظار موافقتك" sound name "Glass"'
-        )
+        if is_price_alert:
+            notif_title = "🚨 YE Creation — العميل طلب سعراً أرخص!"
+            notif_body = f"تفاوض سعر مع {safe_to} ({safe_ref}) — افتح Inbox للمراجعة قبل الإرسال"
+        else:
+            notif_title = "YE Creation — بانتظار موافقتك"
+            notif_body = f"إيميل جاهز إلى {safe_to} ({safe_ref}) — افتح Inbox في Paperclip للموافقة"
+        script = f'display notification "{notif_body}" with title "{notif_title}" sound name "Glass"'
         subprocess.run(["osascript", "-e", script], check=False, timeout=5)
     except Exception:
         pass
@@ -672,30 +723,55 @@ def send_approval_notifications(ref: str, to_addr: str, subject: str, preview_ur
         mac_inbox = "http://localhost:3100/YCR/inbox"
         task_path = f"/YCR/issues/{issue_ident}" if issue_ident else "/YCR/inbox"
         iphone_task = f"https://mac-mini-de-yahya.tailad6adb.ts.net:3100{task_path}"
+        bar_bg = "linear-gradient(90deg,#dc2626,#f97316)" if is_price_alert else "linear-gradient(90deg,#ff6400,#ff944d)"
+        alert_box = ""
+        if alert_summary:
+            box_bg = "#fef2f2" if is_price_alert else "#fff7ed"
+            box_border = "#fecaca" if is_price_alert else "#fed7aa"
+            box_color = "#991b1b" if is_price_alert else "#9a3412"
+            alert_html_lines = "<br />".join(
+                line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                for line in alert_summary.splitlines()
+            )
+            alert_box = f"""<div style="margin:0 0 16px;padding:12px 14px;border-radius:10px;background:{box_bg};border:1px solid {box_border};color:{box_color};font-size:13.5px;font-weight:600;line-height:1.7;">{alert_html_lines}</div>"""
+
+        badge_lbl = (
+            f"🚨 تنبيه تفاوض على السعر — YE Creation ({ref})"
+            if is_price_alert
+            else f"🔔 إشعار موافقة — YE Creation ({ref})"
+        )
+        heading = (
+            f"العميل ({to_addr or 'العميل'}) طلب سعراً أرخص!"
+            if is_price_alert
+            else f"إيميل جاهز للإرسال إلى {to_addr or 'العميل'}"
+        )
+        email_subj = (
+            f"🚨 [تفاوض على السعر!] العميل يطلب سعراً أرخص — {to_addr or 'العميل'} ({ref})"
+            if is_price_alert
+            else f"🔔 [بانتظار موافقتك] إيميل جاهز إلى {to_addr or 'العميل'} ({ref})"
+        )
+
         html_alert = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <body style="margin:0;padding:20px;background:#f3f6fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;color:#0f172a;">
   <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;">
-    <div style="height:5px;background:linear-gradient(90deg,#ff6400,#ff944d);"></div>
+    <div style="height:5px;background:{bar_bg};"></div>
     <div style="padding:22px 24px;text-align:right;line-height:1.7;">
-      <div style="font-size:12px;font-weight:700;color:#ea580c;margin-bottom:6px;">🔔 إشعار موافقة — YE Creation ({ref})</div>
-      <h2 style="margin:0 0 12px;font-size:18px;color:#0f172a;">إيميل جاهز للإرسال إلى {to_addr or 'العميل'}</h2>
+      <div style="font-size:12px;font-weight:700;color:{'#dc2626' if is_price_alert else '#ea580c'};margin-bottom:6px;">{badge_lbl}</div>
+      <h2 style="margin:0 0 12px;font-size:18px;color:#0f172a;">{heading}</h2>
+      {alert_box}
       <p style="margin:0 0 16px;font-size:14px;color:#475569;"><strong>الموضوع:</strong> {subject}</p>
       <div style="margin:18px 0;">
         <a href="{preview_url}" style="display:inline-block;padding:11px 18px;margin:0 0 10px 8px;border-radius:10px;background:#0f172a;color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;">👁️ معاينة الإيميل بالشعار</a>
         <a href="{iphone_inbox}" style="display:inline-block;padding:11px 18px;margin:0 0 10px 8px;border-radius:10px;background:#ff6400;color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;">✅ افتح Inbox للموافقة (آيفون)</a>
         <a href="{mac_inbox}" style="display:inline-block;padding:11px 18px;margin:0 0 10px 8px;border-radius:10px;background:#f1f5f9;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none;">💻 افتح Inbox (الكمبيوتر)</a>
       </div>
-      <p style="margin:14px 0 0;font-size:12.5px;color:#64748b;">رابط المهمة المباشر: <a href="{iphone_task}" style="color:#ea580c;">{issue_ident or 'Paperclip'}</a> — اضغط <strong>Approve</strong> في Inbox أو اكتب <strong>موافق</strong> وسيُرسل الإيميل تلقائياً.</p>
+      <p style="margin:14px 0 0;font-size:12.5px;color:#64748b;">رابط المهمة المباشر: <a href="{iphone_task}" style="color:#ea580c;">{issue_ident or 'Paperclip'}</a> — اضغط <strong>Approve</strong> في Inbox أو اكتب السعر الذي تريده في التعليق قبل الموافقة.</p>
     </div>
   </div>
 </body>
 </html>"""
-        send_smtp_html_email(
-            admin_email,
-            f"🔔 [بانتظار موافقتك] إيميل جاهز إلى {to_addr or 'العميل'} ({ref})",
-            html_alert,
-        )
+        send_smtp_html_email(admin_email, email_subj, html_alert)
     except Exception as exc:
         print(f"[WARN] Admin notification alert failed: {exc}", file=sys.stderr)
 
@@ -724,7 +800,7 @@ def publish_email_previews(
     published = 0
     for iss in issues:
         title = iss.get("title") or ""
-        if not title.startswith("[Email à valider]") or iss.get("status") not in ("done", "in_review"):
+        if not title.startswith("[Email à valider]") or iss.get("status") not in ("done", "in_review", "blocked"):
             continue
         iid = iss.get("id")
         if not iid:
@@ -744,10 +820,12 @@ def publish_email_previews(
         html_code = ""
         meta_to = ""
         meta_subj = ""
+        draft_comment_body = ""
         for c in reversed(comments):
             body = ZW_RE.sub("", c.get("body") or "")
             m_html = html_block_re.search(body)
             if m_html:
+                draft_comment_body = body
                 html_code = m_html.group(1).strip()
                 mt = to_re.search(body)
                 ms = subj_re.search(body)
@@ -782,15 +860,26 @@ def publish_email_previews(
         )
         preview_url = res.get("previewUrl")
         if preview_url:
-            comment_body = "\n".join([
-                "---",
-                f"## ✉️ الإيميل جاهز للإرسال إلى `{meta_to or 'العميل'}`",
+            is_price_alert, _client_msg, alert_summary = detect_price_negotiation_alert(
+                iss.get("description") or "", draft_comment_body, html_code
+            )
+            comment_lines = ["---"]
+            if is_price_alert:
+                comment_lines.append(f"## 🚨 تنبيه تفاوض على السعر! إيميل مقترح إلى `{meta_to or 'العميل'}`")
+            else:
+                comment_lines.append(f"## ✉️ الإيميل جاهز للإرسال إلى `{meta_to or 'العميل'}`")
+            if alert_summary:
+                comment_lines.append("")
+                for ln in alert_summary.splitlines():
+                    comment_lines.append(f"> {ln}")
+            comment_lines.extend([
                 "",
                 f"1. 👁️ **معاينة الإيميل الكامل بالشعار قبل الإرسال:** **[اضغط هنا للمعاينة]({preview_url})**",
-                "2. ✅ **لإرسال الإيميل فعلياً الآن:** اكتب في التعليق أدناه كلمة **`موافق`** *(أو `APPROUVÉ`)* وسيُرسل تلقائياً خلال 30 ثانية من `ycreation.admin@gmail.com`.",
-                "3. ✏️ **إذا أردت تعديلاً:** اكتب التعديل المطلوب هنا أولاً، ثم اكتب **`موافق`** بعد ظهور النسخة المحدثة.",
+                "2. ✅ **لإرسال الإيميل فعلياً الآن:** اضغط **`Approve`** في `Inbox` أو اكتب هنا كلمة **`موافق`** *(أو `APPROUVÉ`)* وسيُرسل تلقائياً خلال 30 ثانية.",
+                "3. ✏️ **إذا أردت تعديل السعر أو النص:** اكتب السعر أو التعديل المطلوب هنا أولاً، ثم وافق بعد ظهور النسخة المحدثة.",
                 "---",
             ])
+            comment_body = "\n".join(comment_lines)
             http_json(
                 f"{pc_url}/api/issues/{iid}/comments",
                 method="POST",
@@ -809,6 +898,17 @@ def publish_email_previews(
             # Create a native Paperclip Board Approval so it lights up the top Inbox badge with a 1-click Approve button!
             try:
                 comm_id = (roster or {}).get("commercial") or iss.get("assigneeAgentId")
+                ap_title = (
+                    f"🚨 تفاوض على السعر! إرسال إيميل إلى {meta_to or 'العميل'} ({ref})"
+                    if is_price_alert
+                    else f"✉️ إرسال إيميل إلى {meta_to or 'العميل'} ({ref})"
+                )
+                ap_summary_lines = []
+                if alert_summary:
+                    ap_summary_lines.append(alert_summary)
+                ap_summary_lines.append(f"الموضوع: {clean_subj or meta_subj}")
+                ap_summary_lines.append(f"👁️ معاينة بالشعار: {preview_url}")
+                ap_summary_lines.append("اضغط Approve لإرسال الإيميل فوراً إلى العميل (أو افتح المهمة لتعديل السعر).")
                 http_json(
                     f"{pc_url}/api/companies/{pc_company}/approvals",
                     method="POST",
@@ -818,8 +918,8 @@ def publish_email_previews(
                         "requestedByAgentId": comm_id,
                         "issueIds": [iid],
                         "payload": {
-                            "title": f"✉️ إرسال إيميل إلى {meta_to or 'العميل'} ({ref})",
-                            "summary": f"الموضوع: {clean_subj or meta_subj}\n👁️ معاينة بالشعار: {preview_url}\nاضغط Approve لإرسال الإيميل فوراً إلى العميل.",
+                            "title": ap_title,
+                            "summary": "\n".join(ap_summary_lines),
                             "previewUrl": preview_url,
                             "to": meta_to,
                             "subject": clean_subj or meta_subj,
@@ -837,6 +937,8 @@ def publish_email_previews(
                 subject=clean_subj or meta_subj,
                 preview_url=preview_url,
                 issue_ident=iss.get("identifier") or "",
+                is_price_alert=is_price_alert,
+                alert_summary=alert_summary,
             )
             published += 1
             print(f"[OK] Published live HTML preview + Inbox approval + alert for {ref} -> {preview_url}")
