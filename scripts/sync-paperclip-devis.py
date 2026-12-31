@@ -394,7 +394,46 @@ def find_real_client_info(tag: str, issues: list, own_email: str = "") -> dict:
     return info
 
 
-def handoff_completed_work_to_commercial(pc_url: str, pc_company: str, pc_key: str, roster: dict, issues: list) -> int:
+APPROVAL_PROJECT_NAME = "✉️ إيميلات بانتظار الموافقة"
+_cached_approval_project_id = ""
+
+
+def ensure_approval_project(pc_url: str, pc_company: str, pc_key: str) -> str:
+    global _cached_approval_project_id
+    if _cached_approval_project_id:
+        return _cached_approval_project_id
+    try:
+        _, projects = http_json(
+            f"{pc_url}/api/companies/{pc_company}/projects",
+            method="GET",
+            headers=paperclip_headers(pc_key),
+        )
+        if isinstance(projects, dict):
+            projects = projects.get("projects") or projects.get("items") or []
+        for p in projects:
+            if (p.get("name") or "").strip() == APPROVAL_PROJECT_NAME:
+                _cached_approval_project_id = p.get("id") or ""
+                return _cached_approval_project_id
+        _, created = http_json(
+            f"{pc_url}/api/companies/{pc_company}/projects",
+            method="POST",
+            headers=paperclip_headers(pc_key),
+            payload={
+                "name": APPROVAL_PROJECT_NAME,
+                "description": "جميع الإيميلات الجاهزة للمعاينة والموافقة قبل الإرسال التلقائي للعملاء.",
+                "status": "in_progress",
+                "color": "#ff6400",
+            },
+        )
+        _cached_approval_project_id = created.get("id") or ""
+    except Exception as exc:
+        print(f"[WARN] Could not ensure approval project: {exc}", file=sys.stderr)
+    return _cached_approval_project_id
+
+
+def handoff_completed_work_to_commercial(
+    pc_url: str, pc_company: str, pc_key: str, roster: dict, issues: list, approval_project_id: str = ""
+) -> int:
     comm_id = roster.get("commercial")
     if not comm_id:
         return 0
@@ -471,16 +510,20 @@ def handoff_completed_work_to_commercial(pc_url: str, pc_company: str, pc_key: s
             "4. **NE PAS ENVOYER L'E-MAIL.** Termine par `STATUT : EN ATTENTE DE VALIDATION D'AHMED YAHYA AVANT ENVOI`.",
         ])
 
+        issue_payload = {
+            "title": f"[Email à valider] {tag} — {client_part}",
+            "description": email_desc,
+            "status": "todo",
+            "assigneeAgentId": comm_id,
+        }
+        if approval_project_id:
+            issue_payload["projectId"] = approval_project_id
+
         _, created = http_json(
             f"{pc_url}/api/companies/{pc_company}/issues",
             method="POST",
             headers=paperclip_headers(pc_key),
-            payload={
-                "title": f"[Email à valider] {tag} — {client_part}",
-                "description": email_desc,
-                "status": "todo",
-                "assigneeAgentId": comm_id,
-            },
+            payload=issue_payload,
         )
         existing_email_tags.add(tag)
         handed += 1
@@ -604,7 +647,9 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
 </html>"""
 
 
-def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url: str, sync_secret: str, issues: list) -> int:
+def publish_email_previews(
+    pc_url: str, pc_company: str, pc_key: str, inbox_url: str, sync_secret: str, issues: list, approval_project_id: str = ""
+) -> int:
     if not sync_secret:
         return 0
 
@@ -619,7 +664,7 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
     published = 0
     for iss in issues:
         title = iss.get("title") or ""
-        if not title.startswith("[Email à valider]") or iss.get("status") != "done":
+        if not title.startswith("[Email à valider]") or iss.get("status") not in ("done", "in_review"):
             continue
         iid = iss.get("id")
         if not iid:
@@ -691,6 +736,15 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
                 method="POST",
                 headers=paperclip_headers(pc_key),
                 payload={"body": comment_body},
+            )
+            patch_body = {"status": "in_review"}
+            if approval_project_id:
+                patch_body["projectId"] = approval_project_id
+            http_json(
+                f"{pc_url}/api/issues/{iid}",
+                method="PATCH",
+                headers=paperclip_headers(pc_key),
+                payload=patch_body,
             )
             published += 1
             print(f"[OK] Published live HTML preview for {ref} -> {preview_url}")
@@ -847,6 +901,12 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
                 payload={
                     "body": f"✔ **E-mail envoyé avec succès** à `{to_addr}` depuis `{from_email}`.\n\n`EMAIL_SENT_OK`"
                 },
+            )
+            http_json(
+                f"{pc_url}/api/issues/{iid}",
+                method="PATCH",
+                headers=paperclip_headers(pc_key),
+                payload={"status": "done"},
             )
             sent_count += 1
             print(f"[OK] Sent approved HTML email for {title} -> {to_addr}")
@@ -1142,17 +1202,19 @@ def sync_once(force_cloud: bool = False) -> int:
     except Exception as exc:
         print(f"[WARN] Technical->Devis handoff error: {exc}", file=sys.stderr)
 
+    approval_project_id = ensure_approval_project(pc_url, pc_company, pc_key)
+
     # Step 4: Devis done OR Specialist client reply done -> Commercial et marketing (branded HTML email)
     to_comm = 0
     try:
-        to_comm = handoff_completed_work_to_commercial(pc_url, pc_company, pc_key, roster, issues)
+        to_comm = handoff_completed_work_to_commercial(pc_url, pc_company, pc_key, roster, issues, approval_project_id)
     except Exception as exc:
         print(f"[WARN] Work->Commercial handoff error: {exc}", file=sys.stderr)
 
     # Step 5: Publish 1-click live HTML preview link inside Paperclip
     previews = 0
     try:
-        previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret, issues)
+        previews = publish_email_previews(pc_url, pc_company, pc_key, inbox_url, sync_secret, issues, approval_project_id)
     except Exception as exc:
         print(f"[WARN] Preview publish error: {exc}", file=sys.stderr)
 
