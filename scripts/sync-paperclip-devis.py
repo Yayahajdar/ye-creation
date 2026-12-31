@@ -667,9 +667,9 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
 
 PRICE_NEGOTIATION_KEYWORDS = (
     "ارخص", "أرخص", "تخفيض", "خصم", "سعر اقل", "سعر أقل", "سعر افضل", "سعر أفضل",
-    "غالي", "مرتفع", "نقص السعر", "خفض السعر", "تعديل السعر",
-    "moins cher", "remise", "réduction", "reduction", "baisser", "trop cher", "geste commercial",
-    "cheaper", "discount", "lower price", "too expensive", "better price",
+    "غالي", "مرتفع", "نقص السعر", "خفض السعر", "تعديل السعر", "ميزانيتي", "ميزانية",
+    "moins cher", "remise", "réduction", "reduction", "baisser", "trop cher", "geste commercial", "mon budget",
+    "cheaper", "discount", "lower price", "too expensive", "better price", "my budget", "budget ",
     "alerte écart de prix", "alerte écart de prices", "écart de prix",
 )
 
@@ -681,16 +681,22 @@ def detect_price_negotiation_alert(desc: str, draft_comment: str, html_code: str
     clean_html = ZW_RE.sub("", html_code or "")
 
     client_msg = ""
-    m_msg = re.search(r"###\s*Message du client\s*\n+(.+?)(?:\n###|\n---|\Z)", clean_desc, re.DOTALL | re.IGNORECASE)
+    m_msg = re.search(r"###\s*(?:Message EXACT du client|Message du client)\s*\n+(.+?)(?:\n###|\n---|\Z)", clean_desc, re.DOTALL | re.IGNORECASE)
     if m_msg:
-        client_msg = " ".join(m_msg.group(1).strip().split())[:260]
+        client_msg = " ".join(m_msg.group(1).lstrip("> ").strip().split())[:260]
 
     combined_low = f"{client_msg}\n{clean_desc}\n{clean_draft}".lower()
     is_price_alert = any(k in combined_low for k in PRICE_NEGOTIATION_KEYWORDS)
 
+    # Extract previous price ONLY from the same reference's Historique section (never mix new response or other dossiers)
     price_re = re.compile(r"\d[\d\s.,]*\s?€")
-    prev_prices = sorted(set(p.strip() for p in price_re.findall(clean_desc)))[:5]
-    new_prices = sorted(set(p.strip() for p in price_re.findall(re.sub(r"<[^>]+>", " ", clean_html))))[:5]
+    m_hist = re.search(r"###\s*Historique du dossier[^\n]*\n+(.+?)(?:\n###|\n---|\Z)", clean_desc, re.DOTALL | re.IGNORECASE)
+    hist_text = m_hist.group(1) if m_hist else ""
+    if not hist_text:
+        m_dev = re.search(r"###\s*Devis BROUILLON[^\n]*\n+(.+?)(?:\n###|\n---|\Z)", clean_desc, re.DOTALL | re.IGNORECASE)
+        hist_text = m_dev.group(1) if m_dev else ""
+    prev_prices = sorted(set(p.strip() for p in price_re.findall(hist_text)))[:4]
+    new_prices = sorted(set(p.strip() for p in price_re.findall(re.sub(r"<[^>]+>", " ", clean_html))))[:4]
 
     parts = []
     if is_price_alert:
