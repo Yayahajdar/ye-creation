@@ -340,6 +340,60 @@ def handoff_technical_to_devis(pc_url: str, pc_company: str, pc_key: str, roster
     return handed
 
 
+PLACEHOLDER_DOMAINS = ("example.com", "example.org", "example.net", "test.com", "invalid", "localhost")
+ZW_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff]")
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def is_placeholder_email(addr: str, own_email: str = "") -> bool:
+    if not addr or "@" not in addr:
+        return True
+    low = addr.strip().lower()
+    if own_email and low == own_email.strip().lower():
+        return True
+    domain = low.split("@", 1)[-1]
+    return domain in PLACEHOLDER_DOMAINS or any(domain.endswith("." + d) for d in PLACEHOLDER_DOMAINS)
+
+
+def find_real_client_info(tag: str, issues: list, own_email: str = "") -> dict:
+    """Recover authoritative Client Name, Email, and Preferred Language from sibling issues with the same ref."""
+    info = {"name": "", "email": "", "lang": ""}
+    if not tag:
+        return info
+    ref_code = tag.replace("REPLY-", "").split("-")[0] if tag.startswith("REPLY-") else tag
+    # Prioritize [Analyse technique] and [Réponse client] which always carry raw incoming headers
+    ordered = sorted(
+        issues,
+        key=lambda i: (
+            0 if (i.get("title") or "").startswith("[Analyse technique") else
+            1 if (i.get("title") or "").startswith("[Réponse client") else
+            2
+        ),
+    )
+    for iss in ordered:
+        title = iss.get("title") or ""
+        desc = ZW_RE.sub("", iss.get("description") or "")
+        if tag not in title and tag not in desc and ref_code not in title:
+            continue
+        if not info["email"]:
+            for m in EMAIL_RE.finditer(desc):
+                cand = m.group(0)
+                if not is_placeholder_email(cand, own_email):
+                    info["email"] = cand
+                    break
+        if not info["name"]:
+            mn = re.search(r"\*\*Client:\*\*\s*([^\n]+)", desc)
+            if mn:
+                info["name"] = mn.group(1).strip()
+        if not info["lang"]:
+            ml = re.search(r"\*\*Preferred Language:\*\*\s*([^\n]+)", desc)
+            if ml:
+                info["lang"] = ml.group(1).strip()
+        if info["email"] and info["name"] and info["lang"]:
+            break
+    return info
+
+
 def handoff_completed_work_to_commercial(pc_url: str, pc_company: str, pc_key: str, roster: dict, issues: list) -> int:
     comm_id = roster.get("commercial")
     if not comm_id:
@@ -373,7 +427,9 @@ def handoff_completed_work_to_commercial(pc_url: str, pc_company: str, pc_key: s
         if not work_output:
             continue
 
-        client_part = t.split("—", 1)[-1].strip() if "—" in t else "Client"
+        own_email = os.environ.get("SMTP_FROM_EMAIL", os.environ.get("SMTP_USER", "")).strip()
+        real_info = find_real_client_info(tag, issues, own_email)
+        client_part = real_info["name"] or (t.split("—", 1)[-1].strip() if "—" in t else "Client")
         src_desc = iss.get("description") or ""
         header_title = (
             f"## Préparation d'e-mail client — EN ATTENTE DE VALIDATION (`{tag}`)"
@@ -386,9 +442,20 @@ def handoff_completed_work_to_commercial(pc_url: str, pc_company: str, pc_key: s
             else "### Réponse technique / métier préparée par l'équipe"
         )
 
+        client_header_lines = []
+        if real_info["name"] or real_info["email"] or real_info["lang"]:
+            client_header_lines = [
+                "### Coordonnées exactes du client (OBLIGATOIRE — ne jamais inventer `@example.com`)",
+                f"- **Client:** {real_info['name'] or client_part}",
+                f"- **Email:** {real_info['email'] or '(voir ci-dessous)'}",
+                f"- **Preferred Language:** {real_info['lang'] or '(détecter depuis le message)'}",
+                "",
+            ]
+
         email_desc = "\n".join([
             header_title,
             "",
+            *client_header_lines,
             "### Contexte & informations du client",
             src_desc[:2000],
             "",
@@ -542,11 +609,12 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
         return 0
 
     tag_re = re.compile(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9-]+)")
-    html_block_re = re.compile(r"```html\s*(.*?)```", re.DOTALL | re.IGNORECASE)
+    html_block_re = re.compile(r"```(?:html)?\s*(<[^>]+>.*?)```", re.DOTALL | re.IGNORECASE)
     to_re = re.compile(r"(?:À|To|المستلم|إلى)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
     subj_re = re.compile(r"(?:Objet|Subject|الموضوع)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
     preview_endpoint = inbox_url.rstrip("/") + "/preview"
     inbox_headers = {"Authorization": f"Bearer {sync_secret}"}
+    own_email = os.environ.get("SMTP_FROM_EMAIL", os.environ.get("SMTP_USER", "")).strip()
 
     published = 0
     for iss in issues:
@@ -572,13 +640,15 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
         meta_to = ""
         meta_subj = ""
         for c in reversed(comments):
-            body = c.get("body") or ""
+            body = ZW_RE.sub("", c.get("body") or "")
             m_html = html_block_re.search(body)
             if m_html:
                 html_code = m_html.group(1).strip()
                 mt = to_re.search(body)
                 ms = subj_re.search(body)
-                meta_to = mt.group(1).strip().strip("*` ") if mt else ""
+                raw_to = mt.group(1).strip().strip("*` ") if mt else ""
+                me = EMAIL_RE.search(raw_to)
+                meta_to = me.group(0) if me else raw_to
                 meta_subj = ms.group(1).strip().strip("*` ") if ms else title
                 break
 
@@ -587,6 +657,10 @@ def publish_email_previews(pc_url: str, pc_company: str, pc_key: str, inbox_url:
 
         m_ref = tag_re.search(title)
         ref = m_ref.group(0) if m_ref else "YE"
+        if is_placeholder_email(meta_to, own_email):
+            real_info = find_real_client_info(ref, issues, own_email)
+            if real_info["email"]:
+                meta_to = real_info["email"]
         clean_subj = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", meta_subj, flags=re.IGNORECASE).strip()
         polished_html = polish_branded_email_html(html_code, ref)
 
@@ -741,19 +815,25 @@ def send_approved_emails(pc_url: str, pc_company: str, pc_key: str, issues: list
         if last_sent_ts and last_html_ts <= last_sent_ts:
             continue
 
-        desc_txt = iss.get("description") or ""
-        if not to_addr:
-            me = email_re.search(desc_txt)
-            if me:
-                to_addr = me.group(0)
+        desc_txt = ZW_RE.sub("", iss.get("description") or "")
+        m_ref = re.search(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9-]+)", title)
+        ref = m_ref.group(0) if m_ref else "YE"
+        if is_placeholder_email(to_addr, from_email):
+            to_addr = ""
+            for me in email_re.finditer(desc_txt):
+                if not is_placeholder_email(me.group(0), from_email):
+                    to_addr = me.group(0)
+                    break
+        if is_placeholder_email(to_addr, from_email):
+            real_info = find_real_client_info(ref, issues, from_email)
+            if real_info["email"]:
+                to_addr = real_info["email"]
         if not subject:
             subject = title.replace("[Email à valider]", "YE Creation —").strip()
         subject = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", subject, flags=re.IGNORECASE).strip()
-        if not html_code or not to_addr:
+        if not html_code or is_placeholder_email(to_addr, from_email):
             continue
 
-        m_ref = re.search(r"(?:YE-\d{8}-[A-Z0-9]+|REPLY-[A-Z0-9-]+)", title)
-        ref = m_ref.group(0) if m_ref else "YE"
         m_mid = msgid_re.search(desc_txt)
         reply_to_msgid = m_mid.group(1).strip() if m_mid else ""
         polished_html = polish_branded_email_html(html_code, ref)
