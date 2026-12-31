@@ -562,9 +562,9 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
     )
     body = re.sub(r"<img[^>]*ye-creation-logo[^>]*>", "", body, flags=re.IGNORECASE)
     body = re.sub(r"\s*[\(\[]\s*BROUILLON\s*[\)\]]\s*", " ", body, flags=re.IGNORECASE)
-    # Fail-safe: never allow hallucinated founder name variants
-    body = re.sub(r"يحيى\s+حيدر", "أحمد يحيى حاج درويش", body)
-    body = re.sub(r"\bYahya\s+Ha[iy]dar\b", "Ahmed Yahya HAJ DARWISH", body, flags=re.IGNORECASE)
+    # Fail-safe: never allow hallucinated personal name variants — use company name YE Creation
+    body = re.sub(r"يحيى\s+حيدر", "YE Creation", body)
+    body = re.sub(r"\bYahya\s+Ha[iy]dar\b", "YE Creation", body, flags=re.IGNORECASE)
 
     body = re.sub(
         r"<table\b[^>]*>",
@@ -604,14 +604,14 @@ def polish_branded_email_html(raw_html: str, ref: str, lang: str = "fr") -> str:
             else "Répondre à cet e-mail ou fixer un appel gratuit (30 min)"
         )
     )
-    sign_name = "أحمد يحيى حاج درويش" if is_ar else "Ahmed Yahya HAJ DARWISH"
+    sign_name = "YE Creation"
     sign_role = (
-        "مؤسس YE Creation — مؤسسة فردية (Entrepreneur individuel)"
+        "حلول رقمية وذكاء اصطناعي — مؤسسة فردية (Entrepreneur individuel)"
         if is_ar
         else (
-            "Founder — YE Creation (Sole Proprietorship)"
+            "Digital & AI Solutions — Sole Proprietorship"
             if is_en
-            else "Fondateur — YE Creation (Entrepreneur individuel)"
+            else "Solutions Digitales & IA — Entrepreneur individuel"
         )
     )
     sign_legal = (
