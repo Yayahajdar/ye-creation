@@ -141,7 +141,7 @@ window.YE_I18N = {
       ]
     },
     projects: {
-      index: "RÉALISATIONS",
+      index: "CASE STUDIES",
       title: "Des exemples à explorer",
       subtitle: "Découvrez six applications et prototypes. Ouvrez les détails techniques pour voir les outils et le code.",
       filters: {
@@ -504,7 +504,7 @@ window.YE_I18N = {
       ]
     },
     projects: {
-      index: "الأعمال",
+      index: "CASE STUDIES",
       title: "أمثلة من أعمالي",
       subtitle: "استكشف ستة تطبيقات ونماذج أولية. ستجد الأدوات والكود ضمن التفاصيل التقنية.",
       filters: {
@@ -867,7 +867,7 @@ window.YE_I18N = {
       ]
     },
     projects: {
-      index: "SELECTED WORK",
+      index: "CASE STUDIES",
       title: "Projects to explore",
       subtitle: "Explore six apps and prototypes. Open the technical details for tools and source code.",
       filters: {
