@@ -3635,25 +3635,6 @@ html[dir="rtl"] .ye-chat-panel {
   background-clip: content-box;
 }
 
-/* Razor-Thin Reading Progress Hairline */
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 999;
-  background: linear-gradient(90deg, var(--orange) 0%, #ffb06b 65%, var(--silver-metallic) 100%);
-  transform-origin: left center;
-  transform: scaleX(0);
-  pointer-events: none;
-  box-shadow: 0 0 10px rgba(255, 100, 0, 0.55);
-}
-
-html[dir="rtl"] .scroll-progress-bar {
-  transform-origin: right center;
-}
-
 /* Elevated Navbar State on Scroll */
 .navbar.is-scrolled {
   box-shadow:

@@ -1559,7 +1559,6 @@
   }
 
   function initCraftMicroDetails() {
-    const progressBar = document.getElementById("scroll-progress-bar");
     const backTopBtn = document.getElementById("ye-back-top");
     const privacyBar = document.getElementById("privacy-bar");
     const flyingBrand = document.getElementById("flying-brand");
@@ -1747,10 +1746,6 @@
     function updateScrollEffects() {
       scrollRaf = false;
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (progressBar) {
-        progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / maxScroll)) + ")";
-      }
       updateBrandMorph(false);
       if (backTopBtn) {
         const privacyVisible = privacyBar && !privacyBar.classList.contains("hidden");
