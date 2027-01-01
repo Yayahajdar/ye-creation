@@ -386,7 +386,10 @@ html[data-theme="light"] .atelier-backdrop {
 .flying-brand::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   z-index: -1;
   border-radius: inherit;
   background: linear-gradient(
@@ -403,7 +406,11 @@ html[data-theme="light"] .atelier-backdrop {
     inset 0 1px 1px rgba(255, 255, 255, 0.34);
   opacity: var(--dock-glass, 0);
   pointer-events: none;
-  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+  transition: width 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.flying-brand.is-docked::before {
+  width: 30%;
 }
 
 html[data-theme="light"] .flying-brand::before {
@@ -433,6 +440,30 @@ html[data-theme="light"] .flying-brand::before {
   object-fit: contain;
   pointer-events: none;
   filter: drop-shadow(0 10px 24px rgba(255, 100, 0, 0.16));
+  transition: opacity 0.22s ease;
+}
+
+.flying-logo-mark {
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  height: 78%;
+  width: auto;
+  transform: translate(-50%, -50%) scale(0.92);
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(255, 100, 0, 0.24));
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.flying-brand.is-docked .flying-logo {
+  opacity: 0;
+}
+
+.flying-brand.is-docked .flying-logo-mark {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .flying-logo-light {
