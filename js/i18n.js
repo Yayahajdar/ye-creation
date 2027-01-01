@@ -28,7 +28,7 @@ window.YE_I18N = {
     nav: {
       services: "Services",
       demo: "Démo",
-      projects: "Réalisations",
+      projects: "Case Studies",
       lab: "Démos",
       founder: "À propos",
       faq: "FAQ",
@@ -391,7 +391,7 @@ window.YE_I18N = {
     nav: {
       services: "الخدمات",
       demo: "عرض الواجهة",
-      projects: "الأعمال",
+      projects: "Case Studies",
       lab: "تجارب",
       founder: "عني",
       faq: "الأسئلة",
@@ -754,7 +754,7 @@ window.YE_I18N = {
     nav: {
       services: "Services",
       demo: "UI Demo",
-      projects: "Work",
+      projects: "Case Studies",
       lab: "Demos",
       founder: "About",
       faq: "FAQ",
